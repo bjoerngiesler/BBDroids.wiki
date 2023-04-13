@@ -1,1 +1,1 @@
-* Prithvi Akella, Oliver M. O’Reilly, Koushil Sreenath: [https://hybrid-robotics.berkeley.edu/publications/JMR2019_Spherical_Robot_Locomotion.pdf](Controlling the Locomotion of Spherical Robots or why BB-8 Works) 
+* Prithvi Akella, Oliver M. O’Reilly, Koushil Sreenath: [Controlling the Locomotion of Spherical Robots or why BB-8 Works](https://hybrid-robotics.berkeley.edu/publications/JMR2019_Spherical_Robot_Locomotion.pdf)
