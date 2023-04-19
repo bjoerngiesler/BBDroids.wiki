@@ -22,7 +22,16 @@ The _correct_ way to do things would be to store a lookup table that links tempe
 
 # Motion Control
 
+## Remote Control Filtering
+
+With the current communication concept, all remote axes are mapped to an integer range of -127..127 when they are sent to the droid. A yet to be developed filtering class performs the following actions in order on every axis that is used in the droid:
+* Low-pass (median or average) filter the input, with a configurable window, and move from int to float. This provides denoising, increases resolution and imposes some initial constraint on the change rate.
+* Constrain the change rate to a configurable maximum.
+* Map / interpolate the result. This performs a multi-linear interpolation that can be used to map to motor max/min constraints, to provide higher sensitivity in certain motion areas (e.g. by mapping the lower 50% of a joystick throw to the lower 10% of motion range), and overall to attenuate, invert and transform axes.
+
 ## Drive
+
+<img width="764" alt="image" src="https://user-images.githubusercontent.com/3282677/233106621-e7269a8c-9922-4a4c-89b3-b99cad8e5828.png">
 
 The drive motor is a 84RPM gear motor with encoder (https://www.servocity.com/84-rpm-hd-premium-planetary-gear-motor-w-encoder/) that is coupled to the drive axis with an 1:1 gear ratio. It is controlled from the Arduino using a PWM signal, two direction pins and one enable pin. This configuration gives the following specs:
 
@@ -38,18 +47,26 @@ The software (`bb::EncoderMotor`) supports control via direct setting of PWM, bu
 
 ## Body Roll
 
+<img width="764" alt="image" src="https://user-images.githubusercontent.com/3282677/233106683-3c577f46-c79e-489a-8366-8affc21b0251.png">
+
 Body roll is governed by a Dynamixel XM430-W350. The IMU input is used to hold a setpoint steady that is given by the remote. The idea is to drive in a totally straight line if the remote governs a 0° body roll. 
 
 At the moment there is no additional controller to work this more actively than the feedback loop from the IMU to the servo's position controller. The servo needs to move the full battery ring and motors though, so we require a lot of force from this sensor. The Dynamixels are pretty good holding position, but under this weight it is not easy. There is also a bit of play in the full roll mechanism, servo, linkage and all. It's not much given the size of the construction but it does exist. Working together, in the rack, it is possible to roll the body by roughly +-1.5° before the servo starts to seriously counteract. This may cause a significant deadband around the current servo setpoint, which may make it hard to defined line or curve. As soon as dome balancing works well, thorough examination needs to be performed.
 
 ## Dome Pitch
 
+<img width="764" alt="image" src="https://user-images.githubusercontent.com/3282677/233106767-31d5c247-5a7a-4f98-9188-52386e3404dc.png">
+
 Dome pitch is governed by a Dynamixel XM430-W350.
 
 ## Dome Roll
 
+<img width="764" alt="image" src="https://user-images.githubusercontent.com/3282677/233106835-71780ca9-9bad-4cd3-ac48-9536d00684d8.png">
+
 Dome roll is governed by a Dynamixel XM430-W350.
 
 ## Dome Yaw
+
+<img width="764" alt="image" src="https://user-images.githubusercontent.com/3282677/233106878-6b932c05-da20-4317-b08c-4bd24cacdfa5.png">
 
 This is the simplest control, as it has no cross influence with any other motion. It uses a relatively weak Dynamixel (XL430-W250-T) under direct control from the remote.
