@@ -16,7 +16,7 @@ The software uses a [Madgwick filter](https://courses.cs.washington.edu/courses/
 
 ## IMU calibration
 
-Like all IMUs, the ISM330DHCX needs to be calibrated. Currently this is done at startup by taking 100 measurements. Therefore **make sure that after powerup the droid is very still for a couple of seconds**. Since this is an impractical constraint it will be changed to a concept to hand-trigger calibration from the remote, then flash-store the last calibration and use it on consecutive starts until the next calibration is triggered. 
+Like all IMUs, the ISM330DHCX has systematic drift (although it is [pretty low](https://learn.adafruit.com/adafruit-sensorlab-gyroscope-calibration/comparing-gyroscopes)) and needs to be calibrated to remove it. Currently this is done at startup by taking 100 measurements. Therefore **make sure that after powerup the droid is very still for a couple of seconds**. Since this is an impractical constraint it will be changed to a concept to hand-trigger calibration from the remote, then flash-store the last calibration and use it on consecutive starts until the next calibration is triggered. 
 
 The _correct_ way to do things would be to store a lookup table that links temperature and ideally air humidity to IMU calibration values, together with some interpolation algorithm to generate calibration values for actual measured temperature and air humidity. The ISM330DHCX does not have a temperature sensor but claims to offer extremely high accuracy across temperature ranges, so maybe that is not needed. We will explore this in the future.
 
