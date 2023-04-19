@@ -26,7 +26,7 @@ The _correct_ way to do things would be to store a lookup table that links tempe
 
 With the current communication concept, all remote axes are mapped to an integer range of -127..127 when they are sent to the droid. A yet to be developed filtering class performs the following actions in order on every axis that is used in the droid:
 * Low-pass (median or average) filter the input, with a configurable window, and move from int to float. This provides denoising, increases resolution and imposes some initial constraint on the change rate.
-* Constrain the change rate to a configurable maximum.
+* Constrain the change rate to a configurable maximum. Please note that all non-RC input (IMU etc.) is intentionally **not constrained** in change rate to provide snappy control.
 * Map / interpolate the result. This performs a multi-linear interpolation that can be used to map to motor max/min constraints, to provide higher sensitivity in certain motion areas (e.g. by mapping the lower 50% of a joystick throw to the lower 10% of motion range), and overall to attenuate, invert and transform axes.
 
 ## Drive
@@ -57,16 +57,22 @@ At the moment there is no additional controller to work this more actively than 
 
 <img width="764" alt="image" src="https://user-images.githubusercontent.com/3282677/233106767-31d5c247-5a7a-4f98-9188-52386e3404dc.png">
 
-Dome pitch is governed by a Dynamixel XM430-W350.
+Dome pitch is governed by a Dynamixel XM430-W350. The remote control provides an angle setpoint in coordinates of the _ground plane_, and the IMU is used to "control away" any effect of body motion, e.g. by acceleration/deceleration of the main drive. In addition, a configurable feed-forward amount can be used to pre-effect stronger drive accelerations or decelerations, to anticipate the motion and not have to rely completely on reacting to the motion of the IMU. 
 
 ## Dome Roll
 
 <img width="764" alt="image" src="https://user-images.githubusercontent.com/3282677/233106835-71780ca9-9bad-4cd3-ac48-9536d00684d8.png">
 
-Dome roll is governed by a Dynamixel XM430-W350.
+Dome roll is governed by a Dynamixel XM430-W350. The remote control provides an angle setpoint in coordinates of the _ground plane_, and the IMU is used to "control away" any effect of body motion, e.g. by driving the body roll servo to drive a curve.
 
 ## Dome Yaw
 
 <img width="764" alt="image" src="https://user-images.githubusercontent.com/3282677/233106878-6b932c05-da20-4317-b08c-4bd24cacdfa5.png">
 
 This is the simplest control, as it has no cross influence with any other motion. It uses a relatively weak Dynamixel (XL430-W250-T) under direct control from the remote.
+
+# Free Animation
+
+The term "Free Animation" has been coined to describe motion of droid axes in reaction to other unrelated motion, to produce some effect of "intention" by creating motion that would be coupled in a real intent-filled being beyond pure control. For example, an accelerating droid might move its dome in the direction of the acceleration, "leaning into the motion". The control concept allows for this kind of motion of course, and it can be produced by an experienced puppeteer using the remote. But it is often useful to provide for this kind of automatic motion so that the puppeteer has an easier time.
+
+There is currently no concept for Free Animation in our control concept, but there definitely should be. As soon as control is working sufficiently well and reliable, this concept needs to be developed.
