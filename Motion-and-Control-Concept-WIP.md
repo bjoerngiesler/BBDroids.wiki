@@ -38,7 +38,9 @@ The software (`bb::EncoderMotor`) supports control via direct setting of PWM, bu
 
 ## Body Roll
 
-Body roll is governed by a Dynamixel XM430-W350.
+Body roll is governed by a Dynamixel XM430-W350. The IMU input is used to hold a setpoint steady that is given by the remote. The idea is to drive in a totally straight line if the remote governs a 0° body roll. 
+
+At the moment there is no additional controller to work this more actively than the feedback loop from the IMU to the servo's position controller. The servo needs to move the full battery ring and motors though, so we require a lot of force from this sensor. The Dynamixels are pretty good holding position, but under this weight it is not easy. There is also a bit of play in the full roll mechanism, servo, linkage and all. It's not much given the size of the construction but it does exist. Working together, in the rack, it is possible to roll the body by roughly +-1.5° before the servo starts to seriously counteract. This may cause a significant deadband around the current servo setpoint, which may make it hard to defined line or curve. As soon as dome balancing works well, thorough examination needs to be performed.
 
 ## Dome Pitch
 
