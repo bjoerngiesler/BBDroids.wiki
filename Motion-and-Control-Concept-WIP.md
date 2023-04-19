@@ -20,7 +20,9 @@ Like all IMUs, the ISM330DHCX needs to be calibrated. Currently this is done at 
 
 The _correct_ way to do things would be to store a lookup table that links temperature and ideally air humidity to IMU calibration values, together with some interpolation algorithm to generate calibration values for actual measured temperature and air humidity. The ISM330DHCX does not have a temperature sensor but claims to offer extremely high accuracy across temperature ranges, so maybe that is not needed. We will explore this in the future.
 
-# Drive control
+# Motion Control
+
+## Drive
 
 The drive motor is a 84RPM gear motor with encoder (https://www.servocity.com/84-rpm-hd-premium-planetary-gear-motor-w-encoder/) that is coupled to the drive axis with an 1:1 gear ratio. It is controlled from the Arduino using a PWM signal, two direction pins and one enable pin. This configuration gives the following specs:
 
@@ -34,3 +36,18 @@ The drive motor is a 84RPM gear motor with encoder (https://www.servocity.com/84
 
 The software (`bb::EncoderMotor`) supports control via direct setting of PWM, but it also offers PID speed control, and in the future PID position control. Internally, control is done in ticks-per-second units, but `bb::EncoderMotor` also allows setting and querying speed (setpoint, current) in millimeters per second if a millimeters-per-tick conversion factor is supplied.
 
+## Body Roll
+
+Body roll is governed by a Dynamixel XM430-W350.
+
+## Dome Pitch
+
+Dome pitch is governed by a Dynamixel XM430-W350.
+
+## Dome Roll
+
+Dome roll is governed by a Dynamixel XM430-W350.
+
+## Dome Yaw
+
+This is the simplest control, as it has no cross influence with any other motion. It uses a relatively weak Dynamixel (XL430-W250-T) under direct control from the remote.
