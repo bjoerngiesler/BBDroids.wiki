@@ -21,6 +21,58 @@ Compile and upload the sketch, and connect via serial connection. You can type "
 4. `start` -- this will start the test. **The motor should not turn now! If it does, switch off power immediately or type `stop`, and double check your pin connections!** If everything is OK, you should see lines rushing past stating that your motor goal is 0, and the encoder is not counting any ticks.
 5. If you can turn your motor manually, you should do this now. The goal should not change but the encoder values should. If they are not changing, double-check your encoder pin connections.
 6. Now you can enter numbers between -255 (full speed backwards) and 255 to set the motor PWM rate, and let the motor turn. Please use numbers close to 0 first and work your way up. Low non-zero values should give increasingly loud whine while the motor is trying to break the gearbox resistance, until it finally starts to run at low speed. Go up to -255 and 255 respectively. Check if the encoder values are going up with positive numbers and going down with negative numbers. If they are not, switch the encoder pins or the motor direction pins around (but not both!).
-7. Finish the test by typing `0` followed by a newline, and then `stop` followed by a newline.
+7. Write down the speed range your encoder gives you at a goal value of 100. We will need to use that information for the speed controller calibration below.
+8. Finish the test by typing `0` followed by a newline, and then `stop` followed by a newline.
 
 Congratulations, if everything worked so far your motor drivers and encoders are configured correctly! If you have two motors (R2, D-O, and other differential driven droid types), you can test the second motor by `set useMotor 2` and repeating steps 2-7 of the above. Make sure the second motor runs in the same direction as the first. If it does not, switch your motor driver pins and your encoder pins for one of the motors. You can test both motors side to side by selecting both of them with `set useMotor 3`.
+
+## Step 4: Calibrate speed control
+Now we will begin tuning the PID speed control for the motors. This will only make sense if you have encoder motors; if you do not, you can stop now.
+
+PID control is governed by 3 values: The **P**roportional, the **I**ntegral, and the **D**erivative part (hence the name). Each has its own constant, that contributes to the system behavior. A lot has been written to explain PID control in depth. We do not want to repeat this here. But in a nutshell, what happens is the following:
+1. The proportional part, governed by constant `speedKp`, looks at the goal the system should approach, determines the current error (i.e. the difference between system state and system goal) and multiplies the error with Kd. What this does is generate more system output the farther away the system is from the goal. This is the first and most important constant we want to tune. Since our motor has some friction, if the error becomes small enough the proportional part becomes so small is not able to get it any closer to the goal. Therefore what we want to do is to get the system to come as close as it can to the goal without overshooting and starting to swing. (Trust me, you will recognize swinging immediately.) But under pure proportional control we will probably not hit the goal reliably.
+2. The integral part, governed by constant `speedKi`, looks at the integral (i.e. the sum) of errors over time. Since that sum will increase while the system is still away from the goal, we can use it to compensate for the remainder of the error, that is too small for the proportional part to still make a difference. However we want to be careful. For the error buildup to decrease again the system will have to overshoot the goal some. If we set the integral constant too high it will overshoot a lot, building up error in the opposite direction, then undershooting, etc., making the system swing.
+3. The derivative part, governed by constant `speedKd`, is rarely used for motor control outside of problematic cases, so we can probably ignore it. It looks at the derivative, i.e. the rate of change of our system, and this can be used to compensate / dampen swinging. We will skip it for this writeup but feel free to experiment!
+
+A word about units - we can run the system in units of encoder ticks per second, or millimeters per second. For the latter, you need to set the constants `WHEEL_CIRCUMFERENCE` and `WHEEL_TICKS_PER_TURN` in the code to reflect your droid's physical properties. We will do the calibration using encoder ticks per second though; the constants we calibrate will be the same because the framework compensates for the unit change.
+
+A word about "swinging" - you will notice a number of factors that cause the system to not approach the goal without noise. Likely your motor or wheel is not running entirely round, possibly grinds somewhere very slightly, or has weight differences around its circumference. These will result in periodic noise. Also your motor driver is not perfect and it runs at 8 bit resolution driven by the Arduino, and the encoder is resolution limited too. So you will see noise from many influences. You will be able to tell this apart from swinging easily at medium to higher speeds, where swinging will show itself violently if present; but at very low speeds the speed signal is almost drowned in the noise so if there is swinging it will be harder to tell. A good rule of thumb is that at half speed, the speed signal given by the encoders should not vary by more than 5%. If it does, there is likely a problem in your setup.
+
+To calibrate the PID controller, do the following:
+
+1. `set useMotor 1` to select the first motor
+2. `set mode 1` to select speed control mode
+3. `set goal 0`
+4. `set speedKp 0`
+5. `set speedKi 0`
+6. `set speedKd 0` -- we start with zero values and work ourselves up.
+7. `start`
+
+At this point it really helps to open Arduino's Serial Plotter from the "Tools" menu. It will plot your goal and your present system state. These should both be zero now.
+
+Now it gets exciting. 
+
+### Calibrating the proportional constant
+
+8. Enter the encoder speed we obtained in step 7 above under "Test motor driver and encoder function" for a PWM value of 100. Nothing should happen yet because all constants are zero. If it does, type `stop` immediately and check the above steps, typing `help` to look at the current values of the constants.
+9. Divide 100 by the encoder speed you just entered. Multiply the resulting number by 0.7. Enter `set speedKp NUMBER`, where `NUMBER` is the number you just calculated. **BE PREPARED!** This _should_ give you a rotation speed of around 70% of the goal, but in theory it can do anything from just producing a low whine (the motor gets driven but not fast enough to actually move) through slow / sensible motor motion up to wild swinging!!! If it swings, type `stop` immediately, and try again with half the value for NUMBER. Repeat until it does not swing anymore.
+10. Now what we want to do is raise the `speedKp` constant bit by bit until we get to a stage where when we change the motor speed, it will overshoot only very slightly, and definitely not swing, but also not quite approach the goal. We do this by trial and error - just give it different goal values between 0 and the maximum turning speed, watch what goal and present speed do, and raise `speedKp`. The serial plotter helps a lot here! 
+
+Note that swinging and problematic behavior are most pronounced at very low speeds, so make sure that you don't just test in the middle or top of the speed range. You will find out that there is a minimum speed goal under which the motor does not turn at all anymore, and at or slightly above that minimum it may move jerkily. That is completely normal.
+
+Once you are happy with `speedKp` (meaning the system does not swing at any goal speed, and jumping from goal to goal gives no or minimal overshoot but stabilizes immediately, reduce `speedKp` by multiplying it with 0.7.
+
+Observe also that at this point, you can brake the motor by hand (careful of any gearboxes!) by applying friction to the wheel or cog. This means that under pure P control, it will run slower on carpet than on tiles for example, and will run up slopes slower and down slopes faster. We don't want that, so let's look at the error integral.
+
+### Calibrating the integral constant
+
+Now we will look at `speedKi`. As a rule of thumb, we want to start with values around 10% of that of speedKp, so
+
+1. `set speedKi NUMBER` where NUMBER is `speedKp * 0.1`.
+2. `start`
+3. give the system different goals, high, low, far apart, close together, and see how it fares. It should approach the goal better than under pure proportional control.
+4. If it swings, reduce `speedKi` by halving it and try again.
+5. If it does not, but takes a long time to approach the goal, increase `speedKi` in 10% steps (or larger if you're feeling confident).
+6. Stop if it's completely stable, does not swing, takes speed changes elegantly, and reaches the goal swiftly, modulo noise.
+
+You can now play around with `speedKp` and `speedKi`, and especially look at very low speeds. How low can you get? To better judge this, make sure you have set wheel diameter and ticks per turn as described above, and type `set unit 0`. This means you are now setting goals, and measuring speed, in millimeters per second instead of encoder ticks per second. As an example, my D-O run by Pololu motors with a 20.4:1 gearbox can control speeds down to 30mm/s relatively fluidly.
