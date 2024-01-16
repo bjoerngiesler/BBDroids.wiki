@@ -32,6 +32,7 @@ This encodes only the most basic kinematics of course, more detailed settings ar
 - 4: Holonomous drives, like B2EMO.
 - 5: Walking droids, like Ducklings.
 - 6-8: Reserved.
+
 **For remotes:**
 - 0: Bavarian Builders left remote (2 axis plus button joystick, 3 buttons, 
 - 1: Bavarian Builders right remote
