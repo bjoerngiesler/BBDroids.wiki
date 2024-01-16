@@ -30,8 +30,9 @@ This encodes only the most basic kinematics of course, more detailed settings ar
 - 2: Differential, dynamically unstable kinematics along one axis, like D-O (things that wobble only in one direction).
 - 3: Drive/tilt dynamically unstable kinematics along two axes, like BB-8 (things that wobble in two directions).
 - 4: Holonomous drives, like B2EMO.
-- 5: Walking droids, like Ducklings.
-- 6-8: Reserved.
+- 5: 4 legged walking droids, like AT-ATs.
+- 6: 2 legged walking droids, like Ducklings.
+- 7-8: Reserved.
 
 **For remotes:**
 - 0: Bavarian Builders left remote (2 axis plus button joystick, 3 buttons, 
