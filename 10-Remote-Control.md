@@ -35,7 +35,7 @@ This encodes only the most basic kinematics of course, more detailed settings ar
 - 7: Reserved.
 
 **For remotes:**
-- 0: Bavarian Builders left remote (2 axis plus button joystick, 3 buttons, 
+- 0: Bavarian Builders left remote (2 axis plus button joystick, 3 buttons, 6DOF IMU)
 - 1: Bavarian Builders right remote
 - 2-7: Reserved.
 
