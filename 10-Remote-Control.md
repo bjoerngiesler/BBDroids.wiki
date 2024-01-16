@@ -32,12 +32,12 @@ This encodes only the most basic kinematics of course, more detailed settings ar
 - 4: Holonomous drives, like B2EMO.
 - 5: 4 legged walking droids, like AT-ATs.
 - 6: 2 legged walking droids, like Ducklings.
-- 7-8: Reserved.
+- 7: Reserved.
 
 **For remotes:**
 - 0: Bavarian Builders left remote (2 axis plus button joystick, 3 buttons, 
 - 1: Bavarian Builders right remote
-- 2-8: Reserved.
+- 2-7: Reserved.
 
 ### Bits 4, 5, 6, 7, 8, 9, 10: Builder ID; Bits 0, 1, 2, 3: Droid ID
 This allows distinguishing up to 128 different builders and up to 16 droids per builder. Please note that this is absolutely not a world-wide unique identifier - we have thousands of members right now, we would need a separate 16bit address to identify each one of us. And there is no central registry. In fact the distinction between Builder ID and Droid ID is somewhat arbitrary, if you have more than 16 droids to control you can of course wrap into the Builder ID field.
