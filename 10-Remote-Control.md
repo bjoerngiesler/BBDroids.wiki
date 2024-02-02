@@ -26,8 +26,8 @@ The packet frame contains the packet itself plus an 8-bit CRC calculated using t
 
 The packet contains an 8-bit flags field and the 8-byte payload. The flags field is interpreted as follows:
 
-* Bit 7 and 6 encode the packet type (`PACKET_TYPE_CONTROL`: 00, `PACKET_TYPE_STATE`: 01, `PACKET_TYPE_CONFIG`: 10, `PACKET_TYPE_PAIRING`: 11).
-* Bit 5 and 4 encode the packet source (`PACKET_SOURCE_LEFT_REMOTE`: 00, `PACKET_SOURCE_RIGHT_REMOTE`: 01, `PACKET_SOURCE_DROID`: 10, `PACKET_SOURCE_TEST_ONLY`: 11). The value of `PACKET_SOURCE_TEST_ONLY` can be used for protocol testing from an unspecified other source; reception of such packets will be announced but no action will be taken on their reception.
+* Bit 7 and 6 encode the packet type (`PACKET_TYPE_CONTROL`: 0, `PACKET_TYPE_STATE`: 1, `PACKET_TYPE_CONFIG`: 2, `PACKET_TYPE_PAIRING`: 3).
+* Bit 5 and 4 encode the packet source (`PACKET_SOURCE_LEFT_REMOTE`: 0, `PACKET_SOURCE_RIGHT_REMOTE`: 1, `PACKET_SOURCE_DROID`: 2, `PACKET_SOURCE_TEST_ONLY`: 3). The value of `PACKET_SOURCE_TEST_ONLY` can be used for protocol testing from an unspecified other source; reception of such packets will be announced but no action will be taken on their reception.
 * Bit 3, 2, and 1 encode a sequence number rising from 0 to 7, then wrapping. This number can be evaluated to diagnose packet loss through protocol or reception errors or timing problems.
 * Bit 0 is reserved.
 
