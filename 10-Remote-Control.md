@@ -10,7 +10,7 @@ However in the future we want to support multiple types of remotes, that will be
 
 # Realtime protocol for remote control
 
-The realtime protocol is designed for low-latency, high-frequency links such as ESPnow or XBee. It is stateless, mostly unidirectional, and has only one fixed packet frame size of 10 bytes, with a 9-byte packet, of which 8 bytes are the payload.
+The realtime protocol is designed for low-latency, high-frequency links such as ESPnow, XBee, or Bluetooth. It is stateless, mostly unidirectional, and has only one fixed packet frame size of 10 bytes, with a 9-byte packet, of which 8 bytes are the payload.
 
 There are four different packet types:
 * Control packets (`PACKET_TYPE_CONTROL`): These are designed to be sent continuously from remote controls to droids, at high rates of 25-100 frames per second. They contain information about 5 axes and 5 buttons each. Typically sent without requesting a receive confirmation from the protocol they are sent over.
