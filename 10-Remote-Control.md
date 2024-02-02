@@ -8,6 +8,58 @@ However in the future we want to support multiple types of remotes, that will be
 * ESPnow (medium range, cannot be used in parallel to Wifi because it uses Wifi hardware as the transport base layer)
 * Bluetooth (short to medium range, can support remote control by phone, cannot be used in parallel to Wifi on most architectures)
 
+# Realtime protocol for remote control
+
+The realtime protocol is designed for low-latency, high-frequency links such as ESPnow or XBee. It is stateless, mostly unidirectional, and has only one fixed packet frame size of 10 bytes, with a 9-byte packet, of which 8 bytes are the payload.
+
+There are four different packet types:
+* Control packets (`PACKET_TYPE_CONTROL`): These are designed to be sent continuously from remote controls to droids, at high rates of 25-100 frames per second. They contain information about 5 axes and 5 buttons each. Typically sent without requesting a receive confirmation from the protocol they are sent over.
+* State packets (`PACKET_TYPE_STATE`): These are designed to be sent continuously from droids to remote controls, also at high rates of 25-100 frames per second. They contain information about the droid's state ("telemetry"). Typically sent without requesting a receive confirmation from the protocol they are sent over.
+* Configuration packets (`PACKET_TYPE_CONFIG`): These are designed to set various parameters in both the droid and the remote controls. As such, they are not sent continuously but rather for example as a reaction of some interface event the user triggers on the remote. Typically sent with requesting a receive confirmation from the protocol they are sent over.
+* Pairing packets (`PACKET_TYPE_PAIRING`): Currently the protocol does not have an option to safely pair remotes to droids, which is a (small) safety risk. In the future, this packet type will be used to implement a safe pairing mechanism.
+
+## Packet frame
+
+The packet frame contains the packet itself plus an 8-bit CRC calculated using the `bb::Packet::calculateCRC()` method.
+
+## Packet
+
+The packet contains an 8-bit flags field and the 8-byte payload. The flags field is interpreted as follows:
+
+* Bit 7 and 6 encode the packet type (`PACKET_TYPE_CONTROL`: 00, `PACKET_TYPE_STATE`: 01, `PACKET_TYPE_CONFIG`: 10, `PACKET_TYPE_PAIRING`: 11).
+* Bit 5 and 4 encode the packet source (`PACKET_SOURCE_LEFT_REMOTE`: 00, `PACKET_SOURCE_RIGHT_REMOTE`: 01, `PACKET_SOURCE_DROID`: 10, `PACKET_SOURCE_TEST_ONLY`: 11). The value of `PACKET_SOURCE_TEST_ONLY` can be used for protocol testing from an unspecified other source; reception of such packets will be announced but no action will be taken on their reception.
+* Bit 3, 2, and 1 encode a sequence number rising from 0 to 7, then wrapping. This number can be evaluated to diagnose packet loss through protocol or reception errors or timing problems.
+* Bit 0 is reserved.
+
+The payload is a union field to be interpreted depending on bit 7 and 6 of the flags field, as follows:
+
+## Control payload (`PACKET_TYPE_CONTROL`)
+
+Control packets encode five axes with a 10-bit resolution, values ranging from -512 to 511, five boolean fields encoding button press states on the remote control, and one boolean "event" field. 
+
+On the Bavarian Builders remotes, these axes are filled with the following information:
+
+* Axis 0: Horizontal joystick motion
+* Axis 1: Vertical joystick motion
+* Axis 2: Gyro roll position
+* Axis 3: Gyro pitch position
+* Axis 4: Gyro heading position
+* Button 0: Front / right
+* Button 1: Front / left
+* Button 2: Side / front
+* Button 3: Side / back
+* Button 4: Unused
+
+The "event" boolean can be used to trigger events unspecified by the protocol. E.g. the accelerometer in the remote can be used to detect a shake or bump of the remote, and this can be sent as the event.
+
+The `CommandPacket` struct contains convenience methods to set and retrieve axis information in the form of floats. For ease of use, these floats are designed to be used in the range of [-1.0 .. 1.0], and are mapped to the 1024 resolution steps of the respective axis.
+
+## State payload (`PACKET_TYPE_STATE`)
+
+## Config payload (`PACKET_TYPE_CONFIG`)
+
+## Pairing payload (`PACKET_TYPE_PAIRING`)
+
 # XBee remote control
 
 ## Simple XBee Station Encoding
