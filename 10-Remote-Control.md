@@ -44,11 +44,11 @@ On the Bavarian Builders remotes, these axes are filled with the following infor
 * Axis 2: Gyro roll position
 * Axis 3: Gyro pitch position
 * Axis 4: Gyro heading position
-* Button 0: Front / right
-* Button 1: Front / left
-* Button 2: Side / front
-* Button 3: Side / back
-* Button 4: Unused
+* Button 0: Side / Front ("index")
+* Button 1: Side / Back ("pinky")
+* Button 2: Front / Left
+* Button 3: Front / Right
+* Button 4: Joystick push button
 
 The "event" boolean can be used to trigger events unspecified by the protocol. E.g. the accelerometer in the remote can be used to detect a shake or bump of the remote, and this can be sent as the event.
 
