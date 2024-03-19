@@ -1,1 +1,0 @@
-Underneath this page you will find descriptions of the individual droids (electronics, STLs etc) that were created so far using the BBDroids system.
