@@ -1,8 +1,70 @@
-# Getting started
+# Timed execution vs `setup()` and `loop()`
 
-TODO
+Classic Arduino sketches usually do their bringup and execution in two toplevel functions: `setup()` (run once, expected to bring the sketch up), and `loop()` (run cyclically in a busy loop). This is a very simple concept that is easy to understand and that is applicable to many problems. It becomes very awkward and complex though as soon as the code needs to take care of more complex applications. For droids, our wishlist is:
+* timed and (close-to) realtime execution of code
+* cleartext console interaction on serial and/or Wifi links
+* setting / querying runtime parameters
+* persistent flash storage
 
-# Structure
+While all of these are possible in a classic Arduino sketch, they lead to very complicated code that is hard to maintain. Therefore in BBDroids we move away from this classic structure.
+
+Here is a simple example for a BBDroids sketch.
+
+```
+#include <LibBB.h>
+
+using namespace bb;
+
+class MyDroidSubsystem: virtual public Subsystem {
+public:
+    static MyDroidSubsystem droid; 
+    virtual Result initialize(); 
+    virtual Result start(); 
+    virtual Result stop(); 
+    virtual Result step(); 
+protected:
+    uint8_t iteration_;
+};
+
+Result MyDroidSubsystem::initialize() {
+    name_ = "mydroid";
+    description_ = "My Droid Subsystem";
+    help_ = "Not much here yet";
+    started_ = false;
+    return Subsystem::initialize();
+}
+
+Result MyDroidSubsystem::start(ConsoleStream *stream) {
+    iteration_ = 0;
+
+    started_ = true;
+    operationStatus_ = RES_OK;
+    return operationStatus_;
+}
+
+Result MyDroidSubsystem::stop(ConsoleStream *stream) {
+    started_ = false;
+    operationStatus_ = RES_SUBSYS_NOT_STARTED;
+    return RES_OK;
+}
+
+Result MyDroidSubsystem::step(ConsoleStream *stream) {
+    Console::console.printfBroadcast("Iteration: %d\n", iteration_++;
+    return RES_OK;
+}
+
+void setup(void) {
+    Runloop::runloop.initialize();
+    Console::console.initialize();
+    MyDroidSubsystem::mydroid.initialize();
+
+    MyDroidSubsystem::mydroid.start();
+    Console::console.start();
+    Runloop::runloop.start(); // never returns
+}
+
+void loop(void) {}
+```
 
 The remote and droid codes share quite a bit of code (console, runloop, XBee and Wifi comm, etc.). This joint code resides in the LibBB folder. This should go into your Arduino libraries folder. Where that is depends on your operating system; on Mac, it's ~/Documents/Arduino/libraries.
 
