@@ -25,7 +25,7 @@ In code, subsystems inherit from the virtual class bb::Subsystem, overwriting th
 
 As a convention, subsystems are typically singletons objects (there can be only one wifi subsystem, for example). This is achieved by setting the constructor protected or private, and adding one static instance of the class as a class member variable, like so:
 
-`class MySubsystem: virtual public Subsystem { 
+```class MySubsystem: virtual public Subsystem { 
     public: 
         static MySubsystem mysub; 
         virtual Result initialize(); 
@@ -34,14 +34,21 @@ As a convention, subsystems are typically singletons objects (there can be only 
         virtual Result step(); 
     protected: 
         MySubsystem(); 
-};`
+};````
 
 
 ### The `initialize()` method
 
-In the `initialize()` method, the subsystem should add the subsytem to the subsystem manager, like so:
+In the `initialize()` method, the subsystem should add the subsytem to the subsystem manager. It should also set its own name, description, and help text, and it should set the `started_` and `operationStatus_` members. Here is an example:
 
-`bb::SubsystemManager::registerSubsystem(this);`
+```Result MySubsystem::initialize() {
+    name_ = "mysubsystem";
+    description_ = "Example subsystem";
+    help_ = "Example help text";
+    bb::SubsystemManager::registerSubsystem(this);
+    operationStatus_ = RES_SUBSYS_NOT_STARTED;
+    started_ = false;
+}```
 
 ### The `start()` method
 
