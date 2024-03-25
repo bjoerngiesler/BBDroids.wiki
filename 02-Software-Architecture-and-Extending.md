@@ -14,21 +14,46 @@ Subsystems are runnable entities that can be initialized, started, stopped, and 
 
 Standard subsystems offered by LibBB are
 
-console
-runloop
-wifi
-xbee. A sketch based on LibBB is expected to
-In code, subsystems inherit from the virtual class , overwriting the start(), stop(), and step() methods, and optionally the initialize(), getParameterValue(), setParameterValue(), and handleConsoleCommand() methods. They are required to maintain the started_ (bool) and operationStatus_ (Result) members of their base class.
+* console
+* runloop
+* wifi
+* xbee. 
+
+A sketch based on LibBB is expected to
+
+In code, subsystems inherit from the virtual class bb::Subsystem, overwriting the start(), stop(), and step() methods, and optionally the initialize(), getParameterValue(), setParameterValue(), and handleConsoleCommand() methods. They are required to maintain the started_ (bool) and operationStatus_ (Result) members of their base class.
 
 As a convention, subsystems are typically singletons objects (there can be only one wifi subsystem, for example). This is achieved by setting the constructor protected or private, and adding one static instance of the class as a class member variable, like so:
 
-class MySubsystem: virtual Subsystem { public: static MySubsystem mysub; virtual Result initialize(); virtual Result start(); virtual Result stop(); virtual Result step(); protected: MySubsystem(); };
+`class MySubsystem: virtual public Subsystem { 
+    public: 
+        static MySubsystem mysub; 
+        virtual Result initialize(); 
+        virtual Result start(); 
+        virtual Result stop(); 
+        virtual Result step(); 
+    protected: 
+        MySubsystem(); 
+};`
+
+
+### The `initialize()` method
+
+In the `initialize()` method, the subsystem should add the subsytem to the subsystem manager, like so:
+
+`bb::SubsystemManager::registerSubsystem(this);`
+
+### The `start()` method
+
+### The `stop()` method
+
+### The `step()` method
 
 ## Runloop
 
 The runloop is a subsystem that cyclically calls all other subsystems' step() methods in an infinite loop. It tries to maintain a cycle time (currently set at compile time) by measuring the sum of time all step() methods consume, and then sleeping for the rest. Please note that this is not guaranteed - if the sum of all step() methods takes too much time the cycle time will not be held. There is currently no mechanism to penalize individual subsystems for taking too much time.
 
-The unloop's whose start() method contains an infinite loop. It is not stoppable by design. A way to stop it programmatically may be added in the future, but this cannot be possible from the console because the console itself depends on the runloop running, so stopping it would disable the console and remove any way of restarting it beyond a reset.
+The runloop's start() method contains an infinite loop. It is not stoppable by design. A way to stop it programmatically may be added in the future, but this cannot be possible from the console because the console itself depends on the runloop running, so stopping it would disable the console and remove any way of restarting it beyond a reset.
 
 ## Console
 
