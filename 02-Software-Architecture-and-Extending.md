@@ -34,7 +34,7 @@ As a convention, subsystems are typically singletons objects (there can be only 
         virtual Result step(); 
     protected: 
         MySubsystem(); 
-};````
+};```
 
 
 ### The `initialize()` method
