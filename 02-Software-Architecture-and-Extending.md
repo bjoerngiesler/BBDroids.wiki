@@ -116,9 +116,9 @@ Result MySubsystem::stop() {
 
 ## Runloop
 
-The runloop is a subsystem that cyclically calls all other subsystems' step() methods in an infinite loop. It tries to maintain a cycle time (currently set at compile time) by measuring the sum of time all step() methods consume, and then sleeping for the rest. Please note that this is not guaranteed - if the sum of all step() methods takes too much time the cycle time will not be held. There is currently no mechanism to penalize individual subsystems for taking too much time.
+The runloop is a subsystem that cyclically calls all other subsystems' `step()` methods in an infinite loop. It tries to maintain a cycle time by measuring the sum of time all `step()` methods consume, and then sleeping for the rest. Please note that this is not guaranteed - if the sum of all `step()` methods takes too much time the cycle time will not be held. There is currently no mechanism to penalize individual subsystems for taking too much time.
 
-The runloop's start() method contains an infinite loop. It is not stoppable by design. A way to stop it programmatically may be added in the future, but this cannot be possible from the console because the console itself depends on the runloop running, so stopping it would disable the console and remove any way of restarting it beyond a reset.
+The runloop's `start()` method contains an infinite loop. It is not stoppable by design. A way to stop it programmatically may be added in the future, but this cannot be possible from the console because the console itself depends on the runloop running, so stopping it would disable the console and remove any way of restarting it beyond a reset.
 
 ## Console
 
