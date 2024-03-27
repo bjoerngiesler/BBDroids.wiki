@@ -15,7 +15,7 @@ The routine works as follows:
 * Accelerate the left motor gradually forward up to a certain maximum PWM (no speed control here, this is raw PWM). This will at some point cause the droid to pivot around the right wheel!
 * Measure the following, and operate on the measurement:
   * drawn current (from the current meter), and if current is too high stop accelerating immediately;
-  * acceleration (from the IMU), and if a certain abort acceleration was reached stop accelerating immediately;
+  * acceleration (from the IMU), and if a certain acceleration was reached stop accelerating immediately;
   * distance driven by the left wheel (from the encoder), and if a certain distance was reached stop accelerating immediately;
 * If not aborted by one of the above criteria, stop accelerating when maximum PWM is reached.
 * Gradually decelerate the left motor back to 0.
