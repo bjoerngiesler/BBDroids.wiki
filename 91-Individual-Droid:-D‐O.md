@@ -6,7 +6,9 @@
 
 Dynamically unstable droids like D-O depend on a couple of things to be correct before their control algorithms can work. What the control algorithm essentially does is control the droid's counterweight pitch against a setpoint, actuating the motors to achieve this and measuring pitch with the IMU. If both motors are reversed, the droid will accelerate in the wrong direction until something stops it; if the one is reversed, it will turn quicker and quicker; if the IMU is rotated there is no pitch change so the control algorithm is useless and the droid will probably not move at all, etc.
 
-To make sure all systems are aligned correctly, D-O has a selftest method that is called at every startup, or can be triggered manually by the `d-o selftest` command in the console. **For the selftest, D-O needs a bit of room!** The routine works as follows:
+To make sure all systems are aligned correctly, D-O has a selftest method that is called at every startup, or can be triggered manually by the `d-o selftest` command in the console. **For the selftest, D-O needs a bit of room!** 
+
+The routine works as follows:
 
 * Make sure IMU and current meter are available and responding.
 * Slowly drive all connected servos to their normal position; this means neck upright, head horizontal and pointing to the front.
