@@ -44,19 +44,19 @@ D-O supports different control concepts, mostly for educational and testing purp
 
 Here, the remote goes directly into the PWM for the drive wheels. This will roly poly like there's no tomorrow. **Be very careful with this mode, especially with the head on!** The risk of smashing the head into the ground is extremely high. It's mostly included to illustrate that you can't drive a dynamically unstable droid like this.
 
-## Counterweight Pitch into PWM
+## Ballast Pitch into PWM
 
 Here, a PID controller is used to control the droid's pitch. The setpoint comes from the remote, the measurement from the IMU, and the output goes straight to the motor PWMs. The other remote axis is used as a direct PWM offset, negative for one wheel, positive for the other, so that you can drive turns and spin in place. This is how most D-Os operate, and it should provide reasonably good control. It will have the disadvantage that slight friction differences in the two motors, gearboxes, drive wheels, and ground surface will impose a curvature that needs to be corrected by steering actively (or adding a steering bias). It will also not be able to drive very low speeds, as at some point the motor will stall.
 
 **FIXME Discuss PID and feed forward**
 
-## Counterweight Pitch into Speed Control into PWM
+## Ballast Pitch into Speed Control into PWM
 
 Here, like in the previous mode, a PID controller is used to control the droid's pitch, with setpoint coming from the remote and measurement from the IMU. The outputs, however, go into a PID speed controller for each drive wheel, which are responsible to regulate away friction differences. This will allow driving much slower, and handle different ground structures better. The other remote axis is used as a speed offset, negative for one wheel, positive for the other. This mode should provide really good performance on different ground surfaces.
 
 **FIXME Different speed control parameters for different ground surfaces?**
 
-## Counterweight Pitch and IMU Turn into Speed Control into PWM
+## Ballast Pitch and IMU Turn into Speed Control into PWM
 
 This is currently a theoretical concept. We have an IMU to measure turn rate, and we can use it to control the droid's turn. In this mode, we do not give direct speed differences from the remote to each wheel, but the remote governs the yaw rate set point. A PID controller then turns this into differential signals for both speed-controlled wheels. This mode is something I want to try, but whether it will make any difference for the positive is doubtful. It will be sensitive to IMU heading drift, and since we have no compass correcting for it will be quite involved, like an extended Kalman filter taking encoder motion into accound.
 
