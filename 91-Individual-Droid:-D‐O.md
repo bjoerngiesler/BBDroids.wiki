@@ -63,3 +63,7 @@ This is currently a theoretical concept. We have an IMU to measure turn rate, an
 ## Model Predictive Control and more advanced concepts
 
 IMU balancing with a PID controller always has the disadvantage that it will overshoot with sudden manoeuvers, because the controller is always lagging about a half wave behind. Acceleration settings and feedforward will be able to compensate this to a degree, but probably not 100%. Maybe it would be a good idea to move to MPC or other advanced control concepts and leave the simple PID behind.
+
+# Caveats
+
+* NEVER plug/unplug the neck or any neck components while the droid is switched on / has power. I have fried multiple MKR1010s doing this until I realized.
