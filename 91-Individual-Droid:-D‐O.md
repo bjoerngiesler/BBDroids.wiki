@@ -5,13 +5,15 @@
 ## Cable connections and colors
 
 **Mot1**
-`1	VCC				—> Blue		—> Pololu L VCC
+```
+1	VCC				—> Blue		—> Pololu L VCC
 2	GND				—> Green	—> Pololu L GND
 3	PinA1/D16(I)	MOT1_ENCA	—> Yellow	—> Pololu L ENCA
 4	PinA2/D17(I)	MOT1_ENCB	—> White	—> Pololu L ENCB
 5	PinA0/D15	MOT1_EN		—> White	—> DRV8871 L GND (pull low)
 6	PinA3/D18~	MOT1_PWMA	—> Red		—> DRV8871 L IN1
-7	PinA4/D19~	MOT1_PWMB	—> Black	—> DRV8871 L IN2`
+7	PinA4/D19~	MOT1_PWMB	—> Black	—> DRV8871 L IN2
+```
 
 **Mot2**
 `1	VCC				—> Blue		—> Pololu R VCC`
