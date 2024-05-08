@@ -16,15 +16,18 @@
 ```
 
 **Mot2**
-`1	VCC				—> Blue		—> Pololu R VCC`
-`2	GND				—> Green	—> Pololu R GND`
-`3	PinD7~(I)	MOT2_ENCA	—> Yellow	—> Pololu R ENCA`
-`4	PinD6~(I)	MOT2_ENCB	—> White	—> Pololu L ENCB`
-`5	PinA5/D20	MOT2_EN		—> White 	—> DRV8871 R GND (pull low)`
-`6	PinD2~		MOT2_PWMA	—> Red 		—> DRV8871 R IN1`
-`7	PinD3~		MOT2_PWMB	—> Black	—> DRV8871 R IN2`
+```
+1	VCC				—> Blue		—> Pololu R VCC
+2	GND				—> Green	—> Pololu R GND
+3	PinD7~(I)	MOT2_ENCA	—> Yellow	—> Pololu R ENCA
+4	PinD6~(I)	MOT2_ENCB	—> White	—> Pololu L ENCB
+5	PinA5/D20	MOT2_EN		—> White 	—> DRV8871 R GND (pull low)
+6	PinD2~		MOT2_PWMA	—> Red 		—> DRV8871 R IN1
+7	PinD3~		MOT2_PWMB	—> Black	—> DRV8871 R IN2
+```
 
 **10-Pin Head Connector**
+```
 Pin 1	STEMMA GND (Black) / Dynamixel GND (Black) / USB GND
 Pin 2	STEMMA V+ (Red)
 Pin 3	STEMMA SDA (Blue)
@@ -32,6 +35,7 @@ Pin 4	STEMMA SCL (Yellow)
 Pin 5	Dynamixel V+ (Middle) —> Green
 Pin 6	Dynamixel TTL (Non-Striped) —> Red
 Pin 7-10	Unused (Neopixel?)
+```
 
 # Self Test Concept
 
