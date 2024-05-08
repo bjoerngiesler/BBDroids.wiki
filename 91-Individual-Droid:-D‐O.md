@@ -27,6 +27,9 @@
 ```
 
 **10-Pin Head Connector**
+
+![Flachkabelanschluss](https://github.com/bjoerngiesler/BBDroids/assets/3282677/fba61f0d-50da-417c-b272-64940d5d3a34)
+
 ```
 Pin 1	STEMMA GND (Black) / Dynamixel GND (Black) / USB GND
 Pin 2	STEMMA V+ (Red)
