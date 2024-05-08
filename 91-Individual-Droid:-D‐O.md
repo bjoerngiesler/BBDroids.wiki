@@ -2,6 +2,35 @@
 
 ![D-O Systems Diagram](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-O%20System%20Diagram.png)
 
+## Cable connections and colors
+
+**Mot1**
+1	VCC				—> Blue		—> Pololu L VCC
+2	GND				—> Green	—> Pololu L GND
+3	PinA1/D16(I)	MOT1_ENCA	—> Yellow	—> Pololu L ENCA
+4	PinA2/D17(I)	MOT1_ENCB	—> White	—> Pololu L ENCB
+5	PinA0/D15	MOT1_EN		—> White	—> DRV8871 L GND (pull low)
+6	PinA3/D18~	MOT1_PWMA	—> Red		—> DRV8871 L IN1
+7	PinA4/D19~	MOT1_PWMB	—> Black	—> DRV8871 L IN2
+
+**Mot2**
+1	VCC				—> Blue		—> Pololu R VCC
+2	GND				—> Green	—> Pololu R GND
+3	PinD7~(I)	MOT2_ENCA	—> Yellow	—> Pololu R ENCA
+4	PinD6~(I)	MOT2_ENCB	—> White	—> Pololu L ENCB
+5	PinA5/D20	MOT2_EN		—> White 	—> DRV8871 R GND (pull low)
+6	PinD2~		MOT2_PWMA	—> Red 		—> DRV8871 R IN1
+7	PinD3~		MOT2_PWMB	—> Black	—> DRV8871 R IN2
+
+**10-Pin Head Connector**
+Pin 1	STEMMA GND (Black) / Dynamixel GND (Black) / USB GND
+Pin 2	STEMMA V+ (Red)
+Pin 3	STEMMA SDA (Blue)
+Pin 4	STEMMA SCL (Yellow)
+Pin 5	Dynamixel V+ (Middle) —> Green
+Pin 6	Dynamixel TTL (Non-Striped) —> Red
+Pin 7-10	Unused (Neopixel?)
+
 # Self Test Concept
 
 Dynamically unstable droids like D-O depend on a couple of things to be correct before their control algorithms can work. What the control algorithm essentially does is control the droid's counterweight pitch against a setpoint, actuating the motors to achieve this and measuring pitch with the IMU. If both motors are reversed, the droid will accelerate in the wrong direction until something stops it; if the one is reversed, it will turn quicker and quicker; if the IMU is rotated there is no pitch change so the control algorithm is useless and the droid will probably not move at all, etc.
