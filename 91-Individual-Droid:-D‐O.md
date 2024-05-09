@@ -78,7 +78,7 @@ The routine works as follows:
 
 ## Current concept: Ballast Pitch into Speed Control into PWM
 
-Here, like in the previous mode, a PID controller is used to control the droid's pitch, with the setpoint set to 0 and measurement from the IMU. The speed and turn signal from the remote are added to the output of this PID controller, creating individual wheel setpoints for a PID speed controller for each drive wheel, which are responsible to regulate away friction differences. This allows for slow driving and handling different ground structures. 
+A PID controller is used to control the droid's pitch, with the setpoint set to 0 and measurement from the IMU. The speed and turn signal from the remote are added to the output of this PID controller, creating individual wheel setpoints for a PID speed controller for each drive wheel, which are responsible to regulate away friction differences. This allows for slow driving and handling different ground structures. 
 
 **FIXME Different speed control parameters for different ground surfaces?**
 
