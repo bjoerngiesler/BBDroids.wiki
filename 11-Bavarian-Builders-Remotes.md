@@ -9,12 +9,26 @@
 ## XBee vs ESPnow Protocol
 
 # Flashing / Software Update
+
 ## Flashing the Remote
+### What you need
+* Bottom board from the remote
+* USB-C cable
+* `esptool` for uploading, or `PlatformIO` for building and uploading
+
+### Flashing procedure
+1. Plug the USB-C cable into your computer but not into the ESP32 yet.
+2. **Press and hold** the tiny button labeled `B` on the ESP32, it's to the right of the USB-C connector. While holding `B`, connect the USB-C cable to the board.
+3. As soon as the cable is connected, you can let go of `B`. We're in Boot / Flash mode now.
+3. Upload the software.
+4. **Press and release** the tiny button labeled `R` on the ESP32, it's to the left of the USB-C connector.
+
 ## Flashing the Display
 ### What you need
 * Top board from the remote, **disconnected and separate**
 * USB to Serial converter with +5V, GND, TX, and RX connectors
 * Pin header compatible cable
+* `esptool` for uploading, or `PlatformIO` for building and uploading
 
 **WARNING: NEVER EVER EVER EVER EVER TRY TO FLASH THE DISPLAY WHEN CONNECTED TO THE MAIN REMOTE BOARD!!!**
 
@@ -24,6 +38,6 @@ The Remote runs at 3.3V, supplied by the battery / charging circuit in the ESP32
 1. If you haven't soldered a pin header onto your top board, do so now. Use a 90° angled 4-pin header, and solder it on so it sticks out on the **underside** of the board, i.e. the one facing the bottom board.
 2. Connect the pins from your USB to Serial converter to the 4 pins on your top board. 5V and GND go in directly; RX/TX need to be reversed - i.e. connect your converter's RX to the board's TX and vice versa.
 3. Connect your USB to Serial converter to your computer. The display should light up with the logo. If it doesn't, **disconnect immediately**!
-4. Open a Serial Monitor of your choice (e.g. Arduino's), set it to 921600bps, and send a newline. The logo should disappear, you should get a black screen, and the Serial Monitor should show "OK". If the display does not blank, disconnect from your computer, reverse RX/TX connections, and try again. If the display does go blank but you don't get an "OK" message (but instead get nothing or some garbled output), please double check the bps rate of your terminal.
-5. Now tell your Arduino IDE to upload. At some point towards the end, you should see a message saying "Connecting..."
-6. **Press and hold** the button labeled "BT" on the underside of the board, then **press and release** the button labeled "RST". This should cause the flashing process to begin. You can release "BT" now.
+4. Open a Serial Monitor of your choice (e.g. Arduino's), set it to 921600bps, and send a newline. The logo should disappear, you should get a black screen, and the Serial Monitor should show `OK`. If the display does not blank, disconnect from your computer, reverse RX/TX connections, and try again. If the display does go blank but you don't get an `OK` message (but instead get nothing or some garbled output), please double check the bps rate of your terminal.
+5. Now tell your Arduino IDE to upload. At some point towards the end, you should see a message saying `Connecting...`
+6. **Press and hold** the button labeled `BT` on the underside of the board, then **press and release** the button labeled `RST`. This should cause the flashing process to begin. You can release `BT` now.
