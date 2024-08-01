@@ -1,4 +1,18 @@
-# Two stealthy 15-axis remotes to be used together or separately
+# Stealthy Dual 15-axis Remotes
+
+The Bavarian Builders Remotes form a full RC system for controlling many droids. Both remotes have 15 "axes" (in RC speak), made up by the following:
+* 2 analog joystick axes at 10 bit resolution
+* 3 orientation axes from the internal IMU (pitch, heading, roll) at 10 bit resolution
+* 3 acceleration axes from the internal IMU (X, Y, Z) at 8 bit resolution
+* 4 buttons on the periphery of the remote (left, right, index, pinky)
+* 1 clickable joystick button
+* Right remote: 2 analog potentiometers at 8 bit resolution
+* Left remote: 1 endless analog potentiometer, 1 parameter axis in the menu at 8 bit resolution
+As an added bonus the right remote has three extra buttons on top. On the left remote these buttons are used for controlling the menu system.
+
+The remotes emit either XBee or ESPnow (coming soon), the protocol is explained [here](https://github.com/bjoerngiesler/BBDroids/wiki/19-RC-Software-Protocol) and the necessary code definitions are [here](https://github.com/bjoerngiesler/BBDroids/blob/main/Arduino/LibBB/src/BBPacket.h). Internally the remotes work at 100Hz cycle frequency for IMU and button updates, while control packets are emitted at 25Hz.
+
+Both remotes can be used together or separately, with the controlled droid being the judge of what to do with the control signals coming from the left and right remote respectively. The left remote is needed for pairing, parameter setting, loading / storing configurations etc. because the display is required to do this, but once set up, the right remote can be used on its own.
 
 # Usage
 ## Visualizations
