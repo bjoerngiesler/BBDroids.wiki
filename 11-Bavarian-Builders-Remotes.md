@@ -12,11 +12,12 @@
 ## Flashing the Remote
 ## Flashing the Display
 ### What you need
-* Top board from the remote, disconnected and separate
+* Top board from the remote, **disconnected and separate**
 * USB to Serial converter with +5V, GND, TX, and RX connectors
 * Pin header compatible cable
 
 **WARNING: NEVER EVER EVER EVER EVER TRY TO FLASH THE DISPLAY WHEN CONNECTED TO THE MAIN REMOTE BOARD!!!**
+
 The Remote runs at 3.3V, supplied by the battery / charging circuit in the ESP32 processor. This is in spec for the LiPo battery used (which goes up to some 4.xV when fully charged) and for all components except the Display, which nominally needs 5V to run. With the stabilized 3.3V from the Remote main board, the display runs fine even though it's out of spec. However we have found that flashing it with a 3.3V USB to serial converter does not work reliably or not at all, you need a 5V capable converter. If you plug this in while the top board is connected to the main board of the remote, it will **fry both the ESP32 and the XBee board.** So always disconnect! (Note - putting a protection diode in was discussed, but diodes drop voltage and the display wouldn't get the 3.3V it needs to run, so that is not an option unfortunately.)
 
 ### Flashing Procedure
