@@ -10,6 +10,8 @@ The Bavarian Builders Remotes form a full RC system for controlling many droids.
 * Left remote: 1 endless analog potentiometer, 1 parameter axis in the menu at 8 bit resolution
 As an added bonus the right remote has three extra buttons on top. On the left remote these buttons are used for controlling the menu system.
 
+Each remote has two RGB LEDs for status, and the left remote has a 160x80 pixel OLED display for status and menu-based parametrization.
+
 The remotes emit either XBee or ESPnow (coming soon), the protocol is explained [here](https://github.com/bjoerngiesler/BBDroids/wiki/19-RC-Software-Protocol) and the necessary code definitions are [here](https://github.com/bjoerngiesler/BBDroids/blob/main/Arduino/LibBB/src/BBPacket.h). Internally the remotes work at 100Hz cycle frequency for IMU and button updates, while control packets are emitted at 25Hz.
 
 Both remotes can be used together or separately, with the controlled droid being the judge of what to do with the control signals coming from the left and right remote respectively. The left remote is needed for pairing, parameter setting, loading / storing configurations etc. because the display is required to do this, but once set up, the right remote can be used on its own.
@@ -18,7 +20,19 @@ Both remotes can be used together or separately, with the controlled droid being
 ## Visualizations
 ## Menu System
 ## Pairing
-## Calibration
+## Joystick Calibration
+Calibration of the two analog joysticks can be either triggered using the menu system (`Settings` -> `Calib Joy` -> `Left` / `Right`) or by holding down the joystick button while powering up any remote. On the left remote, the display and the RGB LEDs will guide you through the calibration process, while on the right remote the RGB LEDs will do the same. Here is the procedure:
+1. Both LEDs blue: Release the joystick and don't touch or move it until the LEDs blink twice
+2. Left LED green, right LED off: Move the joystick to the leftmost position and hold it until the left LED blinks twice
+3. Left LED off, right LED green: Move the joystick to the rightmost position and hold it until the right LED blinks twice
+4. Both LEDs green: Move the joystick to the topmost position and hold it until both LEDs blink twice
+5. Both LEDs yellow: Move the joystick to the bottom-most position and hold it until both LEDs blink twice
+6. Both LEDs color-cycle for 1s: Calibration done
+
+If at any point both LEDs turn red, there was an error calibrating. Please restart the procedure by turning the remote off and on again holding the joystick button.
+
+You can check the status of the calibration in the joystick view in the display, which outputs both a graphical view and absolute numbers. These should be `(0, 0)` at the center and `+1.0` or `-1.0` at the extremes. If they are not, please recalibrate.
+
 ## Storing / Using Multiple Configurations
 ## XBee vs ESPnow Protocol
 
