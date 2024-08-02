@@ -23,13 +23,13 @@ Both remotes can be used together or separately, with the controlled droid being
 ## Joystick Calibration
 Calibration of the two analog joysticks can be either triggered using the menu system (`Settings` -> `Calib Joy` -> `Left` / `Right`) or by holding down the joystick button while powering up any remote. On the left remote, the display and the RGB LEDs will guide you through the calibration process, while on the right remote the RGB LEDs will do the same. Here is the procedure:
 1. Both LEDs blue: Release the joystick and don't touch or move it until the LEDs blink twice
-2. Left LED green, right LED off: Move the joystick to the leftmost position and hold it until the left LED blinks twice
-3. Left LED off, right LED green: Move the joystick to the rightmost position and hold it until the right LED blinks twice
-4. Both LEDs green: Move the joystick to the topmost position and hold it until both LEDs blink twice
-5. Both LEDs yellow: Move the joystick to the bottom-most position and hold it until both LEDs blink twice
-6. Both LEDs color-cycle for 1s: Calibration done
+2. Left LED off, right LED purple: Move the joystick to the rightmost position and hold it until the right LED blinks twice
+3. Left LED purple, right LED off: Move the joystick to the leftmost position and hold it until the left LED blinks twice
+4. Both LEDs purple: Move the joystick to the topmost position and hold it until both LEDs blink twice
+5. Both LEDs blue: Move the joystick to the bottom-most position and hold it until right LED blink twice in green.
+6. Calibration is done!
 
-If at any point both LEDs turn red, there was an error calibrating. Please restart the procedure by turning the remote off and on again holding the joystick button.
+If at any point both LEDs blink red, there was an error calibrating. Please restart the procedure by turning the remote off and on again holding the joystick button.
 
 You can check the status of the calibration in the joystick view in the display, which outputs both a graphical view and absolute numbers. These should be `(0, 0)` at the center and `+1.0` or `-1.0` at the extremes. If they are not, please recalibrate.
 
