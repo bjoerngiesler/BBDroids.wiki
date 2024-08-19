@@ -35,10 +35,9 @@ Pin 1		STEMMA GND (Black) / Dynamixel GND (Black) / USB GND
 Pin 2		STEMMA V+ (Red)
 Pin 3		STEMMA SDA (Blue)
 Pin 4		STEMMA SCL (Yellow)
-Pin 5   	Dynamixel GND
-Pin 6		Dynamixel V+ (Middle) —> Green
-Pin 7		Dynamixel TTL (Non-Striped) —> Red
-Pin 8-10	Unused (Neopixel?)
+Pin 5		Dynamixel V+ (Middle) —> Green
+Pin 6		Dynamixel TTL (Non-Striped) —> Red
+Pin 7-10	Unused (Neopixel?)
 ```
 
 # Self Test Concept
