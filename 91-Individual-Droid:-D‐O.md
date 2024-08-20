@@ -26,17 +26,17 @@
 7	PinD3~		MOT2_PWMB	—> Black	—> DRV8871 R IN2
 ```
 
-**10-Pin Head Connector**
+**10-Pin Neck Connector**
 
-![Flachkabelanschluss](https://github.com/bjoerngiesler/BBDroids/assets/3282677/fba61f0d-50da-417c-b272-64940d5d3a34)
+![Flachkabelanschluss](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-O%20Neck%20Connector.jpg)
 
 ```
-Pin 1		STEMMA GND (Black) / Dynamixel GND (Black) / USB GND
+Pin 1		STEMMA GND (Black) / Dynamixel GND (Black)
 Pin 2		STEMMA V+ (Red)
 Pin 3		STEMMA SDA (Blue)
 Pin 4		STEMMA SCL (Yellow)
-Pin 5		Dynamixel V+ (Middle) —> Green
-Pin 6		Dynamixel TTL (Non-Striped) —> Red
+Pin 5		Dynamixel TTL 
+Pin 6		Dynamixel VCC
 Pin 7-10	Unused (Neopixel?)
 ```
 
