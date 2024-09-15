@@ -40,6 +40,17 @@ Pin 6		Dynamixel VCC
 Pin 7-10	Unused (Neopixel?)
 ```
 
+**Amplifier and Speakers**
+
+D-Ov2Evo uses a [dual 15W amp based on the TPA3110D2 amplifier chip](https://www.ebay.de/itm/375607540846?chn=ps&_ul=DE&_trkparms=ispr%3D1&amdata=enc%3A1529BfEMQRyKMHJyStuJWiw29&norover=1&mkevt=1&mkrid=707-134425-41852-0&mkcid=2&mkscid=101&itemid=375607540846&targetid=2381626844604&device=c&mktype=pla&googleloc=9042583&poi=&campaignid=21674357977&mkgroupid=167855164998&rlsatarget=pla-2381626844604&abcId=10011854&merchantid=5361933400&gad_source=1&gbraid=0AAAAAD_G4xYglry8tOLoRzYDoNKy9M3M0&gclid=Cj0KCQjwi5q3BhCiARIsAJCfuZkzm3pXPPpAXISa7Y4wAMQvCEdvr34sfPE2GqFMjwEqPDUyu37EyrYaAg1oEALw_wcB) and [CQRobot 5W 8Ohm speakers](https://www.cqrobot.com/index.php?route=product/product&product_id=1467&search=speaker&description=true). Please connect as follows:
+
+![Amp Connections](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-O%20Amp%20Connections.jpg?raw=true)
+
+* Loudspeakers get connected to the two output pin pairs
+* VCC/GND gets connected to the main power supply board using a XT30 cable
+* On the 3-prong input connector (L/GND/R), the GND pin is not strictly needed since we already have GND through the supply board, but it helps reduce noise. If you want to connect it, it goes to pin 2 of the 5-pin amp connector as shown in the image.
+* The L and R of the input connector go to either the top or bottom two pins of the speaker connector.
+
 # Self Test Concept
 
 Dynamically unstable droids like D-O depend on a couple of things to be correct before their control algorithms can work. What the control algorithm essentially does is control the droid's counterweight pitch against a setpoint, actuating the motors to achieve this and measuring pitch with the IMU. If both motors are reversed, the droid will accelerate in the wrong direction until something stops it; if the one is reversed, it will turn quicker and quicker; if the IMU is rotated there is no pitch change so the control algorithm is useless and the droid will probably not move at all, etc.
