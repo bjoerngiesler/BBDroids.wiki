@@ -18,8 +18,26 @@ Both remotes can be used together or separately, with the controlled droid being
 
 # Usage
 ## Visualizations
+
+### Center LED Coding
+The Center LEDs are the right LED on the left remote, and the left LED on the right remote. These visualize communication - because they "point at each other" if you have the remotes next to each other, they show what's going on between the remotes, and towards the droid. Blinking follows a pattern of three, each followed by a short "off" period:
+
+**Left Remote:**
+1. Status of communication to droid: **green** if droid is known and packet was sent, **blue** if droid is not known.
+2. Status of communication from right remote: **cyan** if packet received from right remote, **blank** if no packet received in this cycle, **magenta** if problem in recent reception (e.g. out of sequence, packet drop).
+3. Status of communication from droid: **white** if packet received from droid, **blank** if no packet received in this cycle, **red** if problem in a recent reception (e.g. out of sequence, packet drop).
+
+**Right Remote:**
+1. Status of communication to droid: **green** if droid is known and packet was sent, **blue** if droid is not known.
+2. Status of communication to left remote: **cyan** if left remote is known and packet was sent, **magenta** if problem in recent reception (e.g. out of sequence, packet drop)
+3. Status of communication from droid: **blank** (the droid doesn't send to the right remote).
+
+### Outer LED Coding
+
 ## Menu System
+
 ## Pairing
+
 ## Joystick Calibration
 Calibration of the two analog joysticks can be either triggered using the menu system (`Settings` -> `Calib Joy` -> `Left` / `Right`) or by holding down the joystick button while powering up any remote. On the left remote, the display and the RGB LEDs will guide you through the calibration process, while on the right remote the RGB LEDs will do the same. Here is the procedure:
 1. Both LEDs blue: Release the joystick and don't touch or move it until the LEDs blink twice
