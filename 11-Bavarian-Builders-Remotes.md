@@ -19,8 +19,16 @@ Both remotes can be used together or separately, with the controlled droid being
 # Usage
 ## Visualizations
 
-### Center LED Coding
-The Center LEDs are the right LED on the left remote, and the left LED on the right remote. These visualize communication - because they "point at each other" if you have the remotes next to each other, they show what's going on between the remotes, and towards the droid. Blinking follows a pattern of three, each followed by a short "off" period:
+### Outer LED Coding
+
+The Outer LEDs show the individual remote's status:
+* *White* during startup.
+* *Green* if all required subsystems are started and all necessary inputs are available.
+* *Yellow* if something failed, but some basic performance can still be guaranteed (this is not clearly defined but e.g. you can probably rely on the joystick and pots working, and the failed component might be the IMU).
+* *Red* if a necessary system component is not working as expected and not even degraded performance can be guaranteed.
+
+### Inner LED Coding
+The Inner LEDs are the right LED on the left remote, and the left LED on the right remote. These visualize communication - because they "point at each other" if you have the remotes next to each other, they show what's going on between the remotes, and towards the droid. Blinking follows a pattern of three, each followed by a short "off" period:
 
 **Left Remote:**
 1. Status of communication to droid: **green** if droid is known and packet was sent, **blue** if droid is not known.
@@ -32,7 +40,7 @@ The Center LEDs are the right LED on the left remote, and the left LED on the ri
 2. Status of communication to left remote: **cyan** if left remote is known and packet was sent, **magenta** if problem in recent reception (e.g. out of sequence, packet drop)
 3. Status of communication from droid: **blank** (the droid doesn't send to the right remote).
 
-### Outer LED Coding
+So in a fully paired 2-remote-and-droid threesome with no problems you should see the right LED on the left remote cycle green-cyan-white and the left LED on the right remote cycle green-cyan-blank. Watch out for reds, those mean that there is some interference somewhere.
 
 ## Menu System
 
