@@ -61,10 +61,29 @@ On the Bavarian Builders remotes, the `ControlPacket` structure is filled with t
 * Battery status
 
 ## State payload (`PACKET_TYPE_STATE`)
+**Note: This is Work in Progress**
+
+`StatePacket` payloads encode the status of several core components, as well as the way several droid subsystems are currently controlled.
+
+Component status can be one of `STATUS_OK` (all clear), `STATUS_DEGRADED` (workable but something is wrong), `STATUS_ERROR` (there is a problem which causes this component not to work), and `STATUS_CRITICAL` (take action now or something will break). The packet encodes the status of
+* The battery or batteries: `STATUS_DEGRADED` means the battery is slowly being depleted, `STATUS_ERROR` means battery power is so low that all electromechanical components are switched off, `STATUS_CRITICAL` means power is so low that the battery will be damaged if not charged immediately.
+* The drive system: `STATUS_DEGRADED` means speed is reduced, `STATUS_ERROR` means that the drive system is disabled, `STATUS_CRITICAL` means some component is damaged, or blocked and damage is imminent.
+* The servo system: `STATUS_DEGRADED` means that not all servos have been found but the ones critical to system operation are there, `STATUS_ERROR` means that servos critical to system operation have not been found, `STATUS_CRITICAL` means some component is damaged, or it is blocked and damage is imminent.
+
+Droid subsystem control can be one of `CONTROL_OFF` (not used at all), `CONTROL_RC` (fully controlled by remote control), `CONTROL_RC_FREE_ANIM` (controlled by a mix of remote control and free animation), and `CONTROL_AUTOMATIC` (fully controlled by some internal system input). Subsystems for which control is encoded this way are
+* the main drive,
+* the dome or head,
+* the arms or other appendages,
+* the sound output.
+
+This subsystem control status finds its parallel in the `CONFIG_SET_*_CONTROL_MODE` Config packet, that sets the control mode for the respective subsystem. With this scheme, it is e.g. possible to switch the dome to completely automatic control (steered by a camera in the dome or similar, and looking around), while the drive system is controlled by the remote and the arms by a mix of remote and free animation.
 
 ## Config payload (`PACKET_TYPE_CONFIG`)
+**Note: This is Work in Progress**
+
 
 ## Pairing payload (`PACKET_TYPE_PAIRING`)
+**Note: This is Work in Progress**
 
 # XBee remote control
 
