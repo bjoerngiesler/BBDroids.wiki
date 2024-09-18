@@ -8,6 +8,8 @@ There are four different packet types:
 * Configuration packets (`PACKET_TYPE_CONFIG`): These are designed to set various parameters in both the droid and the remote controls. As such, they are not sent continuously but rather for example as a reaction of some interface event the user triggers on the remote. Typically sent with requesting a receive confirmation from the protocol they are sent over.
 * Pairing packets (`PACKET_TYPE_PAIRING`): Currently the protocol does not have an option to safely pair remotes to droids, which is a (small) safety risk. In the future, this packet type will be used to implement a safe pairing mechanism.
 
+![](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/LibBB/Packet%20Structure.png?raw=true)
+
 ## Packet frame
 
 The packet frame contains the packet itself plus an 8-bit CRC calculated using the `bb::Packet::calculateCRC()` method.
