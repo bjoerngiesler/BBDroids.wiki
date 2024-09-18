@@ -20,31 +20,45 @@ The packet contains an 8-bit flags field and the 8-byte payload. The flags field
 
 * Bit 7 and 6 encode the packet type (`PACKET_TYPE_CONTROL`: 0, `PACKET_TYPE_STATE`: 1, `PACKET_TYPE_CONFIG`: 2, `PACKET_TYPE_PAIRING`: 3).
 * Bit 5 and 4 encode the packet source (`PACKET_SOURCE_LEFT_REMOTE`: 0, `PACKET_SOURCE_RIGHT_REMOTE`: 1, `PACKET_SOURCE_DROID`: 2, `PACKET_SOURCE_TEST_ONLY`: 3). The value of `PACKET_SOURCE_TEST_ONLY` can be used for protocol testing from an unspecified other source; reception of such packets will be announced but no action will be taken on their reception.
-* Bit 3, 2, and 1 encode a sequence number rising from 0 to 7, then wrapping. This number can be evaluated to diagnose packet loss through protocol or reception errors or timing problems.
+* Bit 3, 2, and 1 encode a sequence number rising from 0 to 7, then wrapping. This number can be evaluated to diagnose packet loss through protocol or reception errors or timing problems. The sequence number field is filled automatically upon send with the Runloop sequence number.
 * Bit 0 is reserved.
 
 The payload is a union field to be interpreted depending on bit 7 and 6 of the flags field, as follows:
 
 ## Control payload (`PACKET_TYPE_CONTROL`)
 
-Control packets encode five axes with a 10-bit resolution, values ranging from -512 to 511, five boolean fields encoding button press states on the remote control, and one boolean "event" field. 
+Control packets encode the following information:
+* Five axes with a 10-bit resolution, values ranging from 0 to 1023.
+* Five axes with an 8-bit resolution, values ranging from 0 to 255.
+* Eight boolean fields encoding button press states on the remote control.
+* One battery status value with a 6-bit resolution, values ranging from 0 to 63.
 
-On the Bavarian Builders remotes, these axes are filled with the following information:
+The `ControlPacket` struct contains `setAxis()` and `getAxis()` convenience methods to set and retrieve axis information in the form of floats, that will be converted to use the full value range of the respective axis. Those methods take a `Unit` parameter that can be one of the following: 
+* `UNIT_DEGREES`: 0.0 .. 360.0
+* `UNIT_DEGREES_CENTERED`: -180.0 .. 180.0
+* `UNIT_UNITY`: 0.0 .. 1.0
+* `UNIT_UNITY_CENTERED`: -1.0 .. 1.0
+* `UNIT_RAW`: Raw value, will be constrained to a value between 0 and the maximum value the axis supports.
 
-* Axis 0: Horizontal joystick motion
-* Axis 1: Vertical joystick motion
-* Axis 2: Gyro roll position
-* Axis 3: Gyro pitch position
-* Axis 4: Gyro heading position
-* Button 0: Side / Front ("index")
-* Button 1: Side / Back ("pinky")
+On the Bavarian Builders remotes, the `ControlPacket` structure is filled with the following information:
+
+* Axis 0: Horizontal joystick, increasing values mean joystick motion to the front of the remote (away from the LEDs).
+* Axis 1: Vertical joystick, increasing values mean joystick motion to the right of the remote.
+* Axis 2: Gyro roll position, 511 denoting zero roll
+* Axis 3: Gyro pitch position, 511 denoting zero pitch
+* Axis 4: Gyro heading position, 511 denoting zero heading (note this axis may drift because there is no magnetometer in the remotes)
+* Axis 5: Acceleration along X axis, in g
+* Axis 6: Acceleration along Y axis, in g
+* axis 7: Acceleration along Z (down) axis, in g
+* Button 0: Side / Back ("Pinky")
+* Button 1: Side / Front ("Index")
 * Button 2: Front / Left
 * Button 3: Front / Right
 * Button 4: Joystick push button
-
-The "event" boolean can be used to trigger events unspecified by the protocol. E.g. the accelerometer in the remote can be used to detect a shake or bump of the remote, and this can be sent as the event.
-
-The `CommandPacket` struct contains convenience methods to set and retrieve axis information in the form of floats. For ease of use, these floats are designed to be used in the range of [-1.0 .. 1.0], and are mapped to the 1024 resolution steps of the respective axis.
+* Button 5: Top / Left
+* Button 6: Top / Right
+* Button 7: Top / Confirm
+* Battery status
 
 ## State payload (`PACKET_TYPE_STATE`)
 
