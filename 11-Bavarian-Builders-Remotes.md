@@ -19,15 +19,16 @@ Both remotes can be used together or separately, with the controlled droid being
 # Usage
 ## Visualizations
 
-### Outer LED Coding
+### Status LED Coding
 
-The Outer LEDs show the individual remote's status:
+The Status LED (left on the left remote, right on the right remote) show the individual remote's status:
 * *White* during startup.
 * *Green* if all required subsystems are started and all necessary inputs are available.
 * *Yellow* if something failed, but some basic performance can still be guaranteed (this is not clearly defined but e.g. you can probably rely on the joystick and pots working, and the failed component might be the IMU).
 * *Red* if a necessary system component is not working as expected and not even degraded performance can be guaranteed.
+* *Blue* in calibration mode.
 
-### Inner LED Coding
+### Comm LED Coding
 The Inner LEDs are the right LED on the left remote, and the left LED on the right remote. These visualize communication - because they "point at each other" if you have the remotes next to each other, they show what's going on between the remotes, and towards the droid. Blinking follows a pattern of three, each followed by a short "off" period:
 
 **Left Remote:**
