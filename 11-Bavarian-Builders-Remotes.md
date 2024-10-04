@@ -16,6 +16,8 @@ The remotes emit either XBee or ESPnow (coming soon), the protocol is explained 
 
 Both remotes can be used together or separately, with the controlled droid being the judge of what to do with the control signals coming from the left and right remote respectively. The left remote is needed for pairing, parameter setting, loading / storing configurations etc. because the display is required to do this, but once set up, the right remote can be used on its own.
 
+
+
 # Usage
 ## Visualizations
 
