@@ -87,15 +87,17 @@ The routine works as follows:
 
 # Control concept
 
-## Current concept: Ballast Pitch into Speed Control into PWM
+## Current concept: Ballast Pitch Control (fixed SP) --> Speed Control --> PWM
 
 A PID controller is used to control the droid's pitch, with the setpoint set to 0 and measurement from the IMU. The speed and turn signal from the remote are added to the output of this PID controller, creating individual wheel setpoints for a PID speed controller for each drive wheel, which are responsible to regulate away friction differences. This allows for slow driving and handling different ground structures. 
 
-**FIXME Different speed control parameters for different ground surfaces?**
-
-## Future Idea: Ballast Pitch and IMU Turn into Speed Control into PWM
+## Future Idea: Ballast Pitch & IMU Turn --> Speed Control --> PWM
 
 This is currently a theoretical concept. We have an IMU to measure turn rate, and we can use it to control the droid's turn. In this mode, we do not give direct speed differences from the remote to each wheel, but the remote governs the yaw rate set point. A PID controller then turns this into differential signals for both speed-controlled wheels. This mode is something I want to try, but whether it will make any difference for the positive is doubtful. It will be sensitive to IMU heading drift, and since we have no compass correcting for it will be quite involved, like an extended Kalman filter taking encoder motion into accound.
+
+## Future Idea: Linear Quadratic Regulator
+
+[LQRs](https://en.wikipedia.org/wiki/Linear–quadratic_regulator) can co-optimize several model parameters, like speed over ground and pitch angle. Using LQR instead of PID may be easier to parametrize and yield much more dynamic results.
 
 ## Future Idea: Model Predictive Control and more advanced concepts
 
