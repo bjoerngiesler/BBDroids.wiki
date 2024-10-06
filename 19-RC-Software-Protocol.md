@@ -85,6 +85,44 @@ This subsystem control status finds its parallel in the `CONFIG_SET_*_CONTROL_MO
 ## Pairing payload (`PACKET_TYPE_PAIRING`)
 **Note: This is Work in Progress**
 
+
+***
+
+
+# Safety and Security
+
+Nothing is worse than having a droid run haywire in a crowd, or off a stage, because it lost connection to its remote control and doesn't know it, or because someone (inadvertently or intentionally) hijacked the communication to your droid. Therefore the RC protocol has a couple of features baked in that help make communication reliable and safely stop operation if it isn't.
+
+## Feature #1: Open Source
+
+Droid building is a niche activity, and a very complicated one, with many moving parts, communication partners, and a lot of DIY components. We are a small group, so we are limited in testing breadth we can do. All code has bugs. The most important safety feature is therefore opening up the source code, so that any bugs or shortcomings can be immediately found and fixed.
+
+## Safety Concept
+
+Safety is protection against bugs and random influences, e.g. congested wireless spectrum causing packet drops, or memory bugs wiping packet structure in-code.
+
+### CRC Protection - Reaction: Automatic by API
+
+All packets feature an 8-bit CRC checksum. This is in addition to the protocol checksum of any underlying stack, and doesn't just add an extra layer of safety to the communication itself but also to any memory issues in the droid - stray pointers into the packet data may cause corruption and invalid commands. The checksum is checked upon arrival; packets with broken checksum are dropped by the API (with a console warning).
+
+### Sequence Counter - Reaction: Must be implemented by client code
+
+All packets feature a 3-bit sequence counter filled by the runloop when the packets are sent out. This allows for in-sequence check of up to 8 packets, after which the sequence counter wraps, giving immediate drop recognition. The only case that cannot be detected is the extremely unlikely one of regular drops of 8 packets. **Note** Checksum errors, per the last paragraph, manifest as packet drops. Since we do not want to prescribe system reaction to packet drops, it needs to be implemented by the client code.
+
+## Security Concept - NOTE: Not implemented yet
+
+Security is protection against (intentional or accidental) spoofing, e.g. two remotes accidentally sending messages to the same droid. The concepts in this section are not yet implemented but will be in milestone 0.2.
+
+### Addressing / pairing to hardware addresses
+
+The Station Encoding described below is a filtering mechanism that allows simpler pairing in crowded situations, but it is not secure - if you neglect setting up your information in the code, or set it up incorrectly, it is possible that at a convention you find several droids with the same ID. It is therefore a good idea to do your pairing in private. After pairing is done, remotes and droids refer to each other using their hardware addresses, which are globally unique.
+
+### Encryption
+
+Even with hardware addressing, spoofing is still theoretically possible. Therefore upon pairing, the left remote generates a random encryption key that is stored by both partners. Encryption is very simple - just XORing the packet payload with the encryption key - so it does not provide hard protection, especially as it can be reconstructed from zero fields in packets by statistic analysis, but it does require a bit of criminal energy. If harder protection is required, better encryption schemes may be implemented in the future.
+
+***
+
 # XBee remote control
 
 ## Simple XBee Station Encoding
