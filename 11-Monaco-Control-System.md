@@ -7,8 +7,9 @@ The Monaco Control System (the Bavarian Builders' Remotes) form a full RC system
 * 4 buttons on the periphery of the remote (left, right, index, pinky)
 * 1 clickable joystick button
 * Right remote: 2 analog potentiometers at 8 bit resolution
-* Left remote: 1 endless analog potentiometer, 1 parameter axis in the menu at 8 bit resolution
-As an added bonus the right remote has three extra buttons on top. On the left remote these buttons are used for controlling the menu system.
+* Left remote: 1 endless analog potentiometer, 1 parameter axis in the menu at 8 bit resolution.
+
+As an added bonus the right remote has three extra buttons on top. On the left remote these buttons are used for controlling the menu system, but can be switched to be reported as regular remote buttons on long-press of the "Confirm" button.
 
 Each remote has two RGB LEDs for status, and the left remote has a 160x80 pixel OLED display for status and menu-based parametrization.
 
