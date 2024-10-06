@@ -1,6 +1,6 @@
 # Stealthy Dual 15-axis Remotes
 
-The Bavarian Builders Remotes form a full RC system for controlling many droids. Both remotes have 15 "axes" (in RC speak), made up by the following:
+The Monaco Control System (the Bavarian Builders' Remotes) form a full RC system for controlling many droids. Both remotes have 15 "axes" each (in RC speak), made up by the following:
 * 2 analog joystick axes at 10 bit resolution
 * 3 orientation axes from the internal IMU (pitch, heading, roll) at 10 bit resolution
 * 3 acceleration axes from the internal IMU (X, Y, Z) at 8 bit resolution
