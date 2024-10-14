@@ -94,6 +94,11 @@ A station (right remote or droid) can be Paired or Unpaired.
 * To pair the left/right remote set with a droid, the left remote sends a `PAIR_DROID` message to the discovered droid, containing the addresses of the left and right remotes. The left remote does not offer the option to pair with a droid if it is not paired with a right remote.
 * At this point, the remotes know each other and the droid, and the droid knows both remotes. From now on, they will only accept messages from each other.
 
+To unpair a right remote or droid, do one of the following:
+* Select `Unpair` on the left remote's menu, which sends an `UNPAIR` config packet to the corresponding partner.
+* Select `Factory Reset` on the left remote's menu, which sends a `FACTORY_RESET` config packet to the corresponding partner. This loses all parameter customization, so it's a destructive option.
+* Issue the command `xbee unpair` or `esp32 unpair` (or `factory_reset`) via the serial terminal.
+
 ### Changing Droids
 
 Changing droids does not require re-pairing, and does not go through the pairing message scheme. Rather, if the user selects a different droid in the left remote (that the remote set has been paired with), 
