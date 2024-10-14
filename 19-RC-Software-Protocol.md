@@ -83,11 +83,39 @@ This subsystem control status finds its parallel in the `CONFIG_SET_*_CONTROL_MO
 
 
 ## Pairing payload (`PACKET_TYPE_PAIRING`)
-**Note: This is Work in Progress**
+**Note: This is Work in Progress; the following describes a PLAN that has not been implemented yet.**
 
+### Paired And Unpaired Stations
+A station (right remote or droid) can be Paired or Unpaired. 
+
+* Paired stations do not accept messages from other communication partners than the ones they are pared with, including Pairing messages.
+* Unpaired stations accept Pairing messages (and only those) from any left remote. If a well-formed Pairing message is received, the station stores the information contained and transitions to Paired mode. Note that there is currently no way to protect against someone hijacking the pairing process by pairing from a different left remote than the intended one, or another device masquerading as a left remote. This is the same process as with e.g. the Spektrum remotes so Be aware of this, and test that pairing was successful and was done with the remote you intended...
+* To pair the left remote and the right remote, the left remote sends a `PAIR_REMOTES` message to the discovered right remote, containing its own address.
+* To pair the left/right remote set with a droid, the left remote sends a `PAIR_DROID` message to the discovered droid, containing the addresses of the left and right remotes. The left remote does not offer the option to pair with a droid if it is not paired with a right remote.
+* At this point, the remotes know each other and the droid, and the droid knows both remotes. From now on, they will only accept messages from each other.
+
+### Changing Droids
+
+Changing droids does not require re-pairing, and does not go through the pairing message scheme. Rather, if the user selects a different droid in the left remote (that the remote set has been paired with), 
+
+1. the left remote sends a `SELECT_DROID` message to the right remote, which the right remote reacts to by blinking twice;
+2. the left remote starts sending control messages to the newly selected droid;
+3. the left remote only reacts to state messages coming from the newly selected droid;
+4. the right remote starts sending control messages to the newly selected droid.
+
+The droid that has been deselected does not receive control messages anymore. It will continue sending state messages to the left remote, but those will not be processed anymore since they are coming from the wrong address.
+
+If the right remote was not switched on while the droid was changed, and gets switched on later while the left remote is still on, the right remote's COME_ONLINE message sent to the left remote will trigger the `SELECT_DROID` message being sent.
+
+**Caveat / Note:** If the right remote is switched off, the left remote is used to switch droids, then the left remote is switched off and the right remote is switched on, the right remote has no way of knowing about the droid change. It will still talk to the previously selected droid.
+
+### XBee Discovery
+XBee can do node discovery, and it has the option of setting 16-bit station addresses. We are basing the pairing process on this. Unpaired stations (remotes or droids) set their station address based on the XBee station encoding described at the end of the document. Paired stations set their address to `0xffff`. A Paired station can be set to Unpaired by one of the following:
+
+### ESP32 Discovery
+ESP32s cannot do node discovery. Instead, unpaired ESP32 remotes and droids broadcast NODE_PUBLISH messages every second containing their 16-bit station addresses and names. Every ESP32-based node collects a list of these stations. As soon as a station has been paired, it broadcasts a NODE_UNPUBLISH message, which causes every receiving ESP32-based node to remove it from its broadcast list. Since there is no transmission guarantee, this may lead to rare situations where the NODE_UNPUBLISH message is not received and a paired node still appears in a discovery list. Since it will not react to pairing messages anymore, this can cause confusion but no harm.
 
 ***
-
 
 # Safety and Security
 
