@@ -1,15 +1,5 @@
 # Description
 
-# Safety considerations
-
-## Battery Safety
-
-D-Ov2Evo uses quad 18650 batteries, in two 2-battery packs, for power. These are LiIon batteries with high energy density, but not LiPos. The battery packs do not include battery savers or hardware-level undervoltage or overcurrent protection, but the system hardware and software do.
-
-1. The power board has an INA219 voltage / current sensor and the software will switch drive motors off, and a bit later servo torque, if voltage drops lower than 3.2V/cell. At the same time the droid will start blaring "voltage too low". The battery status also gets reported to the remotes.
-2. 18650 cells are safe until a voltage of 2.5V, or 10V. This depends on the cell but is the max of mins that we have seen; some cells can be discharged to 1V per cell and still be charged.  The Arduino shuts off / starts brown-outing at 12V, or 2V above the worst case min voltage of the battery cells.
-3. Overcurrent protection is handled by the fuse holder on the Power Distribution board.
-
 # Systems and Wiring Diagram
 
 ![D-O Systems Diagram](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-O%20System%20Diagram.png)
@@ -118,3 +108,25 @@ IMU balancing with a PID controller always has the disadvantage that it will ove
 # Caveats
 
 * NEVER plug/unplug the neck or any neck components while the droid is switched on / has power. I have fried multiple MKR1010s doing this until I realized.
+
+# System Safety Considerations
+
+A droid is a robot, and more often than not it is one that is running in the middle of crowds of people, so it consitutes a hazard. Without diving into in-depth methods like Automotive Safety Integrity levels, we can try for a very simple ontology: A droid should not run into things or people (including running off ledges or cliffs), it should not electrocute things or people, and it should not set things or people on fire.
+
+## Safety From Running Into Things
+
+### Under Remote Control
+
+Under remote control, we assume that the droid operator is benevolent and able to control the droid. While there have been previous attempts to build a droid that you can't crash into things (using ultrasound sensors), we do not consider them here. So failure mode is reduced to the remote control not working well, or the droid not diagnosing that correctly. Please see the section on Remote Control for that.
+
+### Under Autonomous Control
+
+This is currently sci fi.
+
+## Battery Safety
+
+D-Ov2Evo uses quad 18650 batteries, in two 2-battery packs, for power. These are LiIon batteries with high energy density, but not LiPos. The battery packs do not include battery savers or hardware-level undervoltage or overcurrent protection, but the system hardware and software do.
+
+1. The power board has an INA219 voltage / current sensor and the software will switch drive motors off, and a bit later servo torque, if voltage drops lower than 3.2V/cell. At the same time the droid will start blaring "voltage too low". The battery status also gets reported to the remotes.
+2. 18650 cells are safe until a voltage of 2.5V, or 10V. This depends on the cell but is the max of mins that we have seen; some cells can be discharged to 1V per cell and still be charged.  The Arduino shuts off / starts brown-outing at 12V, or 2V above the worst case min voltage of the battery cells.
+3. Overcurrent protection is handled by the fuse holder on the Power Distribution board.
