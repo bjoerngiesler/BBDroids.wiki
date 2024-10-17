@@ -1,3 +1,15 @@
+# Description
+
+# Safety considerations
+
+## Battery Safety
+
+D-Ov2Evo uses quad 18650 batteries, in two 2-battery packs, for power. These are LiIon batteries with high energy density, but not LiPos. The battery packs do not include battery savers or hardware-level undervoltage or overcurrent protection, but the system hardware and software do.
+
+1. The power board has an INA219 voltage / current sensor and the software will switch drive motors off, and a bit later servo torque, if voltage drops lower than 3.2V/cell. At the same time the droid will start blaring "voltage too low". The battery status also gets reported to the remotes.
+2. 18650 cells are safe until a voltage of 2.5V, or 10V. This depends on the cell but is the max of mins that we have seen; some cells can be discharged to 1V per cell and still be charged.  The Arduino shuts off / starts brown-outing at 12V, or 2V above the worst case min voltage of the battery cells.
+3. Overcurrent protection is handled by the fuse holder on the Power Distribution board.
+
 # Systems and Wiring Diagram
 
 ![D-O Systems Diagram](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-O%20System%20Diagram.png)
