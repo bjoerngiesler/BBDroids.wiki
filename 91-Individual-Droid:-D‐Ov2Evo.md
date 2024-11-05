@@ -1,5 +1,33 @@
 # Description
 
+This page describes D-Ov2Evo, an evolution of [Michael Baddeley](https://www.patreon.com/c/mrbaddeley/posts)'s awesome D-Ov2 design. It takes what makes D-Ov2 great:
+* Eccentric Lazy Susan type printed drive wheels
+* Rigid body-to-neck and neck-to-head linkage with direct servo coupling
+* Lightweight head linkage and structure
+
+...and improves it by adding:
+* Fully software-controlled Dynamixel servo setup
+* Encoder motors and modern IMU for smooth and reliable drive control
+* Quick-change battery trays with 18650 batteries
+* Standardized electronics
+* Fully parametrizable software with serial and WiFi command-line consoles and parameter storage
+
+## Print Files
+
+After subscribing to Michael Baddeley's Patreon (with the intermediate tier at least), you will have access to the `EarlyBird` folder. It contains a directory called `D-Ov2` in which you will find all the original print files. Inside the `D-Ov2` directory, there should also be a directory called `DOv2Evo Bavarian Builders`. The contents of that directory are structured with the same folder structure as the original print file folder, and each subfolder contains an instructions document specifying which files to take from the original print files, which ones from the D-Ov2Evo files, how to orient them, printing materials etc.
+
+## Documentation Collection
+
+The build documentation is spread over basically three sources:
+* Your first source of info should be the instructions files on the individual component groups in the print files folder. They tell you what files to print, what materials and settings to print them in, and also contain the hardware required to assemble the individual component group.
+* There is a [video tutorial series](https://www.youtube.com/playlist?list=PLCz1VSq-ZZLTnMoo8uaHrsIGIxfJnvAiQ) over on YouTube that accompanies the build process.
+* This Wiki page is intended as a reference, for background info, drawings, connections etc. If you're hung up on a detail please refer to here.
+* Contact options:
+** If you have any questions, post in [the discussion list](https://github.com/bjoerngiesler/BBDroids/discussions) here on Github or contact us on Facebook or Instagram.
+** If you think you've found a bug or want to request a feature in the software (but only there) submit [an issue](https://github.com/bjoerngiesler/BBDroids/issues). 
+** If all else fails, feel free to drop us a line under bavarianbuilders@bavarianbuilders.net.
+** Please remember we are two dudes doing this in our rare spare time, so please cut us a bit of slack in your expectation reply frequency and jitter. :-) 
+
 # Systems and Wiring Diagram
 
 ![D-O Systems Diagram](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-O%20System%20Diagram.png)
