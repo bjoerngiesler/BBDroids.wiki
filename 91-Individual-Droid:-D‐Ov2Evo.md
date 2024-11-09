@@ -18,6 +18,10 @@ This page describes D-Ov2Evo, an evolution of [Michael Baddeley](https://www.pat
 
 After subscribing to Michael Baddeley's Patreon (with the intermediate tier at least), you will have access to the `EarlyBird` folder. It contains a directory called `D-Ov2` in which you will find all the original print files. Inside the `D-Ov2` directory, there should also be a directory called `DOv2Evo Bavarian Builders`. The contents of that directory are structured with the same folder structure as the original print file folder, and each subfolder contains an instructions document specifying which files to take from the original print files, which ones from the D-Ov2Evo files, how to orient them, printing materials etc.
 
+## BOM
+
+...is [here](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-O%20BOM.pdf). Please let us know if you find that parts are discontinued and/or think we should use an alternative better part for anything.
+
 ## Documentation Collection
 
 The build documentation is spread over basically three sources:
