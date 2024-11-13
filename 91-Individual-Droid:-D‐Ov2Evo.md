@@ -141,6 +141,7 @@ IMU balancing with a PID controller always has the disadvantage that it will ove
 
 # Caveats
 
+* Catch the head when you switch the droid off. The servo gearboxes are not strong enough to catch it themselves.
 * NEVER plug/unplug the neck or any neck components while the droid is switched on / has power. I have fried multiple MKR1010s doing this until I realized.
 
 # System Safety Considerations
