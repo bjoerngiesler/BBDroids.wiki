@@ -26,7 +26,7 @@ Both remotes can be used together or separately, with the controlled droid being
 
 ## IMU Coordinate System
 
-The remotes using a right-hand coordinate system, with X pointing to the right, Y to the front, and Z up. Angles are represented in Euler angles in Pitch, Roll, Heading order, i.e. rotation about X, then about Y, then about Z. Pitch is positive when the remote is tilted downward at the front, roll is positive when the remote is tilted downward at the left, and heading is positive when the remote is tilted counterclockwise. We try to constantly use the wording of Heading instead of Yaw because its abbreviation, H, cannot be confused with the axis Y.
+The remotes employ a right-hand coordinate system, with X pointing to the right, Y to the front, and Z up. Angles are represented in Euler angles in Pitch, Roll, Heading order, i.e. rotation about X, then about Y, then about Z. Pitch is positive when the remote is tilted downward at the front, roll is positive when the remote is tilted downward at the left, and heading is positive when the remote is tilted counterclockwise. We try to constantly use the wording of Heading instead of Yaw because its abbreviation, H, cannot be confused with the axis Y.
 
 ## Visualizations
 
