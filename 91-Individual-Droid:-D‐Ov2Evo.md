@@ -25,14 +25,14 @@ After subscribing to Michael Baddeley's Patreon (with the intermediate tier at l
 ## Documentation Collection
 
 The build documentation is spread over basically three sources:
-* Your first source of info should be the instructions files on the individual component groups in the print files folder. They tell you what files to print, what materials and settings to print them in, and also contain the hardware required to assemble the individual component group.
-* There is a [video tutorial series](https://www.youtube.com/playlist?list=PLCz1VSq-ZZLTnMoo8uaHrsIGIxfJnvAiQ) over on YouTube that accompanies the build process, talks about electronics, controller tuning, etc. etc.
-* This Wiki page is intended as a reference, for background info, drawings, connections etc. If you're hung up on a detail please refer to here.
-* Contact options:
-** If you have any questions, post in [the discussion list](https://github.com/bjoerngiesler/BBDroids/discussions) here on Github or contact us on Facebook or Instagram.
-** If you think you've found a bug or want to request a feature in the software (but only there) submit [an issue](https://github.com/bjoerngiesler/BBDroids/issues). 
-** If all else fails, feel free to drop us a line under bavarianbuilders@bavarianbuilders.net.
-** Please remember we are two dudes doing this in our rare spare time, so please cut us a bit of slack in your expectation reply frequency and jitter. :-) 
+- Your first source of info should be the instructions files on the individual component groups in the print files folder. They tell you what files to print, what materials and settings to print them in, and also contain the hardware required to assemble the individual component group.
+- There is a [video tutorial series](https://www.youtube.com/playlist?list=PLCz1VSq-ZZLTnMoo8uaHrsIGIxfJnvAiQ) over on YouTube that accompanies the build process, talks about electronics, controller tuning, etc. etc.
+- This Wiki page is intended as a reference, for background info, drawings, connections etc. If you're hung up on a detail please refer to here.
+- Contact options:
+  - If you have any questions, post in [the discussion list](https://github.com/bjoerngiesler/BBDroids/discussions) here on Github or contact us on Facebook or Instagram.
+  - If you think you've found a bug or want to request a feature in the software (but only there) submit [an issue](https://github.com/bjoerngiesler/BBDroids/issues). 
+  - If all else fails, feel free to drop us a line under bavarianbuilders@bavarianbuilders.net.
+  - Please remember we are two dudes doing this in our rare spare time, so please cut us a bit of slack in your expectation reply frequency and jitter. :-) 
 
 # Systems and Wiring Diagram
 
