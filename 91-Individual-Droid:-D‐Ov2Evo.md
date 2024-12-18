@@ -69,6 +69,7 @@ Wire#   MKR Wifi Pin    Code define        Wire color      Motor connection
 ![Flachkabelanschluss](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-O%20Neck%20Connector.jpg)
 
 ```
+Neck conn pin   Goes to
 Pin 1		STEMMA GND (Black) / Dynamixel GND (Black)
 Pin 2		STEMMA V+ (Red)
 Pin 3		STEMMA SDA (Blue)
