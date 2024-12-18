@@ -42,6 +42,7 @@ The build documentation is spread over basically three sources:
 
 **Mot1**
 ```
+Wire#   MKR Wifi Pin    Code define        Wire color      Motor connection
 1	VCC				—> Blue		—> Pololu L VCC
 2	GND				—> Green	—> Pololu L GND
 3	PinA1/D16(I)	MOT1_ENCA	—> Yellow	—> Pololu L ENCA
@@ -53,6 +54,7 @@ The build documentation is spread over basically three sources:
 
 **Mot2**
 ```
+Wire#   MKR Wifi Pin    Code define        Wire color      Motor connection
 1	VCC				—> Blue		—> Pololu R VCC
 2	GND				—> Green	—> Pololu R GND
 3	PinD7~(I)	MOT2_ENCA	—> Yellow	—> Pololu R ENCA
