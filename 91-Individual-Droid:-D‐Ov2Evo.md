@@ -12,7 +12,7 @@ This page describes D-Ov2Evo, an evolution of [Michael Baddeley](https://www.pat
 * Standardized electronics
 * Fully parametrizable software with serial and WiFi command-line consoles and parameter storage.
 
-**Note: This is not a beginner project!** D-O is small and cute but is not an easy build by any means, although we're trying to make it a lot easier. You need (a friend with) a well calibrated printer capable of printing at least PLA+, PETG, and TPU, although a printer with an enclosure is very recommended so you can print ABS or ASA. You also need some soldering skills, some skills in flashing and testing Arduino code (BTW we use PlatformIO for most of our development), and a lot of patience and frustration tolerance testing and tuning your droid. The path is hard but the reward is great.
+**Note: This is not a beginner project!** D-O is small and cute but is not an easy build by any means, although we're trying to make it a lot easier. You need (a friend with) a well calibrated printer capable of printing at least PLA+, PETG, and TPU, although a printer with an enclosure is very recommended so you can print ABS or ASA. You also need some soldering skills, some skills in flashing and testing Arduino code (BTW we use [PlatformIO](https://platformio.org) for most of our development), and a lot of patience and frustration tolerance testing and tuning your droid. The path is hard but the reward is great.
 
 ## Print Files
 
