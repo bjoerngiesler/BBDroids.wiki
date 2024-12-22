@@ -1,6 +1,6 @@
 # Console
 
-A Console (taken from Unix lingo) is a command line tool providing access to the inner workings of a software system. LibBB droids all offer at least a Serial Console, which is available using the USB port on the microcontroller and can be accessed with Arduino's Serial Monitor, PlatformIO's Terminal window or other serial terminals.
+A Console (term taken from Unix lingo) is a command line tool providing access to the inner workings of a software system. LibBB droids all offer at least a Serial Console, which is available using the USB port on the microcontroller and can be accessed with Arduino's Serial Monitor, PlatformIO's Terminal window or other serial terminals.
 
 Most LibBB droids also offer a console accessible via Wifi and a Telnet application or similar. You can access this console by connecting to the access point the droid offers, and telnet'ing to the port specified. Default access point SSID and password as well as telnet ports can be taken from the `config.h` source file.
 
