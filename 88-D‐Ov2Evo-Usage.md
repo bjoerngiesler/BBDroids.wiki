@@ -16,3 +16,7 @@
 * Flashing White: Packet came in from both remotes in the last 100ms
 
 ### Drive Mode LED
+* Off: Drive mode off
+* Blue: Drive mode on, in speed control mode, drive stick input below deadband
+* Green: Drive mode on, in position control mode (automatic after drive stick in deadband for less than configurable delay)
+* White: Drive mode on, in speed control mode, drive stick input above deadband
