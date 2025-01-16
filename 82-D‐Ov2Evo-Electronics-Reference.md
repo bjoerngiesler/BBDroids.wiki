@@ -4,28 +4,28 @@
 
 ## Cable connections and colors
 
-**Mot1**
+**Mot1 (left motor - wires on right front)**
 ```
-Wire#   MKR Wifi Pin    Code define        Wire color      Motor connection
-1	VCC				—> Blue		—> Pololu L VCC
-2	GND				—> Green	—> Pololu L GND
-3	PinA1/D16(I)	MOT1_ENCA	—> Yellow	—> Pololu L ENCA
-4	PinA2/D17(I)	MOT1_ENCB	—> White	—> Pololu L ENCB
-5	PinA0/D15	MOT1_EN		—> White	—> DRV8871 L GND (pull low)
-6	PinA3/D18~	MOT1_PWMA	—> Red		—> DRV8871 L IN1
-7	PinA4/D19~	MOT1_PWMB	—> Black	—> DRV8871 L IN2
+Wire#  MKR Wifi Pin  Code define  Connector  Wire color  Motor wire color  Motor connection
+1      VCC           N/A          L1         Red         Blue              Pololu L VCC
+2      GND           N/A          L1         Black       Green	           Pololu L GND
+3      A1/D16(I)     MOT1_ENCA    L1         White       Yellow            Pololu L ENCA
+4      A2/D17(I)     MOT1_ENCB    L1         Blue        White             Pololu L ENCB
+5      A0/D15        MOT1_EN      L2         White       - (to DRV8871)    DRV8871 L GND (pull low)
+6      A3/D18~       MOT1_PWMA    L2         Red         - (to DRV8871)    DRV8871 L IN1
+7      A4/D19~       MOT1_PWMB    L2         Black       - (to DRV8871)    DRV8871 L IN2
 ```
 
-**Mot2**
+**Mot2 (right motor - wires on left back)**
 ```
-Wire#   MKR Wifi Pin    Code define        Wire color      Motor connection
-1	VCC				—> Blue		—> Pololu R VCC
-2	GND				—> Green	—> Pololu R GND
-3	PinD7~(I)	MOT2_ENCA	—> Yellow	—> Pololu R ENCA
-4	PinD6~(I)	MOT2_ENCB	—> White	—> Pololu L ENCB
-5	PinA5/D20	MOT2_EN		—> White 	—> DRV8871 R GND (pull low)
-6	PinD2~		MOT2_PWMA	—> Red 		—> DRV8871 R IN1
-7	PinD3~		MOT2_PWMB	—> Black	—> DRV8871 R IN2
+Wire#  MKR Wifi Pin  Code define  Connector  Wire color  Motor wire color  Motor connection
+1      VCC           N/A          R1         Red         Blue              Pololu R VCC
+2      GND           N/A          R1         Black       Green	           Pololu R GND
+3      D7~(I)        MOT2_ENCA    R1         White       Yellow            Pololu R ENCA
+4      D6~(I)        MOT2_ENCB    R1         Blue        White             Pololu R ENCB
+5      D20           MOT2_EN      R2         White       - (to DRV8871)    DRV8871 R GND (pull low)
+6      D2~           MOT2_PWMA    R2         Red         - (to DRV8871)    DRV8871 R IN1
+7      D3~           MOT2_PWMB    R2         Black       - (to DRV8871)    DRV8871 R IN2
 ```
 
 **10-Pin Neck Connector**
