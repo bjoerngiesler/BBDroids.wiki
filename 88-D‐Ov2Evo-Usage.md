@@ -7,7 +7,7 @@
 * Red: Error starting up
 * Flashing Red: Low power
 * Blue: Running under USB power (i.e. servos off, drive system off)
-* Yellow: D-O subsystem started, but some other component missing (e.g. XBee communication)
+* Yellow: D-O subsystem started, but some non-critical but important component missing (e.g. XBee communication)
 * Green: Running, all OK
 
 ### Communication LED
