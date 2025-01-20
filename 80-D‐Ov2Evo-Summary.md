@@ -16,7 +16,11 @@ This page describes D-Ov2Evo, an evolution of [Michael Baddeley](https://www.pat
 
 ## Print Files
 
-After subscribing to Michael Baddeley's Patreon (with the intermediate tier at least), you will have access to the `EarlyBird` folder. It contains a directory called `D-Ov2` in which you will find all the original print files. Inside the `D-Ov2` directory, there should also be a directory called `DOv2Evo Bavarian Builders`. The contents of that directory are structured with the same folder structure as the original print file folder, and each subfolder contains an instructions document specifying which files to take from the original print files, which ones from the D-Ov2Evo files, how to orient them, printing materials etc.
+After subscribing to Michael Baddeley's Patreon (with the intermediate tier at least), you will have access to the `EarlyBird` folder. It contains a directory called `D-Ov2` in which you will find all the original print files. 
+
+Our changes to D-Ov2 can be found here: [https://github.com/bjoerngiesler/D-Ov2Evo-STL](https://github.com/bjoerngiesler/D-Ov2Evo-STL) We have Michael's express permission to post these files on GitHub as long as they do not contain the full model, and GitHub will allow better versioning as parts change and improvements are submitted. (If you have a change to a part you want to submit, please create and submit a pull request!)
+
+The contents of that GitHub are structured with the same folder structure as the original print file folder, and each subfolder contains an instructions document specifying which files to take from the original print files, which ones from the D-Ov2Evo files, how to orient them, printing materials etc.
 
 ## BOM
 
