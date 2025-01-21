@@ -12,8 +12,8 @@ Wire#  MKR Wifi Pin  Code define  Connector  Wire color  Motor wire color  Motor
 3      A1/D16(I)     MOT1_ENCA    L1         White       Yellow            Pololu L ENCA
 4      A2/D17(I)     MOT1_ENCB    L1         Blue        White             Pololu L ENCB
 5      A0/D15        MOT1_EN      L2         White       - (to DRV8871)    DRV8871 L GND (pull low)
-6      A3/D18~       MOT1_PWMA    L2         Red         - (to DRV8871)    DRV8871 L IN1
-7      A4/D19~       MOT1_PWMB    L2         Black       - (to DRV8871)    DRV8871 L IN2
+6      A3/D18~       MOT1_PWMA    L2         Black       - (to DRV8871)    DRV8871 L IN1
+7      A4/D19~       MOT1_PWMB    L2         Red         - (to DRV8871)    DRV8871 L IN2
 ```
 
 **Mot2 (right motor - wires on left back)**
