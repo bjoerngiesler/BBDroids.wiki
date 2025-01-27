@@ -21,7 +21,7 @@ The PID controller by itself does not provide driving motion, only stabilization
 
 While the droid is at rest, we do not want it to drift. The droid will recognize if there was no velocity or turn input for over half a second, and automatically switch to Position Control. This overlaid PID controller takes an average of the wheel positions (obtained from the wheel encoders) via the custom class `DOPosControlInput` and generates a velocity setpoint and an always-0 turn setpoint for the velocity controller via the custom class `DOPosControlOutput`. The setpoint for the position PID controller is generated from the current wheel position average every time the droid switches from Velocity to Position drive mode. Governing constants are `pos_kp`, `pos_ki` and `pos_kd`.
 
-**Note:** The position controller does not influence rotation, so it is possible to manually rotate the droid in place.
+**Note:** The position controller does not influence rotation, so it is possible to manually rotate the droid in place. Allowing rotation via the remote under position control does not make a lot of sense I think; it would require holding the velocity axis VERY steady. There may be a future addition where the droid starts rotating slowly under position control.
 
 ## Future Ideas
 
