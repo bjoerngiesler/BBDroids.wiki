@@ -1,5 +1,7 @@
 # Control concept
 
+![](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-O%20Drive%20Control.png)
+
 ## Current concept: Ballast Pitch Control (fixed SP) --> Speed Control --> PWM
 
 A PID controller is used to control the droid's pitch, with the setpoint set to 0 and measurement from the IMU. The speed and turn signal from the remote are added to the output of this PID controller, creating individual wheel setpoints for a PID speed controller for each drive wheel, which are responsible to regulate away friction differences. This allows for slow driving and handling different ground structures. 
