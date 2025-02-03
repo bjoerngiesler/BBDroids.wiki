@@ -15,8 +15,8 @@ You should have:
 
 **Right Bottom Board (blue PCB)**
 * The PCB itself
-* Five push buttons (we only need four, one is spare)
 * One joystick
+* Five push buttons (we only need four, one is spare)
 * One 6-pin female pin header
 * One 4-pin female pin header
 * One antenna (connected to the XBee board on the PCB)
@@ -29,11 +29,25 @@ You should have:
 
 **Left Bottom Board (yellow PCB)**
 * The PCB itself
-* Five push buttons (we only need four, one is spare)
 * One joystick
+* Five push buttons (we only need four, one is spare)
 * One 6-pin female pin header
 * One 4-pin female pin header
 * One antenna (connected to the XBee board on the PCB)
+
+## Preparation
+
+Carefully remove the antennas from the XBee modules. **Do not pull the connector straight up**, it's best to gently angle it up on the side and lever it off. Be careful!
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Remove-Antenna.jpeg" />
+</center>
+
+On the boards that have them, break off the wings. These are used for boards that have SMD soldered parts on both sides, not just on one. They should snap off easily. If you find a lot of resistance, use a pair of needle-nose pliers but grasp the wings, not the main board with it!
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Break-Off-Wings.jpeg" />
+</center>
 
 ## Bottom Board - Left Remote
 
