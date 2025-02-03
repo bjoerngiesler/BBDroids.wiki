@@ -66,10 +66,16 @@ It is a good idea to solder the parts in the order of their height - you will li
 3. 4-Pin and 6-Pin Female Headers (Picture shows Male, that is a mistake!!!)
 4. Joystick
 
-## Top Board - Left Remote
+**Note:** Make sure all components sit flush with the PCB and are straight. It is a good idea to tack on parts by soldering only one pin, then holding them down to straighten them out while re-heating the solder tack, and only then soldering the other pins. The push buttons and joystick have corrugated pins to take away mechanical strain from the solder joints. These tend to be a bit hard to push in, and it's easy to bend the more delicate connection pins if they are not sitting in their holes correctly. This is especially true for the joystick, which has ten connection pins. Make sure that all of them are seated properly before you solder any of them! Here is a picture with a correct and a bad example.
 
-## Bottom Board - Right Remote
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Button-Flush.jpeg" width="300" />
+</center>
 
-## Bottom Board - Right Remote
+## Top Board - Left Remote (Yellow PCB)
+
+## Bottom Board - Right Remote (Blue PCB)
+
+## Bottom Board - Right Remote (Blue PCB)
 
 ## Test
