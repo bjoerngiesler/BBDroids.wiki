@@ -46,7 +46,7 @@ Carefully remove the antennas from the XBee modules. **Do not pull the connector
 On the boards that have them, break off the wings. These are used for boards that have SMD soldered parts on both sides, not just on one. They should snap off easily. If you find a lot of resistance, use a pair of needle-nose pliers but grasp the wings, not the main board with it!
 
 <center>
-<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Break-Off-Wings.jpg" />
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Break-Off-Wings.JPG" width="300" />
 </center>
 
 ## Bottom Board - Left Remote
