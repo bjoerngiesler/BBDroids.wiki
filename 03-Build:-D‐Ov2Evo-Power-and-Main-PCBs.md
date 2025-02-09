@@ -45,7 +45,7 @@ There are no LEDs on the board, so use your multimeter to measure. Every XT30 co
 
 ### Mount in droid
 
-Insert the board into the printed Top Frame with the two "wings" (in the picture on top) pointing towards the hole for the on/off switch on the droid's right side. 
+Insert the board into the printed Top Frame with the two "wings" (in the picture on top) pointing towards the hole for the on/off switch on the droid's right side. Use the standoffs at the bottom of the board (left & right next to the female pin header) to fasten the board. The holes left for the standoffs should be self-tapping but you can tap them for M2.5 if you like. Use the two provided M2 mounting screws to fasten the board's "wings" left and right next to the hole for the power switch.
 
 ## Main PCB
 ### Parts
