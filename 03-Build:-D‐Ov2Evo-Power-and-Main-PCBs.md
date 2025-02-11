@@ -48,6 +48,37 @@ There are no LEDs on the board, so use your multimeter to measure. Every XT30 co
 Insert the board into the printed Top Frame with the two "wings" (in the picture on top) pointing towards the hole for the on/off switch on the droid's right side. Use the standoffs at the bottom of the board (left & right next to the female pin header) to fasten the board. The holes left for the standoffs should be self-tapping but you can tap them for M2.5 if you like. Use the two provided M2 mounting screws to fasten the board's "wings" left and right next to the hole for the power switch.
 
 ## Main PCB
-### Parts
-### Build
-### Mount in droid
+
+This is a straightforward one to build, but because it carries all of the expensive and fragile components it is recommended to take your time with testing.
+
+The main board gets components on the top and on the bottom. Let's start with the top components, adding them one by one:
+* The XT30 power connector for the servo board. Take care of polarity here! Connector's blocky end is +.
+* The dual 14pin female headers for the Arduino MKR Wifi 1010.
+* The dual 10pin female headers (2mm pitch) for the XBee.
+* The dual 8pin female headers for the DFPlayer mini.
+* The 4pin male headers and 5pin male header for the amp connections.
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Build-Main-Headers.jpeg" width=500 />
+</center>
+
+Please make sure you don't have any shorts anywhere, especially not between the two pins of the 12V connector, and that the polarity of the connector is correct.
+
+Time for a first test. Please use a bench supply if you have one, set it to 12V and low current (300mA or so), and connect it directly to the top 12V connector. The picture shows the MKR Wifi already in place, but it's actually a good idea to test without the MKR Wifi first. The board has two red LEDs marked "12V" and "5V", these should both turn on.
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Build-Main-Power.jpeg" width=500 />
+</center>
+
+Once you've made sure this works, it's time to populate the lower side of the board. Add the lower XT30 connector, again making sure you've got the polarity right, and the 3pin/4pin motor connector combinations. Every line of 7 holes for the pin headers gets a 4pin connector towards the board edge, and a 3-pin connector towards the board center. There is a small line printed on the board showing the separation.
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Build-Main-Motor-Conn-1.jpeg" width=500 />
+</center>
+
+The orientation of the pin headers is not that important; here I've used the colors of the cables to guide me. The 4-pin cable I used has red and black as pin 1 and pin 2, and if you review [the electronics reference](https://github.com/bjoerngiesler/BBDroids/wiki/82-D%E2%80%90Ov2Evo-Electronics-Reference#cable-connections-and-colors), you find that pin 1 of the connector is VCC and pin 2 is GND going to the motor encoders, so that connector was turned to match those cable colors. The 3-pin connector has ENable, PWM_A and PWM_B, and I wanted PWM_A and PWM_B red and black respectively, so that connector was turned to match those cable colors. This resulted in the rotated connectors you see here.
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Build-Main-Motor-Conn-2.jpeg" width=500 />
+</center>
+
