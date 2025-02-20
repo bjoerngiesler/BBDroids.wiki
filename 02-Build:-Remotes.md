@@ -147,6 +147,8 @@ Battery: 0.8
 * Cut all pins sticking out of the bottom of the top boards (display on the left, potentiometers on the right) **very flush**. We don't want anything sticking into the LiPo we'll be adding.
 * If you want, you can add a bit of Kapton tape covering the pins.
 * Make absolutely sure that your battery plug has the correct polarity. Here's the picture. Take a look at the trace. The switch switches the "+" connection (red cable on battery) on both remotes.
+* If your cable is the other way around, switch the pins on the connector. You can use a very small screwdriver to push in the metal tab of the individual connection and pull it out. **DO NOT SHORT CIRCUIT UNDER ANY CIRCUMSTANCES**, this is a fire hazard! Of course you need to pull out both to switch them, so they will have bare metal pins for some time. If you want to be totally sure, pull out the first one, wrap it in tape, pull out the second one and re-seat it on the other side of the connector, then remove the tape from the first one and re-seat that.
 <center>
 <img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Battery.jpeg" width="400" />
 </center>
+* The picture also shows how the battery should nestle between the top/bottom connection pins, and how the cable can be routed. This may be different based on your battery size and length of cable.
