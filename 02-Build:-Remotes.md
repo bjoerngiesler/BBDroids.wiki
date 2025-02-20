@@ -148,7 +148,14 @@ Battery: 0.8
 * If you want, you can add a bit of Kapton tape covering the pins.
 * Make absolutely sure that your battery plug has the correct polarity. Here's the picture. Take a look at the trace. The switch switches the "+" connection (red cable on battery) on both remotes.
 * If your cable is the other way around, switch the pins on the connector. You can use a very small screwdriver to push in the metal tab of the individual connection and pull it out. **DO NOT SHORT CIRCUIT UNDER ANY CIRCUMSTANCES**, this is a fire hazard! Of course you need to pull out both to switch them, so they will have bare metal pins for some time. If you want to be totally sure, pull out the first one, wrap it in tape, pull out the second one and re-seat it on the other side of the connector, then remove the tape from the first one and re-seat that.
+
 <center>
 <img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Battery.jpeg" width="400" />
 </center>
+
 * The picture also shows how the battery should nestle between the top/bottom connection pins, and how the cable can be routed. This may be different based on your battery size and length of cable.
+* Switch off the remotes before plugging them in. Buzz through the switch pins to make sure.
+* With the remotes switched off, plug the battery in, then switch on and check that the LEDs are coming on.
+* With the remotes switched on, plug them into USB until fully charged (all green boxes in display green). This can take several hours, the charging circuits are not that strong.
+
+Congratulations, you've got yourself a pair of remotes! Now watch the [video manual](https://youtu.be/f3NaBqXZa9g?si=O7ggjyFuTHZaNPSy) to pair and use them with your droid!
