@@ -72,6 +72,10 @@ It is a good idea to solder the parts in the order of their height - you will li
 <img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Button-Flush.jpeg" width="400" />
 </center>
 
+## Bottom Board - Right Remote (Blue PCB)
+
+The right remote bottom board gets exactly the same solder job as the left bottom board, but the parts are mirrored (4-pin female header left, 6-pin female header right, two buttons on left instead of right side, power switch on right instead of left side). You'll figure it out :-D 
+
 ## Top Board - Left Remote (Yellow PCB)
 
 The left remote top board has wings. Break them off carefully! 
@@ -90,10 +94,6 @@ Take care with orientation of the display - it has a MicroSD card reader on one 
 <center>
 <img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Left-Top-Done.jpeg" width="400" />
 </center>
-
-## Bottom Board - Right Remote (Blue PCB)
-
-The right remote bottom board gets exactly the same solder job as the left bottom board, but the parts are mirrored (4-pin female header left, 6-pin female header right, two buttons on left instead of right side).
 
 ## Top Board - Right Remote (Blue PCB)
 
@@ -157,5 +157,14 @@ Battery: 0.8
 * Switch off the remotes before plugging them in. Buzz through the switch pins to make sure.
 * With the remotes switched off, plug the battery in, then switch on and check that the LEDs are coming on.
 * With the remotes switched on, plug them into USB until fully charged (all green boxes in display green). This can take several hours, the charging circuits are not that strong.
+
+## Putting it all together
+
+* Add the knurled knob to the left top board's endless pot. It fits on top and gets a very small self-tapping screw on the bottom.
+* Put both top boards into the top halves of the cases and screw them in with short M2 screws.
+* Put both bottom boards into the bottom halves and screw them in with short M2 screws.
+* Add the batteries, seating them in carefully.
+* Assemble the top and bottom halves of both cases, making sure you don't pinch batteries or cables.
+* Secure top and bottom halves with long M2.5 screws.
 
 Congratulations, you've got yourself a pair of remotes! Now watch the [video manual](https://youtu.be/f3NaBqXZa9g?si=O7ggjyFuTHZaNPSy) to pair and use them with your droid!
