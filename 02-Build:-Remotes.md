@@ -91,7 +91,27 @@ Take care with orientation of the display - it has a MicroSD card reader on one 
 <img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Left-Top-Done.jpeg" width="400" />
 </center>
 
-When you're finished with the left remote top and bottom boards, please follow these steps to test:
+## Bottom Board - Right Remote (Blue PCB)
+
+The right remote bottom board gets exactly the same solder job as the left bottom board, but the parts are mirrored (4-pin female header left, 6-pin female header right, two buttons on left instead of right side).
+
+## Top Board - Right Remote (Blue PCB)
+
+The right remote top board only gets two potentiometers (on the top of the board) and two pin headers (on the bottom). This should be an easy solder.
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Right-Top-Parts.jpeg" width="400" />
+</center>
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Right-Top-Done.jpeg" width="400" />
+</center>
+
+
+## Test
+
+When you're finished with both remotes top and bottom boards, please follow these steps to test. We'll start with the left remote.
+
 * **DO NOT CONNECT THE BATTERY YET!**
 * Plug the top board into the bottom board using the 4-pin and 6-pin header
 * Connect the remote to your PC with a USB-C cable. You should see the display turn on with the Bavarian Builders logo, and switch over to a QR code. If you don't, disconnect immediately and check all joints.
@@ -120,9 +140,13 @@ Battery: 0.8
 ```
 * If you see no "Error" messages, you're fine :-) You should also by now see the remote schematic on the display. Please refer to the video manual and play around with it.
 * If you do see "Error" messages, please check all connections. If everything is OK, please ask in the Facebook group, but please include the full text of the above output.
+* Do the same with the right remote. No display here, but the console output should be the same.
 
-## Bottom Board - Right Remote (Blue PCB)
+## Adding the battery
 
-## Bottom Board - Right Remote (Blue PCB)
-
-## Test
+* Cut all pins sticking out of the bottom of the top boards (display on the left, potentiometers on the right) **very flush**. We don't want anything sticking into the LiPo we'll be adding.
+* If you want, you can add a bit of Kapton tape covering the pins.
+* Make absolutely sure that your battery plug has the correct polarity. Here's the picture. Take a look at the trace. The switch switches the "+" connection (red cable on battery) on both remotes.
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Battery.jpeg" width="400" />
+</center>
