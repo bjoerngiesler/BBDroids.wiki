@@ -74,6 +74,53 @@ It is a good idea to solder the parts in the order of their height - you will li
 
 ## Top Board - Left Remote (Yellow PCB)
 
+The left remote top board has wings. Break them off carefully! 
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Left-Top-Board.jpeg" width="400" />
+</center>
+
+The side with the SMD soldered push buttons is the top side. This gets the display, which is soldered on from the bottom. The male pin headers will stick out the bottom, so they are soldered on top.
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Left-Top-Parts.jpeg" width="400" />
+</center>
+
+Take care with orientation of the display - it has a MicroSD card reader on one side with a metal SD card holder (that we don't use), that part is going to the bottom of the board. Please refer to the following picture taken from the underside of the board.
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Remotes/Build-Remotes-Left-Top-Done.jpeg" width="400" />
+</center>
+
+When you're finished with the left remote top and bottom boards, please follow these steps to test:
+* **DO NOT CONNECT THE BATTERY YET!**
+* Plug the top board into the bottom board using the 4-pin and 6-pin header
+* Connect the remote to your PC with a USB-C cable. You should see the display turn on with the Bavarian Builders logo, and switch over to a QR code. If you don't, disconnect immediately and check all joints.
+* Flash the software (https://github.com/bjoerngiesler/BBDroids/wiki/01-Build:-Software)
+* Open a serial console (Ctrl Alt S, or the little plug icon at the top right of the window)
+* Wait until you get a "> " prompt
+* Enter "remote status". You should get a response like this: 
+```
+> remote status
+Sequence number: 339
+Addressing:
+        This remote:  0x13a200:4216c9d6
+        Other remote: 0x13a200:4216c94e
+        Droid:        0x13a200:421cb95f
+Joystick:
+        Hor: Raw 1812   normalized 0.00 calib [ 192..1875..4028]
+        Ver: Raw 2368   normalized 0.00 calib [ 296..2274..3888]
+IMU: OK
+        Rotation             Pitch: 165.81 Roll: -7.50 Heading: 67.36
+        Raw Acceleration     X:0.135986 Y:0.240845 Z:-0.954834
+        Grav-corrected accel X:0.005445 Y:-0.002135 Z:0.006374
+Buttons: 1:_ 2:_ 3:_ 4:_ Joy:_ Confirm:_ Left:_ Right:_
+Potentiometer 1: 0.0
+Potentiometer 2: 0.0
+Battery: 0.8
+```
+* If you see no "Error" messages, you're fine :-) You should also by now see the remote schematic on the display. Please refer to the video manual and play around with it.
+* If you do see "Error" messages, please check all connections. If everything is OK, please ask in the Facebook group, but please include the full text of the above output.
+
 ## Bottom Board - Right Remote (Blue PCB)
 
 ## Bottom Board - Right Remote (Blue PCB)
