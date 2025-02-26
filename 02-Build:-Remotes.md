@@ -162,6 +162,7 @@ Battery: 0.8
 
 * Add the knurled knob to the left top board's endless pot. It fits on top and gets a very small self-tapping screw on the bottom.
 * Put both top boards into the top halves of the cases and screw them in with short M2 screws.
+* Reconnect the antennas to the XBees (the smaller SMD daughter boards, not the ESP32s!) on both bottom boards. If you want you can stick the antennas into the bottom halves of the cases, they are self-adhesive, but that's not a must.
 * Put both bottom boards into the bottom halves and screw them in with short M2 screws.
 * Add the batteries, seating them in carefully.
 * Assemble the top and bottom halves of both cases, making sure you don't pinch batteries or cables.
