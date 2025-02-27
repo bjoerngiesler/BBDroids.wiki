@@ -30,6 +30,18 @@ The remotes employ a right-hand coordinate system, with X pointing to the right,
 
 ## Visualizations
 
+## Incremental Rotation
+
+This is a very practical feature to control 3-DOF joints like D-O's head. It is active by default.
+
+If the feature is inactive (we're starting here because it's easier to explain), the remote continually sends its orientation in space, relative to the orientation it had when it was switched on. (It will also accumulate some drift around the "up" axis because we do not have a magnetometer in the remotes, so it has no way of correcting to absolute north.) For certain applications this is very useful, but usually you want to control a joint with the remote picking off at zero, and with incremental rotation turned off you will be controlling the droid based on where *you* are oriented, not based on where the *droid* is oriented.
+
+When incremental rotation is active, it is tied to one of the remote's buttons. As long as that button is not pushed and held, the remote axes reflecting IMU rotation (axes 2, 3, and 4) will output zero. When you push the button, the remote makes note of the orientation it had when the button was pushed, and outputs rotation values relative to that orientation. This means you can hold the remote any way you please, push the button, and control a joint by just rotating your hand.
+
+Incremental rotation is configured in the "Left Remote" or "Right Remote" menu. It can be disabled or tied to button 1, 2, 3, or 4.
+
+## Incremental Translation
+
 ### Status LED Coding
 
 The Status LED (left on the left remote, right on the right remote) show the individual remote's status:
