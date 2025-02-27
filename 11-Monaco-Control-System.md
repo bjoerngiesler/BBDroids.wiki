@@ -30,6 +30,8 @@ The remotes employ a right-hand coordinate system, with X pointing to the right,
 
 ## Visualizations
 
+To be added.
+
 ## Incremental Rotation
 
 This is a very practical feature to control 3-DOF joints like D-O's head. It is active by default.
@@ -41,6 +43,8 @@ When incremental rotation is active, it is tied to one of the remote's buttons. 
 Incremental rotation is configured in the "Left Remote" or "Right Remote" menu. It can be disabled or tied to button 1, 2, 3, or 4.
 
 ## Incremental Translation
+
+To be added - feature hasn't been implemented yet.
 
 ### Status LED Coding
 
