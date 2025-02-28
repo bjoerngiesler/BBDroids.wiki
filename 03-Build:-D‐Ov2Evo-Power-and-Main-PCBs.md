@@ -82,3 +82,18 @@ The orientation of the pin headers is not that important; here I've used the col
 <img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Build-Main-Motor-Conn-2.jpeg" width=500 />
 </center>
 
+## Troubleshooting
+
+### How to find out what isn't working
+
+Please use [the console](https://github.com/bjoerngiesler/BBDroids/wiki/06-Use:-Software#console) to diagnose problems. 
+
+### Mainboard: XBee not responding
+
+
+
+### Problem not fixed?
+
+We have 
+
+Please do this always before you ask about any perceived p
