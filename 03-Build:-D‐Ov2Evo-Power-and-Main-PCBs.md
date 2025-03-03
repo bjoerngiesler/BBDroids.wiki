@@ -84,8 +84,16 @@ The orientation of the pin headers is not that important; here I've used the col
 
 ### Mount in Droid 
 
+* Add the Arduino (USB port on the edge of the board), the Dynamical shield (Dynamixel connectors over the USB port), the XBee (diagonal part aligned with the two diagonal lines on the board) and the MP3 player (SD card slot pointing outward). * Add an XT30 connector to the input side of a 12V BEC and connect it to the upward pointing XT30 connector on the main board. The other side goes into the screw terminals of the Dynamixel shield.
+* Make sure the jumper on top of the Dynamixel shield is set to "VIN".
+* Make sure the small switch next to the XBee is switched to the side pointing towards the diagonal end of the XBee.
+* Add an antenna to the XBee.
+* Connect the Power and Main Boards with an XT30 power cable (male-male) and an I2C cable. Note that all the I2C outlets are interconnected, so it doesn't matter where you plug it in - there are two sockets on the main board and a total of four on the power board and IMU.
+* Mount the board in the droid.
 
-Please use [the console](https://github.com/bjoerngiesler/BBDroids/wiki/06-Use:-Software#console) to diagnose problems. Initially, do not power the droid with batteries, only hook it up to your computer using the USB port on the MKR Wifi 1010, and open a serial console. Type `status`. You should see an output like
+## Initial Software Test
+
+Initially, do not power the droid with batteries, only hook it up to your computer using the USB port on the MKR Wifi 1010, and open a serial console. Type `status`. You should see an output like
 
 ```
 System status:
@@ -99,9 +107,70 @@ d-o (D-O Main System): stopped, batt: 0.29V -0.30mA, servos not started, motors:
 
 This shows you that the subsystems `console`, `runloop`, `wifi` and `xbee` are started and operational, while `servos` and `d-o` are not. We don't expect them to, because `servos` depends on battery power (currently off) and `d-o` depends on battery power and `servos`. 
 
-If you see `console`, `runloop` or `wifi` not being operational, please be in touch; these only depend on the MKR Wifi itself and the software, if they are not working somethbing is likely 
+If you see `console`, `runloop` or `wifi` not being operational, please be in touch; these only depend on the MKR Wifi itself and the software, if they are not working something is likely amiss with either software or Arduino.
+
+The important things to look out for at this time are the status of the `xbee` and `d-o` subsystems. 
+
+### XBee Subsystem Troubleshooting
+
+`xbee` should report as being started. If it is not, make sure that the small switch on the mainboard next to the XBee board is switched towards the diagonal side of the XBee. Enter `xbee start`. You should see something like this --
+
+```
+> xbee start
+Starting xbee...auto-detecting BPS... 115200...Entering AT mode.
+Successfully entered AT Mode
+Success.
+Found XBee at address: 13A200:421CB95F (0x13a200:421cb95f) Firmware version: 200D
+MM response: 3
+MM=3 response: OK
+RR response: 0
+Sending "ATCH=19"
+Sending "ATID=3332"
+Sending "ATMY=1000"
+Sending "ATNIGeneric D-O"
+Sending "ATNT=64"
+Sending "ATWR"
+Sending "ATAP=2"
+Sending "ATCN"
+OK
+
+>
+```
+
+If you instead see something like this:
+
+```
+
+> xbee start
+Starting xbee...auto-detecting BPS... 115200...Entering AT mode.
+no response to +++
+9600...Entering AT mode.
+no response to +++
+57600...Entering AT mode.
+no response to +++
+19200...Entering AT mode.
+no response to +++
+28800...Entering AT mode.
+no response to +++
+38400...Entering AT mode.
+no response to +++
+76800...Entering AT mode.
+no response to +++
+failed.
+HW dependency missing
+
+>
+```
+
+this means that it's trying to unsuccessfully find the XBee at different baud rates. Please remove power and USB from the droid and use a multimeter to make sure these connections are working, and there are no shorts.
+
+<center>
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Test-MKRWifi-XBee.jpg" width="500" />
+</center>
 
 ## Troubleshooting
+
+Please use [the console](https://github.com/bjoerngiesler/BBDroids/wiki/06-Use:-Software#console) to diagnose problems.
 
 ### How to find out what isn't working
 
