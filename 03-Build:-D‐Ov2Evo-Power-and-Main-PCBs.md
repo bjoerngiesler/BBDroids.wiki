@@ -110,6 +110,8 @@ This shows you that the subsystems `console`, `runloop`, `wifi` and `xbee` are s
 If you see `console`, `runloop` or `wifi` not being operational, please be in touch; these only depend on the MKR Wifi itself and the software, if they are not working something is likely amiss with either software or Arduino.
 
 The important things to look out for at this time are the status of the `xbee` and `d-o` subsystems. 
+* If `xbee` is not started and operational, please see "XBee Subsystem Troubleshooting" below.
+* The `d-o` line should show a section on `batt` with a voltage and current rating, and it should show a line saying `IMU OK`. If you see `batt: not available` or `IMU Error`, please see "I2C Components Troubleshooting" below. 
 
 ### XBee Subsystem Troubleshooting
 
@@ -167,3 +169,19 @@ this means that it's trying to unsuccessfully find the XBee at different baud ra
 <center>
 <img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Test-MKRWifi-XBee.jpg" width="600" />
 </center>
+
+If you are sure everything is connected correctly and has power, and the switch is correct, try `xbee start` again. If it's still not working, please be in touch.
+
+### I2C Components Troubleshooting
+
+If the battery meter and IMU do not respond, please double check that the I2C cable is OK and plugged in correctly. Check whether the IMU board LED is on. If it is, then at least power is going through I2C. Please enter `scan_i2c`, the output should look like this:
+
+```
+> scan_i2c
+Found device at 0x40
+Found device at 0x60
+Found device at 0x6a
+Found device at 0x6b
+
+> 
+```
