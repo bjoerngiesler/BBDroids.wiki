@@ -165,23 +165,5 @@ HW dependency missing
 this means that it's trying to unsuccessfully find the XBee at different baud rates. Please remove power and USB from the droid and use a multimeter to make sure these connections are working, and there are no shorts.
 
 <center>
-<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Test-MKRWifi-XBee.jpg" width="500" />
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Test-MKRWifi-XBee.jpg" width="600" />
 </center>
-
-## Troubleshooting
-
-Please use [the console](https://github.com/bjoerngiesler/BBDroids/wiki/06-Use:-Software#console) to diagnose problems.
-
-### How to find out what isn't working
-
-
-
-### Mainboard: XBee not responding
-
-
-
-### Problem not fixed?
-
-We have 
-
-Please do this always before you ask about any perceived p
