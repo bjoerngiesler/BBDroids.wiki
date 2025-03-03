@@ -82,11 +82,30 @@ The orientation of the pin headers is not that important; here I've used the col
 <img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Build-Main-Motor-Conn-2.jpeg" width=500 />
 </center>
 
+### Mount in Droid 
+
+
+Please use [the console](https://github.com/bjoerngiesler/BBDroids/wiki/06-Use:-Software#console) to diagnose problems. Initially, do not power the droid with batteries, only hook it up to your computer using the USB port on the MKR Wifi 1010, and open a serial console. Type `status`. You should see an output like
+
+```
+System status:
+console (Console interaction facility): started, operational
+runloop (Main runloop): started, operational
+wifi (Wifi comm module (uninitialized)): started, operational
+xbee (Communication via XBee 802.5.14): started, operational
+servos (Dynamixel subsystem): stopped
+d-o (D-O Main System): stopped, batt: 0.29V -0.30mA, servos not started, motors: L Err 0, R Err 0, IMU OK
+```
+
+This shows you that the subsystems `console`, `runloop`, `wifi` and `xbee` are started and operational, while `servos` and `d-o` are not. We don't expect them to, because `servos` depends on battery power (currently off) and `d-o` depends on battery power and `servos`. 
+
+If you see `console`, `runloop` or `wifi` not being operational, please be in touch; these only depend on the MKR Wifi itself and the software, if they are not working somethbing is likely 
+
 ## Troubleshooting
 
 ### How to find out what isn't working
 
-Please use [the console](https://github.com/bjoerngiesler/BBDroids/wiki/06-Use:-Software#console) to diagnose problems. 
+
 
 ### Mainboard: XBee not responding
 
