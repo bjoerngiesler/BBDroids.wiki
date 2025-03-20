@@ -1,6 +1,6 @@
 # FAQ
 
-## First Diagnostics _before asking for help_
+## _BEFORE ASKING FOR HELP_, do this:
 Our software tries to self-diagnose everything and put out information on the LEDs, the loudspeaker / amp (if it can), and on the serial console. Please follow these steps:
 1. Start the droid in the station, with USB connected and a serial console opened, and observe what you see on the serial console.
 2. Use the `status` command to see if the `xbee`, `servos` and `d-o` subsystems are started and operational. If they are not, type `xbee start`, `servos start` and/or `d-o start` (depending on the subsystem that isn't running) and observe the output.
