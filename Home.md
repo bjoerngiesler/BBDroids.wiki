@@ -29,4 +29,4 @@ I hope I'm not making things too complicated, but here's the thing: We intend to
 * [Writing LibBB Applications](https://github.com/bjoerngiesler/BBDroids/wiki/91-LibBB-Applications-%E2%80%90-Writing-Your-Own-Droid-Code)
 
 # Other Stuff
-* 
+* [Papers and Links](https://github.com/bjoerngiesler/BBDroids/wiki/99-Papers-and-Links)
