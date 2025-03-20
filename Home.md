@@ -25,7 +25,7 @@ I hope I'm not making things too complicated, but here's the thing: We intend to
 * [D-Ov2Evo Motion Tuning](https://github.com/bjoerngiesler/BBDroids/wiki/23-D%E2%80%90Ov2Evo:-Tuning-and-Parametrization) - tells you how to make your D-O droid behave exactly the way you want it to.
 * [D-Ov2Evo Sounds](https://github.com/bjoerngiesler/BBDroids/wiki/24-D%E2%80%90Ov2Evo:-Sounds) - contains an overview over the SD card structure and how D-O looks for sounds to play.
 * [D-Ov2Evo Usage](https://github.com/bjoerngiesler/BBDroids/wiki/25-D%E2%80%90Ov2Evo:-Usage) - tells you how to drive and operate your droid.
-* [D-Ov2Evo Caveats and FAQ](https://github.com/bjoerngiesler/BBDroids/wiki/26-D%E2%80%90Ov2Evo:-Caveats---FAQ-%E2%80%90-READ-THIS) - is **ESSENTIAL READING** before you operate your droid, because it contains a list of what-could-possibly-go-wrong, and a list of problems others have had before you.
+* [D-Ov2Evo Caveats and FAQ](https://github.com/bjoerngiesler/BBDroids/wiki/26-D%E2%80%90Ov2Evo:-Caveats-and--FAQ-%E2%80%90-READ-THIS) - is **ESSENTIAL READING** before you operate your droid, because it contains a list of what-could-possibly-go-wrong, and a list of problems others have had before you.
 * [D-Ov2Evo Electronics Reference](https://github.com/bjoerngiesler/BBDroids/wiki/28-D%E2%80%90Ov2Evo:-Electronics-Reference) - has all the details on cabling, pin connections, cable colors, etc.
 * [D-Ov2Evo Control Concept Reference](https://github.com/bjoerngiesler/BBDroids/wiki/29-D%E2%80%90Ov2Evo:-Control-Concept-Reference) - has the details on which parameters affect D-O's motion in which way.
 
