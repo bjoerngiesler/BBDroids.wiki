@@ -14,7 +14,7 @@ I hope I'm not making things too complicated, but here's the thing: We intend to
 # The D-Ov2Evo Droid
 * [D-Ov2Evo Summary](https://github.com/bjoerngiesler/BBDroids/wiki/20-D%E2%80%90Ov2Evo:-Summary) - has the BOM, documentation collection etc. for the D-Ov2Evo droid.
 * [D-Ov2Evo Power and Main Board Build Instructions](https://github.com/bjoerngiesler/BBDroids/wiki/21-D%E2%80%90Ov2Evo:-Power-and-Main-PCBs-Build-Instructions) - has instructions how to build the electronics for D-Ov2Evo (which are the same as the electronics for BB8 and likely other droids later).
-* [D-Ov2Evo Hardware Build Instructions](https://github.com/bjoerngiesler/BBDroids/wiki/22-D%E2%80%90Ov2Evo:-Hardware-Build-Step%E2%80%90By%E2%80%90Step-Instructions) - has step-by-step instructions on how to build the (3D printed) hardware for the D-Ov2Evo droid.
+* [D-Ov2Evo Hardware Build Instructions](https://github.com/bjoerngiesler/BBDroids/wiki/22-D%E2%80%90Ov2Evo:-Hardware-Build-Step%E2%80%90By%E2%80%90Step-Instructions) - tells you where to find step-by-step instructions on how to build the (3D printed) hardware for the D-Ov2Evo droid.
 * [D-Ov2Evo Motion Tuning](https://github.com/bjoerngiesler/BBDroids/wiki/23-D%E2%80%90Ov2Evo:-Tuning-and-Parametrization) - tells you how to make your D-O droid behave exactly the way you want it to.
 * [D-Ov2Evo Sounds](https://github.com/bjoerngiesler/BBDroids/wiki/24-D%E2%80%90Ov2Evo:-Sounds) - contains an overview over the SD card structure and how D-O looks for sounds to play.
 * [D-Ov2Evo Usage](https://github.com/bjoerngiesler/BBDroids/wiki/25-D%E2%80%90Ov2Evo:-Usage) - tells you how to drive and operate your droid.
