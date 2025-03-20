@@ -1,8 +1,30 @@
 # FAQ
 
+## Basic Diagnostics
+
+### First Diagnostics **before** asking for help:
+Our software tries to self-diagnose everything and put out information on the LEDs, the loudspeaker / amp (if it can), and on the serial console. Please follow these steps:
+1. Start the droid in the station, with USB connected and a serial console opened, and observe what you see on the serial console.
+2. Use the `status` command to see if the `xbee`, `servos` and `d-o` subsystems are started and operational. If they are not, type `xbee start`, `servos start` and/or `d-o start` (depending on the subsystem that isn't running) and observe the output.
+3. If you see messages that point towards the XBee, Servos, or D-O subsystem are not starting up or missing relevant components, check if those components are connected (with a multimeter) and the solder joints are sound.
+4. By now you should have a good idea of where the error lies, and likely already fixed it. If not, please contact us for support in the [Bavarian Builders Droids Facebook group](https://www.facebook.com/groups/8882143845156317).
+
 ## Droid Driving
-* **My droid is accelerating off in a straight line and can't be stopped!** Your motors or encoders are reversed, so as the speed controllers try to accelerate in one direction, what they see is the encoders running in the other direction, so they accelerate faster and faster. This is usually caught by the selftest, so you likely haven't run the selftest with the droid on the floor but in the station. Please check [the Electronics Reference](https://github.com/bjoerngiesler/BBDroids/wiki/28-D%E2%80%90Ov2Evo:-Electronics-Reference) on which wires to reverse. Reverse **ONLY** the motors **OR** the encoders, not both!
-* **My droid rocks forwards and backwards more and more extremely and can't be stopped!** Your 
+### My droid is accelerating off in a straight line and can't be stopped!
+Your motors **OR** encoders are **BOTH** reversed, so as the speed controllers try to accelerate in one direction, what they see is the encoders running in the other direction, so they accelerate faster and faster. This is usually caught by the selftest, so you likely haven't run the selftest with the droid on the floor but in the station. Please check [the Electronics Reference](https://github.com/bjoerngiesler/BBDroids/wiki/28-D%E2%80%90Ov2Evo:-Electronics-Reference) on which wires to reverse. Reverse **ONLY** the motors **OR** the encoders, not both! To determine which to reverse, observe if the wheels drive forward or backwards in the selftest routine. They should drive forwards (to determine the front of the droid, note that the neck connects to the left). If they do, reverse the encoders. If they don't, reverse the motors.
+
+### My droid rocks forwards and backwards more and more extremely and can't be stopped!
+Your motors **AND** encoders are **BOTH** reversed, so as the droid tries to balance driving in one direction, it's actually moving in the direction where the off-balance gets worse, causing more and more violent swinging. This is usually caught by the selftest, so you likely haven't run the selftest with the droid on the floor but in the station. Please check [the Electronics Reference](https://github.com/bjoerngiesler/BBDroids/wiki/28-D%E2%80%90Ov2Evo:-Electronics-Reference) on which wires to reverse. Reverse **BOTH** the motors **AND** the encoders!
+
+### My droid drives backwards when I press forward on the remote!
+This is a very weird issue that can really only be caused by both motors and encoders being reversed _and the IMU turned 180°_. The selftest cannot detect this unfortunately because with a rotated IMU it thinks that forwards is backwards. With our electronics, you can't really mount the IMU in the wrong way, but we have actually seen at least one IMU that had the actual chip reversed (don't you love AliExpress). Here your only options are buying a different IMU or changing the line `imu_.setRotationAroundZ(bb::IMU::ROTATE_90);` in `DODroid.cpp` to `imu_.setRotationAroundZ(bb::IMU::ROTATE_270);` You also need to reverse both motors and encoders.
+
+## Sound
+### I don't get any sound in the selftest routine!
+* Make sure all connections between Arduino and DFPlayer, DFPlayer and amp, and amp and speakers are good. 
+* Make sure the amp has power.
+* Make sure you are using a brand name SD card, it is firmly inserted, and the [Sounds ZIP file](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-Ov2Evo%20Sounds.zip) is unpacked in the root folder of the SD card. 
+* If you're on Mac, make sure you have removed all dot files from the SD card.
 
 # Caveats
 
