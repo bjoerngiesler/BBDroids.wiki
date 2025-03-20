@@ -12,7 +12,18 @@ D-Ov2Evo is an evolution of [Michael Baddeley](https://www.patreon.com/c/mrbadde
 * Standardized electronics
 * Fully parametrizable software with serial and WiFi command-line consoles and parameter storage.
 
-**Note: This is not a beginner project!** D-O is small and cute but is not an easy build by any means, although we're trying to make it a lot easier. You need (a friend with) a well calibrated printer capable of printing at least PLA+, PETG, and TPU, although a printer with an enclosure is very recommended so you can print ABS or ASA. You also need some soldering skills, some skills in flashing and testing Arduino code (BTW we use [PlatformIO](https://platformio.org) for most of our development), and a lot of patience and frustration tolerance testing and tuning your droid. The path is hard but the reward is great.
+## D-Ov2Evo is Not A Beginner Project.
+
+**WE MEAN IT.** 
+
+D-O is small and cute but is not an easy build by any means, although we're trying to make it a lot easier. You need at least:
+* (A friend with) A well calibrated printer capable of printing at least PLA+, PETG, and TPU, although a printer with an enclosure is very recommended so you can print ABS or ASA. 
+* Some soldering skills. Our electronics come pre-soldered with the SMD parts but you will need to solder some through hole components. Issues caused by bad solder connections are very hard to debug remotely. [Adafruit has an excellent soldering tutorial.](https://learn.adafruit.com/adafruit-guide-excellent-soldering)
+* Basic skills with a multimeter, for checking connections ("buzzing through") and measuring voltages, resistance and currents.
+* Some skills in flashing and testing Arduino code (BTW we use [PlatformIO](https://platformio.org) for most of our development).
+* A lot of patience and frustration tolerance testing and tuning your droid. The path is hard but the reward is great.
+
+The reason why we write the above is that this is a project run by two people, who both have demanding long hour day jobs and sometimes like to tinker on non-D-O things. Remotely tracking down and support issues that stem from lack the required skills mentioned above is taking up time that we then cannot invest to help tune your droid's motion parameters to make it look just right. So please do yourself a favor and only tackle this project if you are confident about your proficiency in the above skills.
 
 ## Print Files
 
@@ -42,7 +53,9 @@ The build documentation is spread over basically three sources:
 
 Dynamically unstable droids like D-O depend on a couple of things to be correct before their control algorithms can work. What the control algorithm essentially does is control the droid's counterweight pitch against a setpoint, actuating the motors to achieve this and measuring pitch with the IMU. If both motors are reversed, the droid will accelerate in the wrong direction until something stops it; if the one is reversed, it will turn quicker and quicker; if the IMU is rotated there is no pitch change so the control algorithm is useless and the droid will probably not move at all, etc.
 
-To make sure all systems are aligned correctly, D-O has a selftest method that is called at every startup, or can be triggered manually by the `d-o selftest` command in the console. **For the selftest, D-O needs a bit of room!** 
+To make sure all systems are aligned correctly, D-O has a selftest method that is called at every startup, or can be triggered manually by the `d-o selftest` command in the console. 
+
+Please make sure you run the selftest with the droid on the ground. **D-O needs a bit of room!** It is not important to have the neck screwed on, the selftest will diagnose this and make the necessary adjustments, but you should only run the selftest in the base if you are already familiar with your droid. The reason is that the droid needs the IMU output in order to be able to tell whether it is actually driving in the right direction when the left and right motors are being run; when it does not see large enough IMU motion it will conclude that it is in the base, but it will not be able to diagnose reversed motors and encoders.
 
 The routine works as follows:
 
