@@ -7,4 +7,6 @@ I hope I'm not making things too complicated, but here's the thing: We intend to
 * [Using Droid and Remote Software](https://github.com/bjoerngiesler/BBDroids/wiki/02-General:-Using-Droid-and-Remote-Software) - this introduces concepts all the BBDroids software relies on: serial and wifi consoles, running / stopping subsystems, system status, parameters, persistent storage, ...
 
 # Remote Controls
-* [Remote Control Summary](https://github.com/bjoerngiesler/BBDroids/wiki/10-Remotes:-Summary)
+* [Remote Control Summary](https://github.com/bjoerngiesler/BBDroids/wiki/10-Remotes:-Summary) - Introduces some core concepts about our remote controls that will help you understand how they operate.
+* [Building the Remote Controls](https://github.com/bjoerngiesler/BBDroids/wiki/11-Remotes:-Building-the-Hardware) - describes how to build and test the RC hardware.
+* [Remote Control Usage](https://github.com/bjoerngiesler/BBDroids/wiki/12-Remotes:-Usage) - has usage instructions for the Remote Controls.
