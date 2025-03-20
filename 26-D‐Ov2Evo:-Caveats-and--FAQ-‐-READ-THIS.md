@@ -1,3 +1,9 @@
+# FAQ
+
+## Droid Driving
+* **My droid is accelerating off in a straight line and can't be stopped!** Your motors or encoders are reversed, so as the speed controllers try to accelerate in one direction, what they see is the encoders running in the other direction, so they accelerate faster and faster. This is usually caught by the selftest, so you likely haven't run the selftest with the droid on the floor but in the station. Please check [the Electronics Reference](https://github.com/bjoerngiesler/BBDroids/wiki/28-D%E2%80%90Ov2Evo:-Electronics-Reference) on which wires to reverse. Reverse **ONLY** the motors **OR** the encoders, not both!
+* **My droid rocks forwards and backwards more and more extremely and can't be stopped!** Your 
+
 # Caveats
 
 * Catch the head when you switch the droid off. The servo gearboxes are not strong enough to catch it themselves.
