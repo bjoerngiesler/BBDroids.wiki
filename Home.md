@@ -10,3 +10,23 @@ I hope I'm not making things too complicated, but here's the thing: We intend to
 * [Remote Control Summary](https://github.com/bjoerngiesler/BBDroids/wiki/10-Remotes:-Summary) - Introduces some core concepts about our remote controls that will help you understand how they operate.
 * [Building the Remote Controls](https://github.com/bjoerngiesler/BBDroids/wiki/11-Remotes:-Building-the-Hardware) - describes how to build and test the RC hardware.
 * [Remote Control Usage](https://github.com/bjoerngiesler/BBDroids/wiki/12-Remotes:-Usage) - has usage instructions for the Remote Controls.
+
+# The D-Ov2Evo Droid
+* [D-Ov2Evo Summary](https://github.com/bjoerngiesler/BBDroids/wiki/20-D%E2%80%90Ov2Evo:-Summary) - has the BOM, documentation collection etc. for the D-Ov2Evo droid.
+* [D-Ov2Evo Power and Main Board Build Instructions](https://github.com/bjoerngiesler/BBDroids/wiki/21-D%E2%80%90Ov2Evo:-Power-and-Main-PCBs-Build-Instructions) - has instructions how to build the electronics for D-Ov2Evo (which are the same as the electronics for BB8 and likely other droids later).
+* [D-Ov2Evo Hardware Build Instructions](https://github.com/bjoerngiesler/BBDroids/wiki/22-D%E2%80%90Ov2Evo:-Hardware-Build-Step%E2%80%90By%E2%80%90Step-Instructions) - has step-by-step instructions on how to build the (3D printed) hardware for the D-Ov2Evo droid.
+* [D-Ov2Evo Motion Tuning](https://github.com/bjoerngiesler/BBDroids/wiki/23-D%E2%80%90Ov2Evo:-Tuning-and-Parametrization) - tells you how to make your D-O droid behave exactly the way you want it to.
+* [D-Ov2Evo Sounds](https://github.com/bjoerngiesler/BBDroids/wiki/24-D%E2%80%90Ov2Evo:-Sounds) - contains an overview over the SD card structure and how D-O looks for sounds to play.
+* [D-Ov2Evo Usage](https://github.com/bjoerngiesler/BBDroids/wiki/25-D%E2%80%90Ov2Evo:-Usage) - tells you how to drive and operate your droid.
+* [D-Ov2Evo Caveats and FAQ](https://github.com/bjoerngiesler/BBDroids/wiki/26-D%E2%80%90Ov2Evo:-Caveats---FAQ-%E2%80%90-READ-THIS) - is **ESSENTIAL READING** before you operate your droid, because it contains a list of what-could-possibly-go-wrong, and a list of problems others have had before you.
+* [D-Ov2Evo Electronics Reference](https://github.com/bjoerngiesler/BBDroids/wiki/28-D%E2%80%90Ov2Evo:-Electronics-Reference) - has all the details on cabling, pin connections, cable colors, etc.
+* [D-Ov2Evo Control Concept Reference](https://github.com/bjoerngiesler/BBDroids/wiki/29-D%E2%80%90Ov2Evo:-Control-Concept-Reference) - has the details on which parameters affect D-O's motion in which way.
+
+# Calibration (should you need it)
+* [Encoder Motor Calibration](https://github.com/bjoerngiesler/BBDroids/wiki/81-Calibration:-Encoder-motor-calibration) - We consequently use encoder motors and velocity control, which requires some calibration to set up. This has a step-by-step guide on how to obtain good control parameters.
+
+# Using This Software to Run Your Own Droid
+* [Writing LibBB Applications](https://github.com/bjoerngiesler/BBDroids/wiki/91-LibBB-Applications-%E2%80%90-Writing-Your-Own-Droid-Code)
+
+# Other Stuff
+* 
