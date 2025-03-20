@@ -10,6 +10,7 @@ I hope I'm not making things too complicated, but here's the thing: We intend to
 * [Remote Control Summary](https://github.com/bjoerngiesler/BBDroids/wiki/10-Remotes:-Summary) - Introduces some core concepts about our remote controls that will help you understand how they operate.
 * [Building the Remote Controls](https://github.com/bjoerngiesler/BBDroids/wiki/11-Remotes:-Building-the-Hardware) - describes how to build and test the RC hardware.
 * [Remote Control Usage](https://github.com/bjoerngiesler/BBDroids/wiki/12-Remotes:-Usage) - has usage instructions for the Remote Controls.
+* [Remote Control Protocol and API Reference](https://github.com/bjoerngiesler/BBDroids/wiki/19-Remotes:-Communication-Protocol-and-Software-API-Reference) - has information for developers on how to use our remotes for your own droids.
 
 # The D-Ov2Evo Droid
 * [D-Ov2Evo Summary](https://github.com/bjoerngiesler/BBDroids/wiki/20-D%E2%80%90Ov2Evo:-Summary) - has the BOM, documentation collection etc. for the D-Ov2Evo droid.
