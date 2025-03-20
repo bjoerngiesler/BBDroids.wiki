@@ -3,10 +3,10 @@ Welcome to the Wiki for the Bavarian Builders' BBDroids project! Here we collect
 I hope I'm not making things too complicated, but here's the thing: We intend to support different droids with the software, electronics, and this Wiki, although at the moment most people are perusing it for D-Ov2Evo. Therefore here is an overview over the structure, with links to the individual pages.
 
 # How To Get Help
-* Make sure you have read the [FAQ Page](https://github.com/bjoerngiesler/BBDroids/wiki/26-D%E2%80%90Ov2Evo:-Caveats-and--FAQ-%E2%80%90-READ-THIS).
-* Make sure you have read through all of the relevant documentation here.
-* Make sure you have run whatever goes wrong with your droid with the serial console connected, and checked the output and messages there. They often have precise info on what's going wrong (although it's not always easy to understand).
-* Join the [Bavarian Builders' Facebook Group](https://www.facebook.com/groups/8882143845156317) and ask for help in the discussion groups there.
+1. Make sure you have read the [FAQ Page](https://github.com/bjoerngiesler/BBDroids/wiki/26-D%E2%80%90Ov2Evo:-Caveats-and--FAQ-%E2%80%90-READ-THIS).
+2. Make sure you have read through all of the relevant documentation here.
+3. Make sure you have run whatever goes wrong with your droid with the serial console connected, and checked the output and messages there. They often have precise info on what's going wrong (although it's not always easy to understand).
+4. Join the [Bavarian Builders' Facebook Group](https://www.facebook.com/groups/8882143845156317) and ask for help in the discussion groups there, but **only after you've followed steps 1-3 above**. Well do join the group regardless :-) but do steps 1-3 before asking for help.
 
 # General Info
 * [Building and Installing the Software](https://github.com/bjoerngiesler/BBDroids/wiki/01-General:-Building-and-installing-the-software) - Please refer to this for the tools you need to build the BBDroids software, and flash it on the remotes and the droids.
