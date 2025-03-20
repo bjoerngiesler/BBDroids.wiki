@@ -5,7 +5,7 @@ I hope I'm not making things too complicated, but here's the thing: We intend to
 # How To Get Help
 1. Make sure you have read the [FAQ Page](https://github.com/bjoerngiesler/BBDroids/wiki/26-D%E2%80%90Ov2Evo:-Caveats-and--FAQ-%E2%80%90-READ-THIS).
 2. Make sure you have read through all of the relevant documentation here.
-3. Make sure you have run whatever goes wrong with your droid with the serial console connected, and checked the output and messages there. They often have precise info on what's going wrong (although it's not always easy to understand).
+3. Make sure you have run whatever goes wrong with your droid with the [serial console](https://github.com/bjoerngiesler/BBDroids/wiki/02-General:-Using-Droid-and-Remote-Software#console) connected, and checked the output and messages there. They often have precise info on what's going wrong (although it's not always easy to understand).
 4. Join the [Bavarian Builders' Facebook Group](https://www.facebook.com/groups/8882143845156317) and ask for help in the discussion groups there, but **only after you've followed steps 1-3 above**. Well do join the group regardless :-) but do steps 1-3 before asking for help.
 
 # General Info
