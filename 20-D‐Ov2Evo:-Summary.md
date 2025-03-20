@@ -1,6 +1,6 @@
 # Description
 
-This page describes D-Ov2Evo, an evolution of [Michael Baddeley](https://www.patreon.com/c/mrbaddeley/posts)'s awesome D-Ov2 design. It takes what makes D-Ov2 great:
+D-Ov2Evo is an evolution of [Michael Baddeley](https://www.patreon.com/c/mrbaddeley/posts)'s awesome D-Ov2 design. It takes what makes D-Ov2 great:
 * Eccentric Lazy Susan type printed drive wheels
 * Rigid body-to-neck and neck-to-head linkage with direct servo coupling
 * Lightweight head linkage and structure
