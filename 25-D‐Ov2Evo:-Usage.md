@@ -22,16 +22,16 @@ It is not important to have the neck screwed on, the selftest will diagnose this
 
 The routine works as follows:
 
-1. Make sure IMU and current meter are available and responding. We need these for everything the droid does, so if they do not work correctly we halt right here.
-2. Slowly drive all connected servos to their normal position; this means neck upright, head horizontal and pointing to the front. This is important to have the droid body in "normal balance" when calibrating the IMU. We als don't want anything dragging on the ground when we test the motors.
-3. Use the IMU to make sure the droid is upright(ish), and integrate a couple hundred values to calibrate out any residual pitch angle.
-4. Accelerate the left motor gradually forward up to a certain maximum PWM (no speed control here, this is raw PWM). This will at some point cause the droid to pivot around the right wheel! While acellerating, measure the following, and operate on the measurement:
+* Make sure IMU and current meter are available and responding. We need these for everything the droid does, so if they do not work correctly we halt right here.
+* Slowly drive all connected servos to their normal position; this means neck upright, head horizontal and pointing to the front. This is important to have the droid body in "normal balance" when calibrating the IMU. We als don't want anything dragging on the ground when we test the motors.
+* Use the IMU to make sure the droid is upright(ish), and integrate a couple hundred values to calibrate out any residual pitch angle.
+* Accelerate the left motor gradually forward up to a certain maximum PWM (no speed control here, this is raw PWM). This will at some point cause the droid to pivot around the right wheel! While acellerating, measure the following, and operate on the measurement:
   * drawn current (from the current meter), and if current is too high stop accelerating immediately;
   * acceleration (from the IMU), and if a certain acceleration was reached stop accelerating immediately;
   * distance driven by the left wheel (from the encoder), and if a certain distance was reached stop accelerating immediately;
-5. If not aborted by one of the above criteria, stop accelerating when maximum PWM is reached.
-6. Gradually decelerate the left motor back to 0.
-7. Use the measured values for diagnostics, and return appropriate error messages:
+* If not aborted by one of the above criteria, stop accelerating when maximum PWM is reached.
+* Gradually decelerate the left motor back to 0.
+* Use the measured values for diagnostics, and return appropriate error messages:
   * If current too high, the motor is blocked.
   * If high acceleration is measured along the y axis, the IMU is turned by 90°.
   * If the encoder does not report enough distance driven,
@@ -46,7 +46,7 @@ The routine works as follows:
     * the IMU is oriented correctly
     * encoder and motor are connected and driving in the same direction as the IMU measures acceleration.
     * We also know if the droid is driving freely or is in its station.
-8. Repeat this by running the right motor, but backward (so if everything goes well the droid has turned a bit in place but not moved much).
+* Repeat this by running the right motor. 
 
 # Diagnostics
 
