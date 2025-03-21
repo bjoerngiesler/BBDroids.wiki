@@ -78,6 +78,8 @@ Once you've made sure this works, it's time to populate the lower side of the bo
 
 The orientation of the pin headers is not that important; here I've used the colors of the cables to guide me. The 4-pin cable I used has red and black as pin 1 and pin 2, and if you review [the electronics reference](https://github.com/bjoerngiesler/BBDroids/wiki/82-D%E2%80%90Ov2Evo-Electronics-Reference#cable-connections-and-colors), you find that pin 1 of the connector is VCC and pin 2 is GND going to the motor encoders, so that connector was turned to match those cable colors. The 3-pin connector has ENable, PWM_A and PWM_B, and I wanted PWM_A and PWM_B red and black respectively, so that connector was turned to match those cable colors. This resulted in the rotated connectors you see here.
 
+Please do not be confused by the different cable colors. The motor has 6 colored wires (4 for the encoder, 2 for the actual motor), and we supply one 4-wire and one 3-wire cable to go into the board. 
+
 <center>
 <img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Build-Main-Motor-Conn-2.jpeg" width=500 />
 </center>
