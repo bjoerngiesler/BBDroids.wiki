@@ -2,6 +2,20 @@ Welcome to the Wiki for the Bavarian Builders' BBDroids project! Here we collect
 
 I hope I'm not making things too complicated, but here's the thing: We intend to support different droids with the software, electronics, and this Wiki, although at the moment most people are perusing it for D-Ov2Evo. Therefore here is an overview over the structure, with links to the individual pages.
 
+## These Are Not Beginner Projects.
+
+**WE MEAN IT.** 
+
+D-O is small and cute but is not an easy build by any means, although we're trying to make it a lot easier. You need at least:
+
+* (A friend with) A well calibrated printer capable of printing at least PLA+, PETG, and TPU, although a printer with an enclosure is highly recommended so you can print ABS or ASA.
+* Some soldering skills. Our electronics come pre-soldered with the SMD parts but you will need to solder some through hole components. Issues caused by bad solder connections are very hard to debug remotely. [Adafruit has an excellent soldering tutorial.](https://learn.adafruit.com/adafruit-guide-excellent-soldering)
+* Basic skills with a multimeter, for checking connections ("buzzing through") and measuring voltages, resistance and currents.
+* Some skills in flashing and testing Arduino code (BTW we use [PlatformIO](https://platformio.org) for most of our development).
+* A lot of patience and frustration tolerance testing and tuning your droid. The path is hard but the reward is great.
+
+The reason why we write the above is that this is a project run by two people, who both have demanding long hour day jobs and sometimes like to tinker on non-D-O things. Remotely tracking down and support issues that stem from lack of the skills mentioned above is taking up time that we then cannot invest to help tune your droid's motion parameters to make it look just right. So please do yourself a favor and only tackle this project if you are confident about your proficiency in the above tasks.
+
 # How To Get Help
 1. Make sure you have read the [FAQ Page](https://github.com/bjoerngiesler/BBDroids/wiki/26-D%E2%80%90Ov2Evo:-Caveats-and--FAQ-%E2%80%90-READ-THIS).
 2. Make sure you have read through all of the relevant documentation here.
