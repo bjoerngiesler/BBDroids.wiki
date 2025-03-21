@@ -81,7 +81,7 @@ The orientation of the pin headers is not that important; here I've used the col
 Please do not be confused by the different wire colors. The motor has 6 colored wires (4 for the encoder, 2 for the actual motor), and we supply one 4-wire and one 3-wire extension cable to go into the board. The colors of the extension wire do not match the color of the motor cables. The important thing is that the connections end up being correct from the pins on the board to the colored wires on the motor. The picture shows the appropriate colored wires you should connect the extensions to.
 
 <center>
-<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Build-Main-Motor-Conn-2.jpeg" width=500 />
+<img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Build-Main-Motor-Conn-2.jpeg" width=800 />
 </center>
 
 ### Mount in Droid 
