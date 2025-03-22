@@ -14,13 +14,13 @@ D-O is small and cute but is not an easy build by any means, although we're tryi
 * Some skills in flashing and testing Arduino code (BTW we use [PlatformIO](https://platformio.org) for most of our development).
 * A lot of patience and frustration tolerance testing and tuning your droid. The path is hard but the reward is great.
 
-The reason why we write the above is that this is a project run by two people, who both have demanding long hour day jobs and sometimes like to tinker on non-D-O things. Remotely tracking down and support issues that stem from lack of the skills mentioned above is taking up time that we then cannot invest to help tune your droid's motion parameters to make it look just right. So please do yourself a favor and only tackle this project if you are confident about your proficiency in the above tasks.
+The reason why we write the above is that this is a project run by two people, who both have demanding long hour day jobs and sometimes like to tinker on non-D-O things. We will often not be able to offer immediate support, and it is harder for us to support electric issues that cannot be diagnosed in software. So it's a good idea to try take things slow, be well prepared, and try to diagnose yourself as much as you can. 
 
 # How To Get Help
 1. Make sure you have read the [FAQ Page](https://github.com/bjoerngiesler/BBDroids/wiki/26-D%E2%80%90Ov2Evo:-Caveats-and--FAQ-%E2%80%90-READ-THIS).
 2. Make sure you have read through all of the relevant documentation here.
 3. Make sure you have run whatever goes wrong with your droid with the [serial console](https://github.com/bjoerngiesler/BBDroids/wiki/02-General:-Using-Droid-and-Remote-Software#console) connected, and checked the output and messages there. They often have precise info on what's going wrong (although it's not always easy to understand).
-4. Join the [Bavarian Builders' Facebook Group](https://www.facebook.com/groups/8882143845156317) and ask for help in the discussion groups there, but **only after you've followed steps 1-3 above**. Well do join the group regardless :-) but do steps 1-3 before asking for help.
+4. Join the [Bavarian Builders' Facebook Group](https://www.facebook.com/groups/8882143845156317) and ask for help in the discussion groups there, but please do so **only after you've followed steps 1-3 above**. Well do join the group regardless :-) but do steps 1-3 before asking for help.
 
 # General Info
 * [Building and Installing the Software](https://github.com/bjoerngiesler/BBDroids/wiki/01-General:-Building-and-installing-the-software) - Please refer to this for the tools you need to build the BBDroids software, and flash it on the remotes and the droids.
