@@ -2,10 +2,11 @@
 
 ## _BEFORE ASKING FOR HELP_, do this:
 Our software tries to self-diagnose everything and put out information on the LEDs, the loudspeaker / amp (if it can), and on the serial console. Please follow these steps:
-1. Start the droid in the station, with USB connected and a serial console opened, and observe what you see on the serial console. (Please see [this link](https://github.com/bjoerngiesler/BBDroids/wiki/02-General:-Using-Droid-and-Remote-Software#console) on how to get to the serial console in VS Code or the Arduino IDE.)
-2. Use the `status` command to see if the `xbee`, `servos` and `d-o` subsystems are started and operational. If they are not, type `xbee start`, `servos start` and/or `d-o start` (depending on the subsystem that isn't running) and observe the output.
-3. If you see messages that point towards the XBee, Servos, or D-O subsystem are not starting up or missing relevant components, check if those components are connected (with a multimeter) and the solder joints are sound.
-4. By now you should have a good idea of where the error lies, and likely already fixed it. If not, please contact us for support in the [Bavarian Builders Droids Facebook group](https://www.facebook.com/groups/8882143845156317).
+1. Make sure you have updated the software to the newest version. If you update the software on the remotes, make sure you reset them to factory defaults (from the left remote menu or from the serial console by entering `remote reset`).
+2. Start the droid in the station, with USB connected and a serial console opened, and observe what you see on the serial console. (Please see [this link](https://github.com/bjoerngiesler/BBDroids/wiki/02-General:-Using-Droid-and-Remote-Software#console) on how to get to the serial console in VS Code or the Arduino IDE.)
+3. Use the `status` command to see if the `xbee`, `servos` and `d-o` subsystems are started and operational. If they are not, type `xbee start`, `servos start` and/or `d-o start` (depending on the subsystem that isn't running) and observe the output.
+4. If you see messages that point towards the XBee, Servos, or D-O subsystem are not starting up or missing relevant components, check if those components are connected (with a multimeter) and the solder joints are sound.
+5. By now you should have a good idea of where the error lies, and likely already fixed it. If not, please contact us for support in the [Bavarian Builders Droids Facebook group](https://www.facebook.com/groups/8882143845156317).
 
 ## Droid Driving
 ### My droid is accelerating off in a straight line and can't be stopped!
@@ -23,6 +24,18 @@ This is a very weird issue that can really only be caused by both motors and enc
 * Make sure the amp has power.
 * Make sure you are using a brand name SD card, it is firmly inserted, and the [Sounds ZIP file](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-Ov2Evo%20Sounds.zip) is unpacked in the root folder of the SD card. 
 * If you're on Mac, make sure you have removed all dot files from the SD card.
+
+## Servos
+### My head/neck servos are not moving!
+* Make sure the droid has battery power (or >12V supplied by a bench supply).
+* The servos have a LED status light that should light up for 1s when power is applied, then turn off. If the LED status light does not light up upon power on, the servo is not getting power. If it blinks, there is some other error (likely undervoltage, overvoltage, or being blocked when torque was on.
+* If the servos have power, enter `servos status` in the serial console. If (very likely) the servo subsystem is stopped, enter `servos start` and see which, if any, servos it detects. There may be a configuration problem (baud rate, servo ID) or a connection problem to the servo).
+
+### My neck is tilted forward or backward!
+* Likely you have inserted the neck axis at an offset angle from the servo's center point.
+* If you can, remove the head, start the software, take the neck axis off and reinsert it at the correct angle.
+* It is a really good idea to mark the zero position on the neck servo gear.
+* As a stopgap, you can also change the `neckOffset` parameter in the code or set it using the `neck_offset` command on the serial console.
 
 # Caveats
 
