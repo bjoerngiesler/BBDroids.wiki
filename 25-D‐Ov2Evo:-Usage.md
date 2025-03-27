@@ -71,3 +71,91 @@ The routine works as follows:
 * Blue: Drive mode on, in speed control mode, drive stick input below deadband
 * Green: Drive mode on, in position control mode (automatic after drive stick in deadband for less than configurable delay)
 * White: Drive mode on, in speed control mode, drive stick input above deadband
+
+# Tunable Parameters
+
+D-O has a host of parameters that you can tune to modify the reaction of the wheel speed, balance, and position controllers, ranges and offsets of the neck and head servos, and "free animation" behavior (i.e. automatic control of head and neck depending on body motion and other internal values). All of these can be set in the `DOConfig.h` file in the `include` folder. Most of them can also be set using the serial console, and stored in flash memory using `store`, overriding the `DOConfig.h` settings until the next software flash.
+
+## Axis Conventions
+
+### Servo Axis Orientations
+* Neck Pitch: Negative forward, positive backward
+* Head Pitch: Negative forward, positive backward
+* Head Roll: Negative left in direction of driving, positive right in direction of driving
+* Head Heading: Negative right in direction of driving, positive left in direction of driving
+
+### IMU Orientation
+* X: forward
+* Y: left in direction of driving
+* Z: up
+* Pitch: positive forward, negative backward
+* Heading: negative left in direction of driving, positive right in direction of driving
+* Roll: not used
+
+## Important Compile-Only Settings
+
+These are only in `DOConfig.h`. Please review them carefully.
+
+* `HEAD_COUNTERWEIGHT` (default value `true`): Set this to `false` if you are not using a head counterweight. This will eliminate the influence of the `faNeckIMUPitch` constant below, as this will lead to the droid swinging violently.
+
+## Servo ranges and offsets
+
+These all require a `d-o stop` and `d-o start` to become effective when set from the serial console.
+
+* **Neck Range** (`DOConfig.h`: `neckRange`, serial console: `neck_range`, default value 45.0, unit degrees): Controls the range of allowed motion for the neck, from `180.0+neckOffset-neckRange` to `180.0+neckOffset+neckRange`. Be careful with this. On a D-O without a head counterweight, it's easy to nosedive when the neck is holding the head too low. On a D-O with a head counterweight, the counterweight limits the neck motion to [-45°..45°], larger angles will cause the servo to block and eventually give up. 
+* **Neck Offset** (`DOConfig.h`: `neckOffset`, serial console: `neck_offset`, default value 0.0, unit degrees): Offsets the neck roll servo's center position. It can be hard to get the neck exactly straight up because of the way the servo gear and neck axis mash. You can use this to correct. Be careful with the interplay with `neckRange` (which is added to this) though, especially on D-Os with a counterweight, and remember the 45° maximum. 
+* **Head Roll Range** (`DOConfig.h`: `headRollRange `, serial console: `head_roll_range`, default value 45.0, unit degrees): Controls the range of allowed motion for the head roll servo, from `180.0+headRollOffset-headRollRange` to `180.0+headRollOffset+headRollRange`. 
+* **Head Roll Offset** (`DOConfig.h`: `headRollOffset `, serial console: `head_roll_offset`, default value 0.0, unit degrees): Offsets the head roll servo's center position.
+* **Head Pitch Range** (`DOConfig.h`: `headPitchRange `, serial console: `head_pitch_range`, default value 45.0, unit degrees): Controls the range of allowed motion for the head pitch servo, from `180.0+headPitchOffset-headPitchRange` to `180.0+headPitchOffset+headPitchRange`.
+* **Head Pitch Offset** (`DOConfig.h`: `headPitchOffset `, serial console: `head_pitch_offset`, default value 0.0, unit degrees): Offsets the head pitch servo's center position.
+* **Head Heading Range** (`DOConfig.h`: `headHeadingRange `, serial console: `head_heading_range`, default value 90.0, unit degrees): Controls the range of allowed motion for the head heading servo, from `180.0+headHeadingOffset-headHeadingRange` to `180.0+headHeadingOffset+headHeadingRange`. (Note we use "heading" and not "yaw" for this part of the rotation because yaw abbreviates to "y" which can be confused as a direction rather than an angle, while "heading" abbreviates to "h" which cannot.) 
+* **Head Heading Offset** (`DOConfig.h`: `headHeadingOffset `, serial console: `head_heading_offset`, default value 0.0, unit degrees): Offsets the head heading servo.
+
+## Free Animation Parameters
+
+These affect different parts of the droid motion that you can use to give your droid personality and make it drive differently than someone else's.
+
+These all become effective immediately when set from the serial console. 
+
+* **IMU Accel to Neck** (`DOConfig.h`: `faNeckIMUAccel `, serial console: `fa_neck_imu_accel`, default value 0.0, unit: degrees per unit gravity): Controls the influence of the x acceleration measured by the IMU on the neck angle. This can be used to move the head forward/backward while accelerating/decelerating to a given target speed.
+* **IMU Pitch to Neck** (`DOConfig.h`: `faNeckIMUPitch `, serial console: `fa_neck_imu_pitch`, default value 0.8, unitless multiplier): Controls the influence of the pitch angle measured by the IMU on the neck angle. This can for example be used to keep the head upright as the droid is pitching (e.g. when accelerating/decelerating). **Note: Only used if using a head counterweight, see the `HEAD_COUNTERWEIGHT` parameter in `DOConfig.h`, as moving a counterweight-less neck in reaction to the body pitch will influence the body pitch, creating an oscillating circuit.** Even if you are using a head counterweight, it's a good idea to keep this a bit below 1.0, as even the effect of the servo torque will cause some body pitching and may cause oscillation.
+* **Acceleration Setpoint to Neck** (`DOConfig.h`: `faNeckSPAccel `, serial console: `fa_neck_sp_accel`, default value -0.005, unit degrees per mm/s): Controls the influence of the remote acceleration setpoint on the neck angle. Very useful to move the head forward as the stick is pushed forward.
+* **Acceleration Setpoint to Neck** (`DOConfig.h`: `faNeckSPAccel `, serial console: `fa_neck_sp_accel`, default value -0.005, unit degrees per mm/s): Controls the influence of the remote acceleration setpoint on the neck angle. Very useful to move the head forward as the stick is pushed forward.
+
+
+    float faNeckSpeed        = -0.01;  // Move neck by absolute speed over ground
+    float faNeckSpeedSP      = -0.04;  // Move neck by speed *setpoint* over ground. 
+    float faHeadPitchSpeedSP = -0.01;    // Pitch up head at higher speeds to counteract the neck speed setpoint
+    float faHeadRollTurn     = .10;    // Move head roll by IMU turn speed
+    float faHeadHeadingTurn  = .14;    // Move head heading by IMU turn speed
+    float faAerialSpeedSP   = .05;     // Move aerials by speed over ground
+    float faHeadAnnealTime   = .5;     // Time it takes for all head axes ot return to 0 after control has been relinquished.
+    float faHeadAnnealDelay  = .3;     // Delay before we anneal the head position if button is released
+
+
+## PID Controller parameters
+    float wheelKp           = 0.10;
+    float wheelKi           = 0.8;
+    float wheelKd           = 0.0;
+
+    float balKp             = 20;
+    float balKi             = 0;
+    float balKd             = 0;
+
+    float posKp             = 6;
+    float posKi             = 0.2;
+    float posKd             = 0;
+
+    float maxSpeed          = 1000;
+    float accel             = 2500;
+
+    float aerialOffset     = 0;
+    float aerialAnim       = -45;
+
+
+    bool autoPosControl      = true;
+    float leanHeadToBody    = 0.8;
+    float motorDeadband     = 10.0;
+    float speedAxisGain     = 1.0;
+    float rotAxisGain       = 0.4;
+
