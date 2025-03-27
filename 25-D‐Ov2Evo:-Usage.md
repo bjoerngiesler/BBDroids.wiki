@@ -115,47 +115,65 @@ These all require a `d-o stop` and `d-o start` to become effective when set from
 
 These affect different parts of the droid motion that you can use to give your droid personality and make it drive differently than someone else's.
 
-These all become effective immediately when set from the serial console. 
+### Basic Interaction Formula
+
+The neck angle `nod` is the most important angle in the droid, because it controls the head forward/backward motion, which is extremely important for the droid moving naturally. It also interacts directly with the body, influencing the body position and speed controllers. Extra care should be given to getting it right. It is controlled by the following formula: 
+* when driving forward: `nod = lean + faNeckIMUAccel*ax + faNeckSPAccel*accelSP + faNeckSpeed*speed + faNeckSpeedSP*speedSP`
+* when driving backward: `nod = lean + faNeckIMUAccel*ax + faNeckSPAccel*accelSP + faNeckSpeed*speed + faNeckSpeedSP*speedSP/2` (halving the influence of the stick on the neck angle when reversing)
+
+where 
+* `lean` is the lean angle given by the corresponding remote axis,
+* `ax` is the actual acceleration (from the IMU, not gravity-corrected), 
+* `speed` is the actual speed over ground (from the wheel encoders), 
+* `speedSP` is the setpoint for the speed (taken from the joystick input),
+* `accelSP` is the acceleration setpoint (speedSP - speed). 
+
+If the droid has `HEAD_COUNTERWEIGHT` set to `true`, `faNeckIMUPitch*p` is added to `nod`, where `p` is the actual body pitch (from the ARHS filter correcting the IMU).
+
+The head pitch angle is automatically controlled by `-nod`, making it keep the head parallel to the ground as the neck moves backwards and forwards. It is fully controlled by the formula `headPitch = -nod + remoteP_ + faHeadPitchSpeedSP*speedSP`, where `remoteP_` is the pitch angle given by the corresponding remote axis, and `speedSP` is the speed setpoint also from the remote.
+
+The head heading angle is controlled by `faHeadHeadingTurn*dh + remoteH_`, where `dh` is the heading angular velocity given by the IMU and `remoteH_` is the heading angle given by the corresponding remote axis.
+
+The head roll angle is controlled by `faHeadRollTurn*dh + remoteR_`, where `dh` is the heading angular velocity given by the IMU and `remoteR_` is the roll angle given by the corresponding remote axis. Why isn't it controlled by the roll axis? We don't care about roll here, if the droid experiences roll it's toppling over. But having the head "lean into turns" by rolling in the direction of the turn is a nice effect. You can also experiment with having it "lean out" of turns!
+
+Many of these use the IMU to affect motion, which means that you can also show them off while the droid is not driving. Try holding the droid, turning it left and right and moving it back and forth!
+
+All of these free animation settings become effective immediately when set from the serial console. 
 
 * **IMU Accel to Neck** (`DOConfig.h`: `faNeckIMUAccel `, serial console: `fa_neck_imu_accel`, default value 0.0, unit: degrees per unit gravity): Controls the influence of the x acceleration measured by the IMU on the neck angle. This can be used to move the head forward/backward while accelerating/decelerating to a given target speed.
 * **IMU Pitch to Neck** (`DOConfig.h`: `faNeckIMUPitch `, serial console: `fa_neck_imu_pitch`, default value 0.8, unitless multiplier): Controls the influence of the pitch angle measured by the IMU on the neck angle. This can for example be used to keep the head upright as the droid is pitching (e.g. when accelerating/decelerating). **Note: Only used if using a head counterweight, see the `HEAD_COUNTERWEIGHT` parameter in `DOConfig.h`, as moving a counterweight-less neck in reaction to the body pitch will influence the body pitch, creating an oscillating circuit.** Even if you are using a head counterweight, it's a good idea to keep this a bit below 1.0, as even the effect of the servo torque will cause some body pitching and may cause oscillation.
 * **Acceleration Setpoint to Neck** (`DOConfig.h`: `faNeckSPAccel `, serial console: `fa_neck_sp_accel`, default value -0.005, unit degrees per mm/s): Controls the influence of the remote acceleration setpoint on the neck angle. Very useful to move the head forward as the stick is pushed forward.
-* **Acceleration Setpoint to Neck** (`DOConfig.h`: `faNeckSPAccel `, serial console: `fa_neck_sp_accel`, default value -0.005, unit degrees per mm/s): Controls the influence of the remote acceleration setpoint on the neck angle. Very useful to move the head forward as the stick is pushed forward.
-
-
-    float faNeckSpeed        = -0.01;  // Move neck by absolute speed over ground
-    float faNeckSpeedSP      = -0.04;  // Move neck by speed *setpoint* over ground. 
-    float faHeadPitchSpeedSP = -0.01;    // Pitch up head at higher speeds to counteract the neck speed setpoint
-    float faHeadRollTurn     = .10;    // Move head roll by IMU turn speed
-    float faHeadHeadingTurn  = .14;    // Move head heading by IMU turn speed
-    float faAerialSpeedSP   = .05;     // Move aerials by speed over ground
-    float faHeadAnnealTime   = .5;     // Time it takes for all head axes ot return to 0 after control has been relinquished.
-    float faHeadAnnealDelay  = .3;     // Delay before we anneal the head position if button is released
-
+* **Acceleration Setpoint to Neck** (`DOConfig.h`: `faNeckSPAccel `, serial console: `fa_neck_sp_accel`, default value -0.005, unit degrees per mm/s/s): Controls the influence of the remote acceleration setpoint on the neck angle. Very useful to move the head forward as the stick is pushed forward.
+* **Speed over Ground to Neck** (`DOConfig.h`: `faNeckSpeed `, serial console: `fa_neck_speed`, default value -0.01, unit degrees per mm/s): Controls the influence of the speed over ground on the neck angle. This should be a main influence to move the droid's head forward as it gains speed.
+* **Speed over Ground to Neck** (`DOConfig.h`: `faNeckSpeedSP `, serial console: `fa_neck_speed_sp`, default value -0.04, unit degrees per mm/s): Controls the influence of the speed over ground **setpoint** (from the remote, not the actual current speed) on the neck angle. This can be used to push the head forward while the droid is still accelerating, and keep it there.
+* **Speed Setpoint to Head Pitch** (`DOConfig.h`: `faHeadPitchSpeedSP `, serial console: `fa_head_pitch_speed_sp`, default value -0.01, unit degrees per mm/s): Can be used to turn the head up or down as a reaction to the speed over ground setpoint from the remote.
+* **IMU Turn Rate to Head Roll** (`DOConfig.h`: `faHeadRollTurn `, serial console: `fa_head_roll_turn`, default value 0.1, unit degrees per degree/s or 1/s): Can be used to roll the head into or out of turns.
+* **IMU Turn Rate to Head Heading** (`DOConfig.h`: `faHeadHeadingTurn `, serial console: `fa_head_heading_turn`, default value 0.4, unit degrees per degree/s or 1/s): Can be used to turn the head into or out of turns.
+* **Speed Setpoint to Aerial Angle** (`DOConfig.h`: `faAerialSpeedSP `, serial console: `fa_aerial_speed_sp`, default value 0.05, unit degrees per mm/s): Can be used to move the aerials depending on remote control speed setpoint. 
+* **Head Anneal Time** (`DOConfig.h`: `faHeadAnnealTime `, serial console: `fa_head_anneal_time`, default value 0.5, unit seconds): Controls the speed of motion back to zero when the head control button is released. All servos will move at different speeds so that they all converge at zero at the same point in time.
+* **Head Anneal Delay** (`DOConfig.h`: `faHeadAnnealDelay `, serial console: `fa_head_anneal_delay`, default value 0.3, unit seconds): Controls the time after which the servos will start to return to zero when the head control button is released.
 
 ## PID Controller parameters
-    float wheelKp           = 0.10;
-    float wheelKi           = 0.8;
-    float wheelKd           = 0.0;
 
-    float balKp             = 20;
-    float balKi             = 0;
-    float balKd             = 0;
+The droid's control architecture is described [on a separate page](https://github.com/bjoerngiesler/BBDroids/wiki/29-D%E2%80%90Ov2Evo:-Control-Concept-Reference), please check there before changing any parameters here!
 
-    float posKp             = 6;
-    float posKi             = 0.2;
-    float posKd             = 0;
+These all take effect immediately when set by the serial console, and will also reset all controllers to 0 error.
 
-    float maxSpeed          = 1000;
-    float accel             = 2500;
+* **Wheel Speed P, I, D constants** (`DOConfig.h`: `wheelKp, wheelKi, wheelKd`, serial console: `wheel_kp, wheel_ki, wheel_kd`): These control the proportional, integrative and derivative error response of the wheel speed controllers. Please see [the page on wheel encoder calibration and controller tuning](https://github.com/bjoerngiesler/BBDroids/wiki/81-Calibration:-Encoder-motor-calibration) for reference.
+* **Balance P, I, D constants** (`DOConfig.h`: `balKp, balKi, balKd`, serial console: `bal_kp, bal_ki, bal_kd`): These control the proportional, integrative and derivative error response of the balance controller. Set to 0 to disable (full roly-poly), slowly increase `bal_kp` until the droid starts to oscillate on sudden stops/starts, back off `bal_kp` until the droid stops oscillating. If required, add `bal_ki` and `bal_kd` to taste. Tutorial to follow.
+* **Position P, I, D constants** (`DOConfig.h`: `posKp, posKi, posKd`, serial console: `pos_kp, pos_ki, pos_kd`): These control the proportional, integrative and derivative error response of the position controller that gets activated if there is no velocity input from the remotes. Set to 0 to disable and be able to passively push the droid (by holding down the front or back edge of the body) when standing. Slowly increase `pos_kp` until the droid starts to oscillate when released. Back off `pos_kp` until the droid stops oscillating. Add `pos_ki` to make it return to its starting position. Add `pos_kd` if absolutely necessary. Tutorial to follow.
 
-    float aerialOffset     = 0;
-    float aerialAnim       = -45;
+## Other parameters
+* **Maximum Speed** (`DOConfig.h`: `maxSpeed`, serial console: `max_speed`, default value 1000, unit mm/s): Sets the droid's maximum speed over ground. Effective immediately when set by the serial console.
+* **Acceleration** (`DOConfig.h`: `accel`, serial console: `accel`, default value 2500, unit mm/s/s): Sets the droid's acceleration. Effective immediately when set by the serial console.
+* **Automatically Switch to Position Control** (`DOConfig.h`: `autoPosControl`, serial console: `auto_pos_control`, default value `true`, unit boolean): Controls whether the droid will switch to position control mode automatically. If set to `false`, the droid will stay in velocity control mode until explicitly instructed. Effective immediately when set by the serial console.
+* **Neck Pitch to Body Pitch Setpoint** (`DOConfig.h`: `leanHeadToBody`, serial console: `lean_head_to_body`, default value 0.8, unitless multiplier): Sets the body balance controller setpoint as the inverse of the neck setpoint multiplied with this constant. This is very helpful for making the droid stay in place when the neck servo is moved, especially on droids that do not use a neck counterweight. This is not affected by free animation on the neck. Effective immediately when set by the serial console.
+* **Motor PWM Deadband** (`DOConfig.h`: `motorDeadband`, serial console: `mot_deadband`, default value 10, PWM duty cycle with 255=100%): Sets the deadband for the motor PWM, so that it emits zero if the setpoint for the motors is within a range of zero up to this deadband in either direction. Can be used to quiet down the motor PWM whine when not moving. Effective immediately when set by the serial console.
+* **Remote Speed Axis Gain** (`DOConfig.h`: `speedAxisGain`, serial console: `speed_axis_gain`, default value 1.0, unitless multiplier): This multiplier is used to scale the remote speed setpoint (which ranges from -1.0 to 1.0) to the value of `maxSpeed` according to the formula `speedSP = speedAxisGain * remoteSpeedSetpoint * maxSpeed`. Effective immediately when set by the serial console.
+* **Remote Rotation Axis Gain** (`DOConfig.h`: `rotAxisGain`, serial console: `rot_axis_gain`, default value 0.4, unitless multiplier): This multiplier is used to scale the remote speed setpoint (which ranges from -1.0 to 1.0) to the value of `maxSpeed` according to the formula `rotSP = rotAxisGain * remoteRotSetpoint * maxSpeed`. Effective immediately when set by the serial console.
+* **Aerial Offset** (`DOConfig.h`: `aerialOffset`, serial console: `aerial_offset`, default value 0, unit degrees): Can be used to offset the aerial position at rest. Effective immediately when set by the serial console.
+* **Aerial Animation Angle** (`DOConfig.h`: `aerialAnim`, serial console: `aerial_anim`, default value -45, unit degrees): Determines which angle aerials get set to when the corresponding button gets pushed. Effective immediately when set by the serial console.
 
 
-    bool autoPosControl      = true;
-    float leanHeadToBody    = 0.8;
-    float motorDeadband     = 10.0;
-    float speedAxisGain     = 1.0;
-    float rotAxisGain       = 0.4;
+
 
