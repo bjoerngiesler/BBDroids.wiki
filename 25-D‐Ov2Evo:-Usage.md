@@ -1,3 +1,11 @@
+# Default Remote Mapping
+
+## Default Remote Mapping If Left Remote Set To Primary
+![](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-ORemoteMappingLeftPrimary.png)
+
+## Default Remote Mapping If Right Remote Set To Primary
+![](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-ORemoteMappingRightPrimary.png)
+
 # Trust the Self Test
 
 ## Why We Do A Self Test
