@@ -6,6 +6,36 @@
 ## Default Remote Mapping If Right Remote Set To Primary
 ![](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-ORemoteMappingRightPrimary.png)
 
+# Drive Modes
+
+## Drive System Off
+In this mode, the drive system is off and passive. Motion of the primary remote joystick is ignored. Balance input is ignored too; you can tilt the droid without the motors starting up. Use this mode to transport the droid from its station to the ground.
+
+## Velocity Mode
+In this mode, the primary remote's joystick controls the droid's driving / turning velocity. This means if you hold the joystick forward at a certain angle (= pressure), the droid will accelerate to the velocity given by that angle and then hold the velocity. If you let go of the joystick, the droid will decelerate down to zero velocity. The range of the velocity controller is given by the droid's maximum velocity and the remote velocity and rotation gain, see the configuration parameters below.
+
+In the default remote mapping, clicking the primary remote's joystick switches to Velocity Mode (or if `auto_pos_hold` is `true`, to Auto Position Hold mode, see below).
+
+Clicking the primary remote's joystick while in Velocity Mode or Auto Position Hold mode switches the drive system off.
+
+Clicking the primary remote's joystick while in Position Control Mode switches to Velocity Mode (or Auto Position Hold Mode).
+
+If `auto_pos_hold` is true, and there has been zero input from the primary remote's joystick for >0.5s (i.e. the joystick lever is centered, make sure your joystick calibration is good!), the droid automatically switches to Auto Position Hold mode.
+
+### Auto Position Hold
+This submode uses a position controller to hold the droid at the position it was at when the mode was activated, as long as there is zero input from the primary remote (i.e. the joystick lever is centered). As soon as nonzero joystick input is detected, the droid switches back to Velocity Mode. Position is determined by the wheel encoders.
+
+If `auto_pos_hold` is `false`, this mode is skipped. 
+
+## Position Control Mode
+In this mode, the primary remote's joystick controls the droid position and rotation, relative to the position and rotation the droid was in when the mode was activated. This means if you hold the joystick forward at a certain angle (= pressure), the droid will drive to the indicated position (when joystick is moved front-back) or rotate to the indicated angle (when joystick is moved sideways). If you let go of the joystick, the droid will return to its original position. The range of movement for full joystick motion is determined by the respective parameters, see below.
+
+In the default remote mapping, clicking the secondary remote's joystick switches to Position Control Mode.
+
+Clicking the secondary remote's joystick while in Position Control Mode switches the drive system off.
+
+Clicking the secondary remote's joystick while in Velocity Control Mode or Auto Position Hold mode switches to Position Control Mode.
+
 # Trust the Self Test
 
 ## Why We Do A Self Test
