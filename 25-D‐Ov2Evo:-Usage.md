@@ -41,6 +41,9 @@ Clicking the secondary remote's joystick while in Velocity Control Mode or Auto 
 ## Why We Do A Self Test
 
 Dynamically unstable droids like D-O depend on a couple of things to be correct before their control algorithms can work. What the control algorithm essentially does is control the droid's counterweight pitch against a setpoint, actuating the motors to achieve this and measuring pitch with the IMU. Here is what can go wrong (not an exhaustive list :-)):
+* If the voltmeter cannot be found, or power is too low, we may deep discharge already empty batteries, breaking them.
+* If the IMU cannot be found, the balance controller cannot work.
+* If the neck servo cannot be found or is not working, we may drag the head on the ground in the remaining tests.
 * If the encoder direction is different from the motor direction, the wheel speed controller will observe movement in the wrong direction and accelerate trying to compensate, making the wheels run faster and faster.
 * If both motors are reversed or the IMU is rotated 180°, the droid, trying to balance, will accelerate in the wrong direction, running away into a wall.
 * If one motor is reversed, the droid, trying to balance, will spin on the spot.
