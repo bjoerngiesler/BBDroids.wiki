@@ -17,4 +17,5 @@ There's a utility firmware to do these modifications. You can find it under `Ard
 7. Set the ID for the servo with `set_id <OLDID> <NEWID>` (so for an unmodified servo that you want to be the head heading servo, `set_id 1 3`).
 8. Set the baud rate for the servo with `set_baud <ID> 1000000` (that's six zeros for 1Mbaud).
 9. Enter `init 1000000`. This closes the connection and reopens it at 1Mbaud. It should find the servo at the new ID.
-10. Repeat for the other servos.
+10. Move the servo to its 180° position with `move <ID> 180`. It's a good idea to mark this position on the servo body and the servo rotor with white paint.
+11. Repeat for the other servos.
