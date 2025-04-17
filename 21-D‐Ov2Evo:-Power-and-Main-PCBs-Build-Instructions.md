@@ -1,3 +1,7 @@
+## Preface
+* **NEVER** work on your droid's electronics while it is switched on or the batteries (or shore power) are plugged in.
+* **ALWAYS** check everything conceivable for polarity and shorts.
+
 ## Power PCB
 ### Parts & Build
 
