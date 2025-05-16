@@ -1,5 +1,19 @@
 # FAQ
 
+## Caveat
+**These Are Not Beginner Projects.**
+
+**WE MEAN IT.**
+
+D-O is small and cute but is not an easy build by any means, although we're trying to make it a lot easier. You need at least:
+
+* (A friend with) A well calibrated printer capable of printing at least PLA+, PETG, and TPU, although a printer with an enclosure is highly recommended so you can print ABS or ASA.
+* Some soldering skills. Our electronics come pre-soldered with the SMD parts but you will need to solder some through hole components. Issues caused by bad solder connections are very hard to debug remotely. [Adafruit has an excellent soldering tutorial.](https://learn.adafruit.com/adafruit-guide-excellent-soldering) If you are not confident soldering through-hole components and debugging cold solder joints on your own, please get practice building other things first.
+* Basic skills with a multimeter, for checking connections ("buzzing through") and measuring voltages, resistance and currents.
+* Some skills in flashing and testing Arduino code (BTW we use [PlatformIO](https://platformio.org/) for most of our development).
+* A lot of patience and frustration tolerance testing and tuning your droid. The path is hard but the reward is great.
+* The reason why we write the above is that this is a project run by two people, who both have demanding long hour day jobs and sometimes like to tinker on non-D-O things. We will often not be able to offer immediate support, and it is harder for us to support electric issues that cannot be diagnosed in software. So it's a good idea to try take things slow, be well prepared, and try to diagnose yourself as much as you can.
+
 ## _BEFORE ASKING FOR HELP_, do this:
 Our software tries to self-diagnose everything and put out information on the LEDs, the loudspeaker / amp (if it can), and on the serial console. Please follow these steps:
 1. Make sure you have updated the software to the newest version. If you update the software on the remotes, make sure you reset them to factory defaults (from the left remote menu or from the serial console by entering `remote reset`).
@@ -7,6 +21,12 @@ Our software tries to self-diagnose everything and put out information on the LE
 3. Use the `status` command to see if the `xbee`, `servos` and `d-o` subsystems are started and operational. If they are not, type `xbee start`, `servos start` and/or `d-o start` (depending on the subsystem that isn't running) and observe the output.
 4. If you see messages that point towards the XBee, Servos, or D-O subsystem are not starting up or missing relevant components, check if those components are connected (with a multimeter) and the solder joints are sound.
 5. By now you should have a good idea of where the error lies, and likely already fixed it. If not, please contact us for support in the [Bavarian Builders Droids Facebook group](https://www.facebook.com/groups/8882143845156317).
+
+## Kit and Part Runs
+### When is the next run coming?
+Send us your email address and we'll put you on the list for a next run. This may take several months. Please be patient.
+### Why are we selling the kit including remotes, and not the remotes separately and the droid electronics separately?
+At the moment, D-Ov2Evo is the only droid that can be run with our remotes. That will change in the future but is dependent on me having time to build other droids and adapting the software. Also at the moment, D-Ov2Evo runs only with our remotes. This will likely change a bit sooner - you can connect a Spektrum DSSS satellite receiver to the main board, and the output can be read by the software, but again it depends on me having the time to adapt the droid software for it. (If anyone wants to step in helping with the completely open-source software to accelerate, more than welcome, please be in touch.) But things being as they are, we are not ready to sell these separately; it would cause us to put pressure on ourselves into devoting time into supporting droids we’ve never seen, and that time would detract from supporting pw
 
 ## Droid Driving
 ### My droid is accelerating off in a straight line and can't be stopped!
