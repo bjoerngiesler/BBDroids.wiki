@@ -159,8 +159,8 @@ These affect different parts of the droid motion that you can use to give your d
 ### Basic Interaction Formula
 
 The neck angle `nod` is the most important angle in the droid, because it controls the head forward/backward motion, which is extremely important for the droid moving naturally. It also interacts directly with the body, influencing the body position and speed controllers. Extra care should be given to getting it right. It is controlled by the following formula: 
-* when driving forward: `nod = lean + faNeckIMUAccel*ax + faNeckSPAccel*accelSP + faNeckSpeed*speed + faNeckSpeedSP*speedSP`
-* when driving backward: `nod = lean + faNeckIMUAccel*ax + faNeckSPAccel*accelSP + faNeckSpeed*speed + faNeckSpeedSP*speedSP/2` (halving the influence of the stick on the neck angle when reversing)
+* when driving forward: <p/>`nod = lean + faNeckIMUAccel*ax + faNeckSPAccel*accelSP + faNeckSpeed*speed + faNeckSpeedSP*speedSP`
+* when driving backward: `nod = lean + faNeckIMUAccel*ax + faNeckSPAccel*accelSP + faNeckSpeed*speed + faNeckSpeedSP*speedSP/2` <p/>(halving the influence of the stick on the neck angle when reversing).
 
 where 
 * `lean` is the lean angle given by the corresponding remote axis,
