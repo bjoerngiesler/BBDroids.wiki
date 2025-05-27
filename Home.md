@@ -8,7 +8,7 @@ I hope I'm not making things too complicated, but here's the thing: We intend to
 
 D-O is small and cute but is not an easy build by any means, although we're trying to make it a lot easier. You need at least:
 
-* (A friend with) A well calibrated printer capable of printing at least PLA+, PETG, and TPU, although a printer with an enclosure is highly recommended so you can print ABS or ASA.
+* (A friend with) A well calibrated printer capable of printing at least LW-PLA, PLA+ and TPU, although a printer with an enclosure is highly recommended so you can print ABS or ASA.
 * Some soldering skills. Our electronics come pre-soldered with the SMD parts but you will need to solder some through hole components. Issues caused by bad solder connections are very hard to debug remotely. [Adafruit has an excellent soldering tutorial.](https://learn.adafruit.com/adafruit-guide-excellent-soldering)
 * Basic skills with a multimeter, for checking connections ("buzzing through") and measuring voltages, resistance and currents.
 * Some skills in flashing and testing Arduino code (BTW we use [PlatformIO](https://platformio.org) for most of our development).
