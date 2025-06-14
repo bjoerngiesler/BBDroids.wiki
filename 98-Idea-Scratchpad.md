@@ -1,28 +1,46 @@
 # Refactor Remote Code
 ## Pairing process
 ### Xbee
+
 **Pair droid 1st**
-1. Droid in pairing mode (console command), clears configurator and sender lists
+1. Droid in pairing mode (console command), clears node list
 2. Catalog nodes, filter for receivers
-3. L->D: set configurator and sender (ack)
-4. Droid leaves pairing mode
-5. L: add receiver D
-6. L: receivers (D), D: senders (L), configurators (L)
+3. L->D: add node L (configurator|sender) (ack)
+4. Droid has first configurator, leaves pairing mode
+5. L: add node D (receiver)
+6. Nodelist L: D(receiver); D: L(configurator|sender)
 
 **Pair right**
-1. R in pairing mode, clears configurator and receiver lists
+1. R in pairing mode (button push), clears node list
 2. Catalog nodes, filter for senders
-3. L->R: set configurator (ack)
-4. R leaves pairing mode
-5. L->R: add receiver L (ack)
-6. L->R: add receiver D (ack)
-7. L->D: add sender R (ack)
-8. L: receivers (D), R: configurators (L), receivers (L, D), D: configurators (L), senders (L, R)
+3. L->R: add node L (configurator|receiver) (ack)
+4. R has first configurator, leaves pairing mode
+5. L->R: add node D (receiver) (ack)
+6. L->D: add node R (sender) (ack)
+7. L: Add node R (sender)
 
+Nodelist graph:
+```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
+
+Nodelist: L: D(receiver), R(sender); R: L(configurator|receiver), D(receiver); D: L(configurator|sender), R(sender)
 
 Alternative 
+
 **Pair right 1st**
-1. Catalog nodes, filter for senders
+1. R in pairing mode (button push), clears node list
+2. Catalog nodes, filter for senders
+3. L->R: Add node L (configurator|receiver) (ack)
+4. R has first configurator, leaves pairing mode
+5. L: Add node R (sender)
+6. Nodelist: L: R(sender); R: L(configurator|receiver)
+
+
 2. L->D: set  set left sender (ack)
 **Pair droid**
 1. Catalog nodes, filter for receivers
