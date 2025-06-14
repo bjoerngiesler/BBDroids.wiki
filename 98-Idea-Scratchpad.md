@@ -2,31 +2,32 @@
 ## Pairing process
 ### Xbee
 
-**Pair droid 1st**
-1. Droid in pairing mode (console command), clears node list
-2. Catalog nodes, filter for receivers
+#### Variant 1: First pair droid, then pair right remote
+
+**Pair droid**
+1. Droid in pairing mode (console command or reflash), clears node list
+2. Catalog nodes, filter for receivers, user selects droid
 3. L->D: add node L (configurator|sender) (ack)
 4. Droid has first configurator, leaves pairing mode
 5. L: add node D (receiver)
 
-Resulting nodelist graph:
+Resulting nodelist graph (arrow denotes "knows-as" relation, not data flow):
 ```mermaid
 graph TD;
     L--receiver-->D;
     D--configurator|sender-->L;
 ```
 
-
 **Pair right**
 1. R in pairing mode (button push), clears node list
-2. Catalog nodes, filter for senders
+2. Catalog nodes, filter for senders, user selects right remote
 3. L->R: add node L (configurator|receiver) (ack)
 4. R has first configurator, leaves pairing mode
 5. L->R: add node D (receiver) (ack)
 6. L->D: add node R (sender) (ack)
 7. L: Add node R (sender)
 
-Resulting nodelist graph:
+Resulting nodelist graph (arrows denote "knows-as" relation, not data flow):
 ```mermaid
 graph TD;
     L --receiver--> D;
@@ -37,23 +38,39 @@ graph TD;
     D --sender--> R;
 ```
 
-Alternative 
+#### Variant 2: First pair right remote, then pair droid
 
-**Pair right 1st**
+**Pair right remote**
 1. R in pairing mode (button push), clears node list
-2. Catalog nodes, filter for senders
+2. Catalog nodes, filter for senders, user selects right remote
 3. L->R: Add node L (configurator|receiver) (ack)
 4. R has first configurator, leaves pairing mode
 5. L: Add node R (sender)
-6. Nodelist: L: R(sender); R: L(configurator|receiver)
 
+Resulting nodelist graph (arrows denote "knows-as" relation, not data flow):
+```mermaid
+graph TD;
+    R --configurator|receiver--> L;
+    L --sender--> R;
+```
 
-2. L->D: set  set left sender (ack)
 **Pair droid**
-1. Catalog nodes, filter for receivers
-2. L->D: set left sender (ack)
-3. L->R: set droid (ack)
-4. L->D: set right sender (ack)
+1. Droid in pairing mode (console command or reflash), clears node list
+2. Catalog nodes, filter for receivers, user selects droid
+3. L->D: add node L (configurator|sender)
+4. D has first configurator, leaves pairing mode
+5. L->D: add node R (sender)
+6. L->R: Add node D (receiver)
+
+Resulting nodelist graph (arrows denote "knows-as" relation, not data flow):
+```mermaid
+graph TD;
+    R --configurator|receiver--> L;
+    L --sender--> R;
+    D --configurator|sender--> L;
+    D --sender--> R;
+    R --receiver--> L;
+```
 
 Concepts:
 * Right remote knows two receivers (L, D), accepts pairing
