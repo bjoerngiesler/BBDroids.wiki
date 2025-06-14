@@ -10,6 +10,13 @@
 5. L: add node D (receiver)
 6. Nodelist L: D(receiver); D: L(configurator|sender)
 
+Nodelist graph:
+```mermaid
+graph TD;
+    L-->D;
+```
+
+
 **Pair right**
 1. R in pairing mode (button push), clears node list
 2. Catalog nodes, filter for senders
@@ -19,14 +26,6 @@
 6. L->D: add node R (sender) (ack)
 7. L: Add node R (sender)
 
-Nodelist graph:
-```mermaid
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
-```
 
 Nodelist: L: D(receiver), R(sender); R: L(configurator|receiver), D(receiver); D: L(configurator|sender), R(sender)
 
