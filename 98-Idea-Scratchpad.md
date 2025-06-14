@@ -13,7 +13,8 @@
 Nodelist graph:
 ```mermaid
 graph TD;
-    L-->D;
+    L--receiver-->D;
+    D--configurator|sender-->L;
 ```
 
 
