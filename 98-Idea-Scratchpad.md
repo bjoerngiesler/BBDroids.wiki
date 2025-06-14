@@ -1,7 +1,21 @@
 # Refactor Remote Code
 ## Pairing process
-### Xbee
+### Concepts
 
+Nodes communicate between each other using 2 types of packets:
+* **Control packets** - these are used for remote control tasks. This means they are unidirectional, do not expect an acknowledgement, and go from sender to receiver.
+* **Config packets** - these are used for network management and general configuration. They require acknowledgment (so they can time out if the communication partner is not available or the network is congested). In some cases the acknowledgment consists of the same (binary copied) packet with the acknowledgment flag set. In other cases, it consists of an answer packet corresponding to the question packet.
+
+A paired set of remotes and droid form a network of nodes. Each node holds a list of other nodes together with the relationship it has with them. Node A will only accept communication from node B if the relationship it thinks it has with node B fits the type of communication it is seeing.
+
+Any node (here noted as node A) can know any other node (here noted as node B) as a combination of
+* **receiver** - meaning that it will send control packets to node B (only if node A is a sender),
+* **sender** - meaning that it will accept control packets from node B (only node A is a receiver),
+* **configurator** - meaning that it will accept config packets from node B.
+
+For pairing, the list of partner nodes is cleared. A node will stay in pairing mode until it receives the first command to add a node with a relationship as configurator. Once it has received ("knows") the configurator, it immediately leaves pairing mode. From this point on, it will only accept config packets 
+
+### Xbee
 #### Variant 1: First pair droid, then pair right remote
 
 **Pair droid**
@@ -73,6 +87,3 @@ graph TD;
     D --sender--> R;
     R --receiver--> D;
 ```
-
-Concepts:
-* Right remote knows two receivers (L, D), accepts pairing
