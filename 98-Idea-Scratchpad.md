@@ -61,12 +61,14 @@ graph TD;
 4. D has first configurator, leaves pairing mode
 5. L->D: add node R (sender)
 6. L->R: Add node D (receiver)
+7. L: Add node D (receiver)
 
 Resulting nodelist graph (arrows denote "knows-as" relation, not data flow):
 ```mermaid
 graph TD;
     R --configurator|receiver--> L;
     L --sender--> R;
+    L --receiver--> D;
     D --configurator|sender--> L;
     D --sender--> R;
     R --receiver--> D;
