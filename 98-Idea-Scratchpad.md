@@ -69,7 +69,7 @@ graph TD;
     L --sender--> R;
     D --configurator|sender--> L;
     D --sender--> R;
-    R --receiver--> L;
+    R --receiver--> D;
 ```
 
 Concepts:
