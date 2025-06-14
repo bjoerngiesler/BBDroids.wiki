@@ -8,6 +8,7 @@
 4. Droid leaves pairing mode
 5. L: add receiver D
 6. L: receivers (D), D: senders (L), configurators (L)
+
 **Pair right**
 1. R in pairing mode, clears configurator and receiver lists
 2. Catalog nodes, filter for senders
