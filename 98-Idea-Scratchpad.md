@@ -8,9 +8,8 @@
 3. L->D: add node L (configurator|sender) (ack)
 4. Droid has first configurator, leaves pairing mode
 5. L: add node D (receiver)
-6. Nodelist L: D(receiver); D: L(configurator|sender)
 
-Nodelist graph:
+Resulting nodelist graph:
 ```mermaid
 graph TD;
     L--receiver-->D;
@@ -27,8 +26,16 @@ graph TD;
 6. L->D: add node R (sender) (ack)
 7. L: Add node R (sender)
 
-
-Nodelist: L: D(receiver), R(sender); R: L(configurator|receiver), D(receiver); D: L(configurator|sender), R(sender)
+Resulting nodelist graph:
+```mermaid
+graph TD;
+    L --receiver--> D;
+    L --sender--> R;
+    R --configurator|receiver--> L;
+    R --receiver--> D;
+    D --configurator|sender--> L;
+    D --sender--> R;
+```
 
 Alternative 
 
