@@ -87,3 +87,20 @@ graph TD;
     D --sender--> R;
     R --receiver--> D;
 ```
+
+## Axes mapping
+
+### Definitions
+* **Axis**: An individual control offered by a remote, like a joystick axis, IMU axis, or button.
+* **Input**: A value a droid offers to be set, like set speed, head turn rate, or sound trigger.
+* **Resolution**: A measure for the number of different values an Axis can depict when moved from one extreme to the other, given by the Axis control itself and the limits of the on-the-wire protocol. 
+* **Unit**: A description of the value range an Input is expecting, e.g. Unity (0..1), Centered Unity (-1..0..1) or Degrees (0..360). 
+* **Mapping**: The association of an Axis to an Input. Multiple Inputs can be associated with the same Axis, but each Axis can only have one Input associated with it. 
+
+The Monaco control system offers 36 Axes total on two remotes (18 per remote):
+* Joystick Horizontal, Vertical (10 bits of resolution each = 1024 unique values)
+* IMU Rotation Roll, Pitch, Heading (10 bits each)
+* IMU Acceleration X, Y, Z (8 bits of resolution each = 256 unique values)
+* Potentiometer 1 and 2 (8 bits each)
+* Battery (6 bits of resolution = 32 unique values)
+* 7 Trigger Buttons (1 bit of resolution each = 2 unique values).
