@@ -104,3 +104,4 @@ The Monaco control system offers 36 Axes total on two remotes (18 per remote):
 * Potentiometer 1 and 2 (8 bits each)
 * Battery (6 bits of resolution = 32 unique values)
 * 7 Trigger Buttons (1 bit of resolution each = 2 unique values).
+The A xes are defined by an 8-bit axis identifier, 
