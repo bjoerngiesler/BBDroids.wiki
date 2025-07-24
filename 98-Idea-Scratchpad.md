@@ -124,11 +124,11 @@ A central feature for the new remotes library is the ability to exposing droid i
 Some mixing features are also to be supported - remote axes can be interpreted as logarithmic, exponential or linear, axes can be multiplied with negative or positive percentage, added to one another or multiplied with one another. So an individual axis to input mapping can have the form
 * input = function(percentage1 * axis1)
 * input = function(percentage1 * axis1 + percentage2 * axis2)
-* input = function(percentage*axis1*axis2)
+* input = function(percentage * axis1 * axis2)
 
 Percentages go from -125% to +125%, so attenuation and amplification are both possible. Function can be
 * x' = x (linear)
-* x' = sign(x)*x*x (sign-preserving exponential)
+* x' = sign(x) * x * x (sign-preserving exponential)
 * x' = log x (logarithmic). 
 
 Axes are normed to [-1..1] so these operations cannot produce over-high amplification except through the use of percentages. While this scheme does not allow for the multi-linear mixing "curves" that some remote controls offer, it approaches them fairly well. 
