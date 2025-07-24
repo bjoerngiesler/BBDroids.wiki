@@ -122,8 +122,8 @@ All remote controlled systems offer at least some inputs that are directly chang
 A central feature for the new remotes library is the ability to exposing droid inputs through a generalized API in the droid software, then querying them via the application protocol the remotes are using, so that the remotes can present the user with a menu-driven way to map remote axes to droid inputs. 
 
 Some mixing features are also to be supported - remote axes can be interpreted as logarithmic, exponential or linear, axes can be multiplied with negative or positive percentage, added to one another or multiplied with one another. So an individual axis to input mapping can have the form
-* input = function(percentage1*axis1)
-* input = function(percentage1*axis1 + percentage2*axis2)
+* input = function(percentage1 * axis1)
+* input = function(percentage1 * axis1 + percentage2 * axis2)
 * input = function(percentage*axis1*axis2)
 
 Percentages go from -125% to +125%, so attenuation and amplification are both possible. Function can be
