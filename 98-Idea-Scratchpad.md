@@ -1,14 +1,13 @@
 # Refactor Remote Code
 
 ## Basic ideas
-* Backends for different transport protocols and application protocols (combined for simplicity): 
-    * MCP over XBee
-    * MCP over ESPnow
-    * MCP over BLE
-    * MCP over UDP
+* Backends for different transport protocols and application protocols (combined for simplicity). Current list, to be extended: 
+    * MCS over XBee
+    * MCS over ESPnow
+    * MCS over BLE
+    * MCS over UDP
     * DroidDepot over BLE
     * Sphero over BLE
-    * to be extended
 * Common API that hides backend completely, offering mechanisms for
     * discovery
     * pairing
