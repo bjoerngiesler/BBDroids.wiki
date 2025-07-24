@@ -116,6 +116,24 @@ graph TD;
 * **Unit**: A description of the value range an Input is expecting, e.g. Unity (0..1), Centered Unity (-1..0..1) or Degrees (0..360). 
 * **Mapping**: The association of an Axis to an Input. Multiple Inputs can be associated with the same Axis, but each Axis can only have one Input associated with it. 
 
+### Droid inputs
+All remote controlled systems offer at least some inputs that are directly changeable by remote. For a simple RC car this is typically the steering angle and the forward / backward speed of the drive motor. Already for a differential driven robot like R2 it could be speed and turn rate, or it could be left/right motor speed for a tank drive, so there's a choice. For the dome, it could be turn rate (practical if your dome can do continuous rotation) or dome angle setpoint (practical if your dome has a positioning system and you want it to look into a specific direction). You may want to do either if your droid can do both, depending on situation. Maybe your droid can control the manipulator arms, maybe it has dozens of servos for flaps and tools. Maybe it can even do position control. What remote axis controls what input is typically hard-coded, which is not elegant and in the way of a generalizable remote system. 
+
+A central feature for the new remotes library is the ability to exposing droid inputs through a generalized API in the droid software, then querying them via the application protocol the remotes are using, so that the remotes can present the user with a menu-driven way to map remote axes to droid inputs. 
+
+Some mixing features are also to be supported - remote axes can be interpreted as logarithmic, exponential or linear, axes can be multiplied with negative or positive percentage, added to one another or multiplied with one another. So an individual axis to input mapping can have the form
+* input = function(percentage1*axis1)
+* input = function(percentage1*axis1 + percentage2*axis2)
+* input = function(percentage*axis1*axis2)
+
+Percentages go from -125% to +125%, so attenuation and amplification are both possible. Function can be
+* x' = x (linear)
+* x' = sign(x)*x*x (sign-preserving exponential)
+* x' = log x (logarithmic). 
+
+Axes are normed to [-1..1] so these operations cannot produce over-high amplification except through the use of percentages. While this scheme does not allow for the multi-linear mixing "curves" that some remote controls offer, it approaches them fairly well. 
+
+### Monaco Controls System axes
 The Monaco control system offers 36 Axes total on two remotes (18 per remote):
 * Joystick Horizontal, Vertical (10 bits of resolution each = 1024 unique values)
 * IMU Rotation Roll, Pitch, Heading (10 bits each)
