@@ -14,7 +14,7 @@
     * transmission of control packets
     * [Mapping of remote axes to droid inputs ](https://github.com/bjoerngiesler/BBDroids/wiki/98-Idea-Scratchpad#axes-mapping) (speed, turn rate, dome angle, dome turn rate, servos, head roll/pitch/heading, ...)
 * Extended API functionality to include 
-    * querying available inputs from the droid (Spheros and Depot droids have few unchangeable inputs, but a droid may have many depending on the control software)
+    * querying available inputs from the droid (Spheros, Depot droids and similar store bought droids have few unchangeable inputs, but a DIY droid may have many depending on the control software)
     * droid-side axis/input mapping and mixing
     * querying and setting parameters
 
