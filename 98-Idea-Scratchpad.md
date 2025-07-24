@@ -8,7 +8,7 @@
     * MCS over UDP
     * DroidDepot over BLE
     * Sphero over BLE
-* Common API that hides backend completely, offering mechanisms for
+* Common API that hides backend completely, using 100% the same program code to offer mechanisms for
     * discovery
     * pairing
     * transmission of control packets
