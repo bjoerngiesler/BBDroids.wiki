@@ -1,4 +1,24 @@
 # Refactor Remote Code
+
+## Basic ideas
+* Backends for different transport protocols and application protocols (combined for simplicity): 
+** MCP over XBee
+** MCP over ESPnow
+** MCP over BLE
+** MCP over UDP
+** DroidDepot over BLE
+** Sphero over BLE
+** to be extended
+* Common API that hides backend completely, offering mechanisms for
+** discovery
+** pairing
+** transmission of control packets
+** mapping of remote axes to droid inputs
+* Extended API functionality to include 
+** querying available inputs
+** droid-side axis/input mapping and mixing
+** querying and setting parameters
+
 ## Pairing process
 ### Concepts
 
