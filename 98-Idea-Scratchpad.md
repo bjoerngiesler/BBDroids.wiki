@@ -1,7 +1,7 @@
 # Refactor Remote Code
 
 ## Basic ideas
-* Backends for different transport protocols and application protocols (combined for simplicity). Current list, to be extended: 
+* Backends for different transport protocols and application protocols (possibly combined for simplicity). Current list, to be extended: 
     * MCS over XBee
     * MCS over ESPnow
     * MCS over BLE
