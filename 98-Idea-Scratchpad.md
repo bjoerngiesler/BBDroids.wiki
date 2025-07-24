@@ -128,8 +128,8 @@ Some mixing features are also to be supported - remote axes can be interpreted a
 
 Percentages go from -125% to +125%, so attenuation and amplification are both possible. Function can be
 * x' = x (linear)
-* x' = sign(x) * x * x (sign-preserving exponential)
-* x' = log x (logarithmic). 
+* x' = sgn(x) * x * x (sign-preserving exponential; rises slowly for low values of x then increases in slope)
+* x' = sgn(x) * sqrt(abs(x)) (inverse exponential; rises strongly for low values of x then decreases in slope). 
 
 Axes are normed to [-1..1] so these operations cannot produce over-high amplification except through the use of percentages. While this scheme does not allow for the multi-linear mixing "curves" that some remote controls offer, it approaches them fairly well. 
 
