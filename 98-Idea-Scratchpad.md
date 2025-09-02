@@ -7,12 +7,12 @@
     * MCS over BLE
     * MCS over UDP
     * DroidDepot over BLE
-    * Sphero over BLE
+    * Sphero over BLE **done**
 * Common API that hides backend completely, using 100% the same program code to offer mechanisms for
     * discovery
     * pairing
     * transmission of control packets
-    * [Mapping of remote axes to droid inputs ](https://github.com/bjoerngiesler/BBDroids/wiki/98-Idea-Scratchpad#axes-mapping) (speed, turn rate, dome angle, dome turn rate, servos, head roll/pitch/heading, ...)
+    * [Mapping of remote axes to droid inputs ](https://github.com/bjoerngiesler/BBDroids/wiki/98-Idea-Scratchpad#axes-mapping) (speed, turn rate, dome angle, dome turn rate, servos, head roll/pitch/heading, ...) **done**, UI missing
 * Extended API functionality to include 
     * querying available inputs from the droid (Spheros, Depot droids and similar store bought droids have few unchangeable inputs, but a DIY droid may have many depending on the control software)
     * droid-side axis/input mapping and mixing
@@ -21,9 +21,10 @@
 ## Pairing process
 ### Concepts
 
-Nodes communicate between each other using 2 types of packets:
+Nodes communicate between each other using 3 types of packets:
+* **Pairing packets** - these are used for network management. Broadcasts are unidirectional, pairing requests / replies are bidirectional.
 * **Control packets** - these are used for remote control tasks. This means they are unidirectional, do not expect an acknowledgement, and go from sender to receiver.
-* **Config packets** - these are used for network management and general configuration. They require acknowledgment (so they can time out if the communication partner is not available or the network is congested). In some cases the acknowledgment consists of the same (binary copied) packet with the acknowledgment flag set. In other cases, it consists of an answer packet corresponding to the question packet.
+* **Config packets** - these are used for general configuration. They require acknowledgment (so they can time out if the communication partner is not available or the network is congested). In some cases the acknowledgment consists of the same (binary copied) packet with the acknowledgment flag set. In other cases, it consists of an answer packet corresponding to the question packet.
 
 A paired set of remotes and droid form a network of nodes. Each node holds a list of other nodes together with the relationship it has with them. Node A will only accept communication from node B if the relationship it thinks it has with node B fits the type of communication it is seeing.
 
@@ -32,7 +33,11 @@ Any node (here noted as node A) can know any other node (here noted as node B) a
 * **sender** - meaning that it will accept control packets from node B (only node A is a receiver),
 * **configurator** - meaning that it will accept config packets from node B.
 
-For pairing, the list of partner nodes is cleared. A node will stay in pairing mode until it receives the first command to add a node with a relationship as configurator. Once it has received ("knows") the configurator, it immediately leaves pairing mode. From this point on, it will only accept config packets 
+
+### Initial configurator relationship
+For pairing, the list of partner nodes is cleared. While in pairing mode, a node broadcasts information about itself: Its type (sender or receiver), as well as a compiled-in builder ID and droid or remote ID. This info helps the configurator to figure out who owns a discovered node and what type it is. A node will stay in pairing mode until it receives the first command to add a node with a relationship as configurator. This first pairing packet contains a compiled-in 16-bit secret that is random generated at first build of the library, and is used only in that one first pairing transaction. 
+
+Once a node has received ("knows") the configurator, it immediately leaves pairing mode. From this point on, it will only accept config  and pairing packets from that configurator. As more nodes are added to the network, the configurator can introduce them to one another with special pairing packets.
 
 ### Xbee
 #### Variant 1: First pair droid, then pair right remote
