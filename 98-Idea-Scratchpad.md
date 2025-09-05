@@ -18,8 +18,7 @@
     * droid-side axis/input mapping and mixing
     * querying and setting parameters
 
-## Pairing process
-### Concepts
+## Concepts
 
 Nodes communicate between each other using 3 types of packets:
 * **Pairing packets** - these are used for network management. Broadcasts are unidirectional, pairing requests / replies are bidirectional.
@@ -34,10 +33,26 @@ Any node (here noted as node A) can know any other node (here noted as node B) a
 * **configurator** - meaning that it will accept config packets from node B.
 
 
-### Initial configurator relationship
-For pairing, the list of partner nodes is cleared. While in pairing mode, a node broadcasts information about itself: Its type (sender or receiver), as well as a compiled-in builder ID and droid or remote ID. This info helps the configurator to figure out who owns a discovered node and what type it is. A node will stay in pairing mode until it receives the first command to add a node with a relationship as configurator. This first pairing packet contains a compiled-in 16-bit secret that is random generated at first build of the library, and is used only in that one first pairing transaction. 
+## Pairing
 
-Once a node has received ("knows") the configurator, it immediately leaves pairing mode. From this point on, it will only accept config  and pairing packets from that configurator. As more nodes are added to the network, the configurator can introduce them to one another with special pairing packets.
+### Discovery
+* Nodes go into discoverable mode if one of the following is true:
+    * they have an empty configurator list and are not a configurator themselves
+    * they are explicitly told to go into discoverable mode
+* Nodes in discoverable mode are configured to receive broadcast packets.
+* On discovery, the discovering configurator node sends a broadcast discovery packet each second until timeout is reached.
+* On receipt of a broadcast discovery packet, nodes in pairing mode
+    * temporarily add the node sending the discovery packet to the list of possible senders
+    * reply with a discovery reply packet.
+* The configurator adds the reply to the list of discovered nodes. 
+* After a timeout (30s or so), when a discoverable node does not receive a pairing request from a node it has received a broadcast packet from, it removes the broadcasting node from the list of possible senders.
+
+### Pairing
+* After a node has been chosen from the list of discovered nodes, the configurator sends a pairing request packet, specifying whether to add the configurator node as configurator, sender, and/or receiver.
+* The receiving node
+    * configures itself to receive packets from the configurator 
+    * adds the configurator's address to its list of configurators, senders and/or receivers, depending on what was specified
+    * leaves discoverable mode, unless  explicitly instructed otherwise.
 
 ### Xbee
 #### Variant 1: First pair droid, then pair right remote
