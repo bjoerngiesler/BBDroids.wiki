@@ -20,7 +20,7 @@ Our software tries to self-diagnose everything and put out information on the LE
 2. Start the droid in the station, with USB connected and a serial console opened, and observe what you see on the serial console. (Please see [this link](https://github.com/bjoerngiesler/BBDroids/wiki/02-General:-Using-Droid-and-Remote-Software#console) on how to get to the serial console in VS Code or the Arduino IDE.)
 3. Use the `status` command to see if the `xbee`, `servos` and `d-o` subsystems are started and operational. If they are not, type `xbee start`, `servos start` and/or `d-o start` (depending on the subsystem that isn't running) and observe the output.
 4. If you see messages that point towards the XBee, Servos, or D-O subsystem are not starting up or missing relevant components, check if those components are connected (with a multimeter) and the solder joints are sound.
-5. By now you should have a good idea of where the error lies, and likely already fixed it. If not, please contact us for support in the [Bavarian Builders Droids Facebook group](https://www.facebook.com/groups/8882143845156317).
+5. By now you should have a good idea of where the error lies, and likely already fixed it. If not, please contact us for support in the [Bavarian Builders Droids Discord group](https://discord.gg/MspFSS9W).
 
 ## Kit and Part Runs
 ### When is the next run coming?
