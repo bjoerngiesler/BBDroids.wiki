@@ -45,6 +45,11 @@ This is a very weird issue that can really only be caused by both motors and enc
 * Make sure you are using a brand name SD card, it is firmly inserted, and the [Sounds ZIP file](https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/D-O/D-Ov2Evo%20Sounds.zip) is unpacked in the root folder of the SD card. 
 * If you're on Mac, make sure you have removed all dot files from the SD card.
 
+### What's that whine / noise?
+Chances are you mean the whine from the PWM signal. This is caused by the way DC motors are controlled from typical microcontrollers. Lacking enough analog outputs, these output a pulse-width modulated signal with varying duty cycle, that gets transferred to the motor. When the voltage is too low for the motor to break the gearbox and wheel friction and start moving, the PWM signal's on phase causes the motor brushes to pull on its permanent magnets, and in the off phase that pull is released, resulting in vibrations in the motor that are amplified by the droid body. Since we don't control the motor directly, but by PID controller, it's pretty tricky to simply switch the motor off while the droid isn't moving. The droid offers deadband settings that you can experiment with, but mostly the noise is a fact of life that you need to accept... 
+
+One way to make the noise less annoying is to play with its frequency, which is given by the timer setup on the microcontroller. The MKR Wifi 1010 we use in D-Ov2Evo uses a 732Hz PWM signal by default, which is super annoying. We have tried to drive the signal so high that it's out of audible range (i.e. 20kHz+), but this causes the microcontroller to crash, likely due to some timer interaction with one of the libraries we use. We have taken the other direction instead and driven it down to 200Hz-500Hz. This gives more of a mechanical hum that is much less annoying but still audible. Don't worry, there is nothing broken with your droid.
+
 ## Servos
 ### My head/neck servos are not moving!
 * Make sure the droid has battery power (or >12V supplied by a bench supply).
