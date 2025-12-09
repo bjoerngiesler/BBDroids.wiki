@@ -6,7 +6,10 @@
 ### Parts & Build
 
 This is a fairly easy build. You need (top to bottom in the picture, colors subject to change):
-* One connector pair (male / female, green in the picture) for the main input. **NOTE:** In more recent builds, we have replaced this by another pair of XT30 connectors, and have also added silk-screen print to the PCB that shows the orientation of the connectors clearly.
+
+**UPDATE:** In more recent builds, we have replaced the male/female screw terminal connection pair for the main input by another pair of XT30 connectors, and have also added silk-screen print to the PCB that shows the orientation of the connectors clearly. The screw terminal connection was the only thing that didn't have a defined VCC/GND pin assignment, with the expected potential for trouble.
+
+* One connector pair (male / female, green in the picture) for the main input. 
 * Two 2-pin JST male connectors (white) for the motor cooling fans.
 * Four XT30 female connectors (yellow) for everything that needs battery power.
 * One fuse holder and 10A fuse.
@@ -19,9 +22,9 @@ This is a fairly easy build. You need (top to bottom in the picture, colors subj
 
 Solder all components onto the board, taking care of polarity:
 
-* The screw-down connector is agnostic to polarity at solder time, but be careful connecting + to the right hand side and - to the left hand side, marked by the V_IN symbols underneath the logo. It is not agnostic to mounting position - solder it so that the flathead screws to screw down the wires point towards the fuse holder.
+* The screw-down connector is agnostic to polarity at solder time, but be careful connecting + to the right hand side and - to the left hand side, marked by the V_IN symbols underneath the logo. It is not agnostic to mounting position - solder it so that the flathead screws to screw down the wires point towards the fuse holder. **UPDATE:** If you have the newer version with the XT30 connector as input, you can ignore this point... 😄 
 * The JST connectors for the cooling fans have an opening that should point to the left in the picture.
-* The XT30 connectors go in with the blocky end to the bottom, towards the "+" sign marked next to the bottom left connector in the picture.
+* The XT30 connectors go in with the blocky end to the bottom, towards the "+" sign marked next to the bottom left connector in the picture. **UPDATE:** The new version has orientations indicated as prints on the board, please follow those guides.
 
 ### Test 
 
