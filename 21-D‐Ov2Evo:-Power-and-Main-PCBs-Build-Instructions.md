@@ -6,11 +6,11 @@
 ### Parts & Build
 
 This is a fairly easy build. You need (top to bottom in the picture, colors subject to change):
-* One connector pair (male / female, green in the picture) for the main input
-* Two 2-pin JST male connectors (white) for the motor cooling fans
-* Four XT30 female connectors (yellow) for everything that needs battery power
-* One fuse holder and 10A fuse
-* Two standoffs and screws for the IMU
+* One connector pair (male / female, green in the picture) for the main input. **NOTE:** In more recent builds, we have replaced this by another pair of XT30 connectors, and have also added silk-screen print to the PCB that shows the orientation of the connectors clearly.
+* Two 2-pin JST male connectors (white) for the motor cooling fans.
+* Four XT30 female connectors (yellow) for everything that needs battery power.
+* One fuse holder and 10A fuse.
+* Two standoffs and screws for the IMU.
 * One 9-pin female pin header connector, also for the IMU.
 
 <center>
