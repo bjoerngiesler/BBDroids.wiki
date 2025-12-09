@@ -93,7 +93,7 @@ The routine works as follows:
 
 ## Mainboard LEDs
 
-### Status LED
+### Status LED (board label "STATE" on newer boards)
 * White: Starting up, D-O subsystem not yet started (or stopped again)
 * Red: Error starting up
 * Flashing Red: Low power
@@ -101,13 +101,13 @@ The routine works as follows:
 * Yellow: D-O subsystem started, but some non-critical but important component missing (e.g. XBee communication)
 * Green: Running, all OK
 
-### Communication LED
+### Communication LED (board label "COMM" on newer boards)
 * Off: No communication packets in the last 100ms
 * Flashing Blue: Packet came in from left remote in the last 100ms
 * Flashing Green: Packet came in from right remote in the last 100ms
 * Flashing White: Packet came in from both remotes in the last 100ms
 
-### Drive Mode LED
+### Drive Mode LED (board label "DRIVE" on newer boards)
 * Off: Drive mode off
 * Blue: Drive mode on, in speed control mode, drive stick input below deadband
 * Green: Drive mode on, in position control mode (automatic after drive stick in deadband for less than configurable delay)
@@ -116,6 +116,8 @@ The routine works as follows:
 # Tunable Parameters
 
 D-O has a host of parameters that you can tune to modify the reaction of the wheel speed, balance, and position controllers, ranges and offsets of the neck and head servos, and "free animation" behavior (i.e. automatic control of head and neck depending on body motion and other internal values). All of these can be set in the `DOConfig.h` file in the `include` folder. Most of them can also be set using the serial console, and stored in flash memory using `store`, overriding the `DOConfig.h` settings until the next software flash.
+
+For parameter tuning, please watch [this video.](https://youtu.be/js-mdBn3Gb8)
 
 ## Axis Conventions
 
