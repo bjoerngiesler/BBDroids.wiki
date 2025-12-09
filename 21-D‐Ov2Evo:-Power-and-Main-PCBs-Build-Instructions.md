@@ -65,7 +65,9 @@ The main board gets components on the top and on the bottom. Let's start with th
 * The dual 8pin female headers for the DFPlayer mini.
 * The 4pin male headers and 5pin male header for the amp connections.
 
-**UPDATE:** Newer versions of the board add a self-soldered voltage regulator. It takes the place of the surface mounted voltage regulator on the top right in the below picture, next to the "5V" print. Please follow the print on the board on how to mount it; the soldering pins are off-center so there is only one way for the pins to go in and the component to fit the print. This voltage regulator was added because it is much more efficient, and runs much colder, than the original one, and it's also easy to replace in the unlikely case of shorts.
+**UPDATE 1:** Newer versions of the board add a self-soldered voltage regulator. It takes the place of the surface mounted voltage regulator on the top right in the below picture, next to the "5V" print. Please follow the print on the board on how to mount it; the soldering pins are off-center so there is only one way for the pins to go in and the component to fit the print. This voltage regulator was added because it is much more efficient, and runs much colder, than the original one, and it's also easy to replace in the unlikely case of shorts.
+
+**UPDATE 2:** The newer set of kits also skips the amp headers, and we connect the amp directly to the top or bottom pair of pins labeled SPK1 and SPK2 respectively.
 
 <center>
 <img src="https://github.com/bjoerngiesler/BBDroids/blob/main/Documentation/Build%20Pictures/Main%20Board/Build-Main-Headers.jpeg" width=500 />
