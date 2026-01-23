@@ -37,7 +37,7 @@ Instead, use the start menu's "Open" command to navigate to the `Arduino/Remote`
 
 ### Build and Upload the Remote software
 
-**Note** Build the remotes first - see [https://github.com/bjoerngiesler/BBDroids/wiki/02-Build-Instructions:-Remotes](https://github.com/bjoerngiesler/BBDroids/wiki/02-Build-Instructions:-Remotes)
+**Note** Build the remotes first - see [https://github.com/bjoerngiesler/BBDroids/wiki/11-Remotes:-Building-the-Hardware](https://github.com/bjoerngiesler/BBDroids/wiki/11-Remotes:-Building-the-Hardware)
 
 PlatformIO will now present you with a couple of windows in the bottom right corner doing its thing initializing the environment and getting everything ready. Give it a bit. Once it is done, click on the drop-down arrow on the build menu in the upper right corner and choose the "Build" option.
 
