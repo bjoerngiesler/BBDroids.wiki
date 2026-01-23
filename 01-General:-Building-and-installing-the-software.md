@@ -66,7 +66,7 @@ Congratulations, you've built and flashed the software for the remotes!
 
 ### Build and Upload the D-O software (or any droid software)
 
-**Note** Build the D-O mainboard first -- see [https://github.com/bjoerngiesler/BBDroids/wiki/03-Build-Instructions:-D%E2%80%90Ov2Evo-Power-and-Main-PCBs](https://github.com/bjoerngiesler/BBDroids/wiki/03-Build-Instructions:-D%E2%80%90Ov2Evo-Power-and-Main-PCBs)
+**Note** Build the D-O mainboard first -- see [https://github.com/bjoerngiesler/BBDroids/wiki/21-D%E2%80%90Ov2Evo:-Power-and-Main-PCBs-Build-Instructions](https://github.com/bjoerngiesler/BBDroids/wiki/21-D%E2%80%90Ov2Evo:-Power-and-Main-PCBs-Build-Instructions)
 
 Visual Studio Code's menu bar has the option "Open Folder" in the File menu. Use that option to open the `Arduino/DODroid` folder. Once it's done initializing everything, connect the droid's MKR Wifi 1010 controller to the computer via USB cable, and use the "Upload" option in the drop-down menu on the top right to build and upload the software to the microcontroller.
 
