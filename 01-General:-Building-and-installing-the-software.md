@@ -49,6 +49,11 @@ PlatformIO will now present you with a couple of windows in the bottom right cor
 
 This will build the software for the *left* remote. So get your left remote ready (the one with the display) and connect it to your computer using USB.
 
+#### Newer-generation ESP32s
+
+Select "Upload" from the same menu you just selected "Build" from. This should upload the software to the right remote. If you're getting an error message saying "no reply on serial port" or somesuch, you likely have an older generation ESP32, so follow the steps outlined in the next section.
+
+#### Older-generation ESP32s
 Before you upload the software, you need to get the ESP32 microcontroller on the remote into bootloader mode. You do this by
 1. pushing and hold down the tiny button to the *right* of the USB connector on the ESP32 microcontroller (this is the *Bootloader* button),
 2. pushing and releasing the tiny button to the *left* of the USB connector (this is the *Reset* button),
