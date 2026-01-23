@@ -39,6 +39,8 @@ Instead, use the start menu's "Open" command to navigate to the `Arduino/Remote`
 
 **Note** Build the remotes first - see [https://github.com/bjoerngiesler/BBDroids/wiki/11-Remotes:-Building-the-Hardware](https://github.com/bjoerngiesler/BBDroids/wiki/11-Remotes:-Building-the-Hardware)
 
+Visual Studio Code's menu bar has the option "Open Folder" in the File menu. Use that option to open the `Arduino/Remotes` folder.
+
 PlatformIO will now present you with a couple of windows in the bottom right corner doing its thing initializing the environment and getting everything ready. Give it a bit. Once it is done, click on the drop-down arrow on the build menu in the upper right corner and choose the "Build" option.
 
 <center>
