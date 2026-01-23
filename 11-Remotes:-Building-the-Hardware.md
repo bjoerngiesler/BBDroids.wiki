@@ -115,7 +115,7 @@ When you're finished with both remotes top and bottom boards, please follow thes
 * **DO NOT CONNECT THE BATTERY YET!**
 * Plug the top board into the bottom board using the 4-pin and 6-pin header.
 * Connect the remote to your PC with a USB-C cable. You should see the display turn on with the Bavarian Builders logo, and switch over to a QR code. If you don't, disconnect immediately and check all joints.
-* Flash the software (https://github.com/bjoerngiesler/BBDroids/wiki/01-Build:-Software).
+* Flash the software (https://github.com/bjoerngiesler/BBDroids/wiki/01-General:-Building-and-installing-the-software).
 * Open a serial console (Ctrl Alt S, or the little plug icon at the top right of the window).
 * Wait until you get a "> " prompt. If you don't, try pushing Return.
 * Enter "remote status". You should get a response like this: 
