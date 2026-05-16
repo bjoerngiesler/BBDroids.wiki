@@ -22,5 +22,13 @@ Our modification for movable aerials requires 1.5g nano servos, an ESP32, and so
 # Head Counterweight Or Not? 
 The Head Counterweight is a really new thing, which requires an updated main frame, main bar, and electronics holder. It has a very positive effect on the droid's motion parametrization, especially (but not only) if you use movable aerials. Please see the folder [v3 Head Counterweight](https://github.com/bjoerngiesler/D-Ov2Evo-STL/tree/main/v3%20Head%20Counterweight) on Github for rudimentary instructions and print files.
 
+# What Material For The Head?
+
+For head and head box, you want to be very careful about the balance of weight and stability. You want to print these in the lightest material possible. We suggest to treat the head cone as a wear and tear part, and carry replacements.
+
+Without a head counterweight, the head and head box pretty much need to be printed in LW-PLA, and movable aerials aren't an option. If you wanted to compensate for a heavier head, you have to add so much material to the body counterweight that the motors run the risk of overheating.
+
+With a head counterweight you're a bit more free to use more sturdy materials. We would still suggest going with the lightest sturdy material possible, which is ASA-CF with 1.02g/cm^3, than regular PETG or PLA, but you'll be fine without LW-PLA. Unless, that is, you want the decked-out head with LEDs, movable aerials and speaker. In our experiments, we couldn't make the head counterweight heavy enough to compensate for that bells-and-whistles version in anything but LW-PLA.
+
 # How to Contribute
 We have put the STL files on Github because it makes collaboration easy (for us :-)). Instead of us having to collect versions of modified files, curating, testing, and uploading, we are asking you to submit a pull request with your modifications, that we will then curate.
