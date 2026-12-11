@@ -13,7 +13,7 @@ As an added bonus the right remote has three extra buttons on top. On the left r
 
 Each remote has two RGB LEDs for status, and the left remote has a 160x80 pixel OLED display for status and menu-based parametrization.
 
-The remotes emit either XBee or ESPnow (coming soon), the protocol is explained [here](https://github.com/bjoerngiesler/BBDroids/wiki/19-RC-Software-Protocol) and the necessary code definitions are [here](https://github.com/bjoerngiesler/BBDroids/blob/main/Arduino/LibBB/src/BBPacket.h). Internally the remotes work at 100Hz cycle frequency for IMU and button updates, while control packets are emitted at 25Hz.
+The remotes emit either XBee or ESPnow (coming soon), the protocol is explained [here](https://github.com/bjoerngiesler/BBDroids/wiki/19-RC-Software-Protocol) and the necessary code definitions are [here](https://github.com/bjoerngiesler/LibBB/blob/main/src/BBPacket.h). Internally the remotes work at 100Hz cycle frequency for IMU and button updates, while control packets are emitted at 25Hz.
 
 Both remotes can be used together or separately, with the controlled droid being the judge of what to do with the control signals coming from the left and right remote respectively. The left remote is needed for pairing, parameter setting, loading / storing configurations etc. because the display is required to do this, but once set up, the right remote can be used on its own.
 

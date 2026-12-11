@@ -1,6 +1,6 @@
 # Calibrating an encoder (DC) motor
 
-Use the DCMotorTest Arduino sketch (in Arduino/Utilities/) for this. The sketch supports two motors at the same time. Initially we will only use one. 
+Use the DCMotorTest Arduino sketch (in `Utilities/` in the BBDroids software) for this. The sketch supports two motors at the same time. Initially we will only use one. 
 
 ## Step 1: Define motor driver type and pins
 Change the pins at the beginning of the sketch to reflect the type of motor driver you are using, and what pins the motor driver and the encoder are connected to. At the time of writing, the code supports two different ways of talking to the motor driver, and you need to choose the correct one:
