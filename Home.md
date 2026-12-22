@@ -1,3 +1,10 @@
+# Obsolete Information
+
+We are retiring the Wiki in favor of a collection of MD files. Please treat everything in the Wiki as historical, and use [the main README.md](https://github.com/bjoerngiesler/BBDroids/blob/main/README.md) as your starting point.
+
+***
+
+
 Welcome to the Wiki for the Bavarian Builders' BBDroids project! Here we collect documentation about the software we are using to run our droids and remote controls. As the software progresses, the Wiki will be updated; we try to keep it up to date. When in doubt, the source is the reference though 😄 
 
 I hope I'm not making things too complicated, but here's the thing: We intend to support different droids with the software, electronics, and this Wiki, although at the moment most people are perusing it for D-Ov2Evo. Therefore here is an overview over the structure, with links to the individual pages.
